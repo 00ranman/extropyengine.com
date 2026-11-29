@@ -60,6 +60,13 @@ export const Route = createRootRoute({
       { rel: "alternate", type: "application/rss+xml", title: "Extropy Engine", href: "/podcast/feed.xml" },
       { rel: "alternate", type: "application/rss+xml", title: "Extropy Engine Research Pod", href: "/podcast-log/feed.xml" },
     ],
+    scripts: [
+      {
+        type: "module",
+        children:
+          "import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';\nanalytics.init({\n  projectKey: 'hck_pk_Ir-qjAUeloWub0ySkpl7Q4ih1A74jZ3C',\n  requestBatching: false,\n  install: { framework: 'web', agent: 'other' },\n});",
+      },
+    ],
   }),
   component: () => (
     <html lang="en" className="antialiased" suppressHydrationWarning>
