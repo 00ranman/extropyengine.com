@@ -39,6 +39,20 @@ export function JsonLd() {
           "Randall Gossett as Lladnaros. Electronics, glitch, post-punk hop, circus when the tent goes up. Systems theory as a show — not a single lane.",
         member: { "@id": `${origin}/#person` },
       },
+      {
+        "@type": "Service",
+        "@id": `${origin}/#service`,
+        name: "Extropy Engine",
+        description: "A free, open protocol that turns everyday help into a public record",
+        provider: { "@id": `${origin}/#person` },
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+        },
+      },
     ],
   };
 

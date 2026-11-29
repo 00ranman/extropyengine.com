@@ -13,6 +13,10 @@ AddType application/rss+xml .xml
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # Retired duplicate routes (D5.1/D5.2): 301 to their canonical pages.
+  RewriteRule ^pricing/?$ /dollar [R=301,L]
+  RewriteRule ^features/?$ /how-it-runs [R=301,L]
+  RewriteRule ^customers/?$ /supporters [R=301,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]

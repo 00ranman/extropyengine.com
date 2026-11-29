@@ -21,6 +21,7 @@ export const primaryNav: readonly NavItem[] = [
     children: [
       { label: "How it runs", href: "/how-it-runs" },
       { label: "Start here", href: "/start" },
+      { label: "About", href: "/about" },
       { label: "What's needed", href: "/build" },
       { label: "Clone a node", href: "/web3/node" },
       { label: "The loop", href: "/web3/loop" },

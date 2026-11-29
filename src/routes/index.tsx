@@ -5,6 +5,7 @@ import {
   DeepDoors,
   DollarBeat,
   LandingHero,
+  ProofStrip,
   ReceiptBeat,
   WallBeat,
 } from "@/components/home-landing";
@@ -49,6 +50,7 @@ function Home() {
       <div id="loop" className="scroll-mt-24">
         <LoopStrip />
       </div>
+      <ProofStrip />
       <ReceiptBeat />
       <WallBeat />
       <DollarBeat />

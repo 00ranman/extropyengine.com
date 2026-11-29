@@ -146,6 +146,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div>
           © {site.year} {site.name.toUpperCase()} — {site.person}
         </div>
+        <div>
+          <Link to="/about" className="uppercase hover:text-primary">
+            About
+          </Link>
+        </div>
         <div className="lowercase">{site.tagline.toLowerCase()}</div>
       </footer>
     </div>

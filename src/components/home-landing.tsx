@@ -19,6 +19,18 @@ function Kicker({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * D1.2: the homepage has one proposition (the hero). Every later claim is a
+ * proof of it, not a rival pitch, so each one carries its role as a label.
+ */
+function RoleTag({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="font-mono text-[10px] tracking-[0.24em] text-dim uppercase">
+      Proof · {children}
+    </p>
+  );
+}
+
 export function LandingHero() {
   return (
     <section className="border-b border-primary/12 px-[8vw] py-16 max-md:px-[6vw] max-md:py-12">
@@ -59,6 +71,9 @@ export function ReceiptBeat() {
     <section className={sectionShell}>
       <div className="mx-auto max-w-2xl text-center">
         <Kicker>The receipt</Kicker>
+        <div className="mt-3">
+          <RoleTag>The artifact</RoleTag>
+        </div>
         <h2 className="font-display mt-2 text-[clamp(22px,3.4vw,34px)] tracking-[0.03em] text-fg">
           The confirmation is the record
         </h2>
@@ -73,13 +88,24 @@ export function ReceiptBeat() {
           from a profile, not from who vouches for you in private. Anyone can walk the record
           and count for themselves.
         </p>
+        <div className="mt-6">
+          <RoleTag>The mechanism</RoleTag>
+        </div>
+        <p className="mx-auto mt-3 max-w-xl border border-primary/18 px-5 py-4 text-[15px] leading-relaxed text-fg">
+          No tokens, no staking, nothing to buy or sell. Standing comes from closed loops and
+          is never for sale.
+        </p>
       </div>
     </section>
   );
 }
 
 export function WallBeat() {
-  const [count, setCount] = useState<number | null>(null);
+  // D2.5/D3.1: the initial value mirrors public/supporter-count.json
+  // (count 1, updated 2026-11-19) so the number is baked into the served
+  // HTML instead of appearing only after the fetch. The effect below
+  // still refreshes it live.
+  const [count, setCount] = useState<number>(1);
   useEffect(() => {
     let live = true;
     fetch("/supporter-count.json", { cache: "no-store" })
@@ -99,18 +125,21 @@ export function WallBeat() {
         <h2 className="font-display mt-2 text-[clamp(22px,3.4vw,34px)] tracking-[0.03em] text-fg">
           The wall is public, like everything else here
         </h2>
-        {count !== null ? (
-          <div className="mx-auto mt-6 flex max-w-md flex-wrap items-baseline justify-center gap-x-3 gap-y-1 border border-primary/18 px-5 py-4">
-            <span className="font-display text-3xl tracking-[0.03em] text-fg">{count}</span>
-            <span className="text-[15px] text-muted">
-              {count === 1 ? "supporter is in." : "supporters are in."} The goal is ten thousand.
-            </span>
-          </div>
-        ) : null}
+        <div className="mt-6">
+          <RoleTag>The urgency</RoleTag>
+        </div>
+        <div className="mx-auto mt-3 flex max-w-md flex-wrap items-baseline justify-center gap-x-3 gap-y-1 border border-primary/18 px-5 py-4">
+          <span className="font-display text-3xl tracking-[0.03em] text-fg">{count}</span>
+          <span className="text-[15px] text-muted">
+            {count === 1
+              ? "supporter funds the test right now."
+              : "supporters fund the test right now."}{" "}
+            The first 100 sit on the founding wall.
+          </span>
+        </div>
         <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-          The first hundred supporters are the founding supporters, and every one of them sits
-          on a public wall as a number, in the order they showed up. No names sold, no tiers,
-          no locked door behind the number.
+          Every supporter sits on the wall as a number, in the order they showed up. The goal
+          is ten thousand. No names sold, no tiers, no locked door behind the number.
         </p>
         <div className="mt-7">
           <Btn href="/supporters">See the wall</Btn>
@@ -132,7 +161,10 @@ export function DollarBeat() {
           The record, the school, the book, the music. None of it sits behind the dollar. It is
           free to anyone who shows up, supporter or not, and it stays that way.
         </p>
-        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+        <div className="mt-6">
+          <RoleTag>The funding mechanism</RoleTag>
+        </div>
+        <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
           What the dollar buys is the test itself: whether a public record of finished work can
           hold real weight, out in the open, with real people. Tests are not free to run. A
           dollar a month is the smallest way to fund one.
@@ -142,16 +174,44 @@ export function DollarBeat() {
           because there is only the one move: everything free, the test funded a dollar at a
           time, cancel anytime.
         </p>
+        <div className="mx-auto mt-8 max-w-xl space-y-2 border border-primary/18 px-5 py-4 text-left text-[15px] leading-relaxed">
+          <p>
+            <span className="text-fg">Not for paid work.</span>{" "}
+            <span className="text-muted">This is for the unpaid work that already happens.</span>
+          </p>
+          <p>
+            <span className="text-fg">Not a marketplace.</span>{" "}
+            <span className="text-muted">You cannot hire anyone here.</span>
+          </p>
+          <p>
+            <span className="text-fg">Not a charity.</span>{" "}
+            <span className="text-muted">The dollar funds a test. It is not a donation.</span>
+          </p>
+        </div>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Btn href={dollarCheckout.monthlyAchUrl} primary external>
             Fund the test: $1 a month
           </Btn>
           <Btn href="/dollar">The whole pitch</Btn>
+          <Btn href="/pockets">Start a pocket</Btn>
         </div>
         <p className="mt-5 font-mono text-[11px] tracking-[0.08em] text-dim">
           Bank account sign-up, about a minute. Prefer once a year? The $12 door is on the
           pitch page.
         </p>
+        <div className="mx-auto mt-6 max-w-xl space-y-1 text-left text-[14px] leading-relaxed text-muted">
+          <p>
+            <span className="text-fg">What happens next:</span> you get a receipt and a number
+            on the wall.
+          </p>
+          <p>
+            <span className="text-fg">When:</span> immediately. No waiting, no approval step.
+          </p>
+          <p>
+            <span className="text-fg">What success looks like:</span> the first 100 supporters
+            fund the test, and the wall shows every one of them.
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -207,6 +267,63 @@ export function DeepDoors() {
       <p className="mt-10 text-center text-xs tracking-[0.15em] text-[#666]">
         Built by Randall Gossett. Everything on this site is free.
       </p>
+    </section>
+  );
+}
+
+/**
+ * D3.5: a proof strip. Three facts, each with a date and a link where a
+ * skeptic can check it. Every fact is verifiable from this repo: the
+ * Zenodo archive in src/content/site.ts (21 works, latest Loop Theory,
+ * 27 Nov 2026), the Codex v2.1 PDF's git history (2026-10-09), and
+ * public/supporter-count.json (count 1, updated 2026-11-19).
+ */
+export function ProofStrip() {
+  const facts = [
+    {
+      text: "21 works filed on Zenodo, every one with a DOI. The latest is Loop Theory, filed 27 Nov 2026.",
+      label: "Check the DOI",
+      href: "https://doi.org/10.5281/zenodo.24616222",
+      external: true,
+    },
+    {
+      text: "Codex v2.1 is the last signed spec. The PDF has been in the public record since 9 Oct 2026.",
+      label: "Read the Codex",
+      href: "/docs/Extropy_Codex_v2.1_Comprehensive.pdf",
+      external: false,
+    },
+    {
+      text: "1 supporter funds the test right now. The count was last updated 19 Nov 2026.",
+      label: "See the wall",
+      href: "/supporters",
+      external: false,
+    },
+  ];
+  return (
+    <section className={sectionShell}>
+      <div className="mx-auto max-w-4xl">
+        <p className="mb-8 text-center text-[11px] tracking-[0.28em] text-primary uppercase">
+          Check it yourself
+        </p>
+        <div className="grid gap-6 md:grid-cols-3">
+          {facts.map((f) => (
+            <div key={f.href} className="border border-primary/16 bg-surface/40 px-5 py-6 text-center">
+              <p className="text-sm leading-relaxed text-muted">{f.text}</p>
+              <p className="mt-4 font-mono text-[11px] tracking-[0.08em]">
+                {f.external ? (
+                  <a href={f.href} target="_blank" rel="noreferrer" className="text-primary hover:underline">
+                    {f.label} →
+                  </a>
+                ) : (
+                  <Link to={f.href} className="text-primary hover:underline">
+                    {f.label} →
+                  </Link>
+                )}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
