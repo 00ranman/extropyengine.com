@@ -30,6 +30,7 @@ import { Route as MathRouteImport } from './routes/math'
 import { Route as MusicRouteImport } from './routes/music'
 import { Route as MvtRouteImport } from './routes/mvt'
 import { Route as OpenProblemsRouteImport } from './routes/open-problems'
+import { Route as PocketsRouteImport } from './routes/pockets'
 import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as ProofLayersRouteImport } from './routes/proof-layers'
 import { Route as RedactedRouteImport } from './routes/redacted'
@@ -37,6 +38,7 @@ import { Route as ResearchPodRouteImport } from './routes/research-pod'
 import { Route as RhoRouteImport } from './routes/rho'
 import { Route as SayRouteImport } from './routes/say'
 import { Route as SmartContractsRouteImport } from './routes/smart-contracts'
+import { Route as SupportersRouteImport } from './routes/supporters'
 import { Route as TokenomicsRouteImport } from './routes/tokenomics'
 import { Route as UniversaltimesRouteImport } from './routes/universaltimes'
 import { Route as Web3RouteImport } from './routes/web3'
@@ -166,6 +168,11 @@ const OpenProblemsRoute = OpenProblemsRouteImport.update({
   path: '/open-problems',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PocketsRoute = PocketsRouteImport.update({
+  id: '/pockets',
+  path: '/pockets',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PodcastRoute = PodcastRouteImport.update({
   id: '/podcast',
   path: '/podcast',
@@ -199,6 +206,11 @@ const SayRoute = SayRouteImport.update({
 const SmartContractsRoute = SmartContractsRouteImport.update({
   id: '/smart-contracts',
   path: '/smart-contracts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportersRoute = SupportersRouteImport.update({
+  id: '/supporters',
+  path: '/supporters',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TokenomicsRoute = TokenomicsRouteImport.update({
@@ -340,6 +352,7 @@ export interface FileRoutesByFullPath {
   '/music': typeof MusicRoute
   '/mvt': typeof MvtRoute
   '/open-problems': typeof OpenProblemsRoute
+  '/pockets': typeof PocketsRoute
   '/podcast': typeof PodcastRouteWithChildren
   '/proof-layers': typeof ProofLayersRoute
   '/redacted': typeof RedactedRoute
@@ -347,6 +360,7 @@ export interface FileRoutesByFullPath {
   '/rho': typeof RhoRoute
   '/say': typeof SayRoute
   '/smart-contracts': typeof SmartContractsRoute
+  '/supporters': typeof SupportersRoute
   '/tokenomics': typeof TokenomicsRouteWithChildren
   '/universaltimes': typeof UniversaltimesRoute
   '/web3': typeof Web3RouteWithChildren
@@ -393,6 +407,7 @@ export interface FileRoutesByTo {
   '/music': typeof MusicRoute
   '/mvt': typeof MvtRoute
   '/open-problems': typeof OpenProblemsRoute
+  '/pockets': typeof PocketsRoute
   '/podcast': typeof PodcastRouteWithChildren
   '/proof-layers': typeof ProofLayersRoute
   '/redacted': typeof RedactedRoute
@@ -400,6 +415,7 @@ export interface FileRoutesByTo {
   '/rho': typeof RhoRoute
   '/say': typeof SayRoute
   '/smart-contracts': typeof SmartContractsRoute
+  '/supporters': typeof SupportersRoute
   '/tokenomics': typeof TokenomicsRouteWithChildren
   '/universaltimes': typeof UniversaltimesRoute
   '/web3': typeof Web3RouteWithChildren
@@ -447,6 +463,7 @@ export interface FileRoutesById {
   '/music': typeof MusicRoute
   '/mvt': typeof MvtRoute
   '/open-problems': typeof OpenProblemsRoute
+  '/pockets': typeof PocketsRoute
   '/podcast': typeof PodcastRouteWithChildren
   '/proof-layers': typeof ProofLayersRoute
   '/redacted': typeof RedactedRoute
@@ -454,6 +471,7 @@ export interface FileRoutesById {
   '/rho': typeof RhoRoute
   '/say': typeof SayRoute
   '/smart-contracts': typeof SmartContractsRoute
+  '/supporters': typeof SupportersRoute
   '/tokenomics': typeof TokenomicsRouteWithChildren
   '/universaltimes': typeof UniversaltimesRoute
   '/web3': typeof Web3RouteWithChildren
@@ -502,6 +520,7 @@ export interface FileRouteTypes {
     | '/music'
     | '/mvt'
     | '/open-problems'
+    | '/pockets'
     | '/podcast'
     | '/proof-layers'
     | '/redacted'
@@ -509,6 +528,7 @@ export interface FileRouteTypes {
     | '/rho'
     | '/say'
     | '/smart-contracts'
+    | '/supporters'
     | '/tokenomics'
     | '/universaltimes'
     | '/web3'
@@ -555,6 +575,7 @@ export interface FileRouteTypes {
     | '/music'
     | '/mvt'
     | '/open-problems'
+    | '/pockets'
     | '/podcast'
     | '/proof-layers'
     | '/redacted'
@@ -562,6 +583,7 @@ export interface FileRouteTypes {
     | '/rho'
     | '/say'
     | '/smart-contracts'
+    | '/supporters'
     | '/tokenomics'
     | '/universaltimes'
     | '/web3'
@@ -608,6 +630,7 @@ export interface FileRouteTypes {
     | '/music'
     | '/mvt'
     | '/open-problems'
+    | '/pockets'
     | '/podcast'
     | '/proof-layers'
     | '/redacted'
@@ -615,6 +638,7 @@ export interface FileRouteTypes {
     | '/rho'
     | '/say'
     | '/smart-contracts'
+    | '/supporters'
     | '/tokenomics'
     | '/universaltimes'
     | '/web3'
@@ -662,6 +686,7 @@ export interface RootRouteChildren {
   MusicRoute: typeof MusicRoute
   MvtRoute: typeof MvtRoute
   OpenProblemsRoute: typeof OpenProblemsRoute
+  PocketsRoute: typeof PocketsRoute
   PodcastRoute: typeof PodcastRouteWithChildren
   ProofLayersRoute: typeof ProofLayersRoute
   RedactedRoute: typeof RedactedRoute
@@ -669,6 +694,7 @@ export interface RootRouteChildren {
   RhoRoute: typeof RhoRoute
   SayRoute: typeof SayRoute
   SmartContractsRoute: typeof SmartContractsRoute
+  SupportersRoute: typeof SupportersRoute
   TokenomicsRoute: typeof TokenomicsRouteWithChildren
   UniversaltimesRoute: typeof UniversaltimesRoute
   Web3Route: typeof Web3RouteWithChildren
@@ -835,6 +861,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpenProblemsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pockets': {
+      id: '/pockets'
+      path: '/pockets'
+      fullPath: '/pockets'
+      preLoaderRoute: typeof PocketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/podcast': {
       id: '/podcast'
       path: '/podcast'
@@ -882,6 +915,13 @@ declare module '@tanstack/react-router' {
       path: '/smart-contracts'
       fullPath: '/smart-contracts'
       preLoaderRoute: typeof SmartContractsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supporters': {
+      id: '/supporters'
+      path: '/supporters'
+      fullPath: '/supporters'
+      preLoaderRoute: typeof SupportersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tokenomics': {
@@ -1121,6 +1161,7 @@ const rootRouteChildren: RootRouteChildren = {
   MusicRoute: MusicRoute,
   MvtRoute: MvtRoute,
   OpenProblemsRoute: OpenProblemsRoute,
+  PocketsRoute: PocketsRoute,
   PodcastRoute: PodcastRouteWithChildren,
   ProofLayersRoute: ProofLayersRoute,
   RedactedRoute: RedactedRoute,
@@ -1128,6 +1169,7 @@ const rootRouteChildren: RootRouteChildren = {
   RhoRoute: RhoRoute,
   SayRoute: SayRoute,
   SmartContractsRoute: SmartContractsRoute,
+  SupportersRoute: SupportersRoute,
   TokenomicsRoute: TokenomicsRouteWithChildren,
   UniversaltimesRoute: UniversaltimesRoute,
   Web3Route: Web3RouteWithChildren,

@@ -37,10 +37,16 @@ export function LandingHero() {
           where anyone can check it. That is the whole idea, and it takes about thirty seconds
           to see how it runs.
         </p>
+        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-fg">
+          Start your own pocket of sanity. The protocol is public and open, nobody is in
+          charge of it, and anyone can clone it, run a node, and start counting the finished
+          work where they live.
+        </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Btn href="#loop" primary>
             How it works
           </Btn>
+          <Btn href="/start">Start a pocket</Btn>
           <Btn href="/dollar">Fund the test</Btn>
         </div>
       </div>

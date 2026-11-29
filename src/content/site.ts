@@ -4,7 +4,7 @@ export const site = {
   palindrome: "Sorandall",
   wordmarkLeft: "Extropy",
   wordmarkRight: "Engine",
-  tagline: "Standing from closed loops.",
+  tagline: "Start your own pocket of sanity.",
   description:
     "Extropy Engine — protocol, papers, and systems work by Randall Gossett. A free book, three studio albums, and research on entropy reduction and emergence-first governance.",
   year: 2026,
@@ -36,6 +36,7 @@ export const primaryNav: readonly NavItem[] = [
   { label: "Book", href: "/book" },
   { label: "The Dollar", href: "/dollar" },
   { label: "Supporters", href: "/supporters" },
+  { label: "Pockets", href: "/pockets" },
   {
     label: "Library",
     href: "/papers",
