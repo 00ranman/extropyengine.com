@@ -25,6 +25,12 @@ ErrorDocument 404 /404.html
   # static host; mirror them here so the URLs still land where they point.
   RewriteRule ^it/?$ /key#it [R=301,L,NE]
   RewriteRule ^if-then/?$ /smart-contracts [R=301,L]
+  # The /start/<door> routes are client-side redirects to sections of /start;
+  # mirror them here so the URLs land on the right door.
+  RewriteRule ^start/money/?$ /start#money [R=301,L,NE]
+  RewriteRule ^start/ai/?$ /start#ai [R=301,L,NE]
+  RewriteRule ^start/governance/?$ /start#governance [R=301,L,NE]
+  RewriteRule ^start/physics/?$ /start#physics [R=301,L,NE]
   # Anything that is not a real file or a real prerendered page is a 404.
   # Serving the homepage there made probe routes duplicate the homepage
   # (SEO basics audit); a missing page now says so.
