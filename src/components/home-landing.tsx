@@ -64,6 +64,10 @@ export function LandingHero() {
         <p className="mt-6 font-mono text-[11px] tracking-[0.08em] text-dim">
           1 supporter funds the test right now. The first 100 sit on the founding wall.
         </p>
+        <p className="mx-auto mt-4 max-w-md border border-primary/18 px-4 py-3 font-mono text-[11px] leading-relaxed text-dim">
+          SPECIMEN RECEIPT · Need: fence line cleared · Both sides tapped done · Loop:
+          closed · Standing minted on close
+        </p>
       </div>
     </section>
   );
@@ -140,6 +144,11 @@ export function WinningBeat() {
           loop, and it holds on the next street over because the record is a protocol, not
           an app with an owner. Nobody waits for a hero. Nobody asks a platform for
           permission. That is the end state the test is testing for.
+        </p>
+        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+          It matters most where work evaporates hardest: in homeless communities and
+          nonprofits, where the work never stops and the record is nothing, and in every
+          neighborhood crew running on memory and trust.
         </p>
         <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
           Where it stands today: the spec is public, the record is open, 1 supporter funds
@@ -289,6 +298,7 @@ export function DeepDoors() {
     { label: "The music", href: "/music", note: "Lladnaros, on its own page, where it belongs", external: false },
     { label: "The code", href: "https://github.com/00ranman/extropy-engine", note: "The repo. Clone it and you are in it", external: true },
     { label: "The comparison", href: "/compare", note: "How this differs from gig apps and aid boards", external: false },
+    { label: "The founder", href: "/about", note: "Randall Gossett, and why he built this", external: false },
   ];
   return (
     <section className="px-[8vw] py-14 max-md:px-[6vw]">
