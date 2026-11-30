@@ -31,6 +31,17 @@ ErrorDocument 404 /404.html
   RewriteRule ^start/ai/?$ /start#ai [R=301,L,NE]
   RewriteRule ^start/governance/?$ /start#governance [R=301,L,NE]
   RewriteRule ^start/physics/?$ /start#physics [R=301,L,NE]
+  # HeyCatch short links: source-tagged paths printed in the social bios.
+  # They land on the homepage; the letter tags which profile the click
+  # came from (i Instagram, h Threads, f Facebook, y YouTube, t TikTok,
+  # r Reddit, x X). 302 because the targets may be re-pointed later.
+  RewriteRule ^i/?$ / [R=302,L]
+  RewriteRule ^h/?$ / [R=302,L]
+  RewriteRule ^f/?$ / [R=302,L]
+  RewriteRule ^y/?$ / [R=302,L]
+  RewriteRule ^t/?$ / [R=302,L]
+  RewriteRule ^r/?$ / [R=302,L]
+  RewriteRule ^x/?$ / [R=302,L]
   # Anything that is not a real file or a real prerendered page is a 404.
   # Serving the homepage there made probe routes duplicate the homepage
   # (SEO basics audit); a missing page now says so.
