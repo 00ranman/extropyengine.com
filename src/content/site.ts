@@ -34,6 +34,7 @@ export const primaryNav: readonly NavItem[] = [
       { label: "Connect", href: "/#follow" },
     ],
   },
+  { label: "Start here", href: "/start" },
   { label: "Book", href: "/book" },
   { label: "The Dollar", href: "/dollar" },
   { label: "Supporters", href: "/supporters" },

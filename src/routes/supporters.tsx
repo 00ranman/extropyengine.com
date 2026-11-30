@@ -12,25 +12,54 @@ export const Route = createFileRoute("/supporters")({
         content:
           "The public wall of Extropy Engine supporters, by number only. Every supporter keeps their number. The first 100 are Founding Supporters. Everything here is free either way; the dollar funds the work.",
       },
+      { property: "og:title", content: "Supporters — Extropy Engine" },
+      {
+        property: "og:description",
+        content:
+          "The public wall of Extropy Engine supporters, by number only. Every supporter keeps their number. The first 100 are Founding Supporters. Everything here is free either way; the dollar funds the work.",
+      },
     ],
   }),
 });
 
 function useSupporterCount() {
-  const [count, setCount] = useState<number | null>(null);
+  // The initial values mirror public/supporter-count.json (count 1,
+  // updated 2026-11-19) so the count and the wall are baked into the
+  // served HTML instead of appearing only after the fetch. The effect
+  // below still refreshes both live.
+  const [state, setState] = useState<{ count: number; updated: string }>({
+    count: 1,
+    updated: "2026-11-19T06:15:00Z",
+  });
   useEffect(() => {
     let live = true;
     fetch("/supporter-count.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (live && d && typeof d.count === "number") setCount(d.count);
+        if (live && d && typeof d.count === "number") {
+          setState({
+            count: d.count,
+            updated: typeof d.updated === "string" ? d.updated : "2026-11-19T06:15:00Z",
+          });
+        }
       })
       .catch(() => {});
     return () => {
       live = false;
     };
   }, []);
-  return count;
+  return state;
+}
+
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 function NumberGrid({ from, to }: { from: number; to: number }) {
@@ -48,17 +77,39 @@ function NumberGrid({ from, to }: { from: number; to: number }) {
   );
 }
 
+function FoundingGrid({ count }: { count: number }) {
+  const slots: number[] = [];
+  for (let n = 1; n <= 100; n += 1) slots.push(n);
+  return (
+    <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
+      {slots.map((n) => {
+        const filled = n <= count;
+        return (
+          <div
+            key={n}
+            className={filled ? "border border-primary/18 px-3 py-2" : "border border-primary/8 px-3 py-2 opacity-60"}
+          >
+            <div className="font-mono text-[9px] tracking-[0.18em] text-dim uppercase">
+              {filled ? "Supporter" : "Open"}
+            </div>
+            <div className={`font-display text-lg tracking-[0.03em] ${filled ? "text-fg" : "text-dim"}`}>#{n}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function Wall({ count }: { count: number }) {
   if (count <= 0) {
     return <p>Nobody is on the wall yet. Number 1 is open.</p>;
   }
-  const foundingTop = Math.min(count, 100);
   return (
     <div className="space-y-8">
       <section className="space-y-4">
         <h2 className="font-display text-2xl tracking-[0.04em] text-fg">Founding Supporters</h2>
         <p>The first 100 numbers. When the count passes 100, this section is full and stays full.</p>
-        <NumberGrid from={1} to={foundingTop} />
+        <FoundingGrid count={count} />
       </section>
       {count > 100 ? (
         <section className="space-y-4">
@@ -71,7 +122,7 @@ function Wall({ count }: { count: number }) {
 }
 
 function SupportersPage() {
-  const count = useSupporterCount();
+  const { count, updated } = useSupporterCount();
   return (
     <SiteShell>
       <article className="mx-auto max-w-2xl px-6 py-14 md:px-8 md:py-20">
@@ -89,7 +140,10 @@ function SupportersPage() {
             up here or not. The dollar does not gate a single page, paper, or song. It funds the work so the
             work can stay free.
           </p>
-          {count !== null ? <Wall count={count} /> : null}
+          <p className="font-mono text-[12px] tracking-[0.14em] text-dim uppercase">
+            {count} supporter{count === 1 ? "" : "s"} on the wall · Count updated {formatDate(updated)}
+          </p>
+          <Wall count={count} />
           <p>
             The goal is ten thousand. If you want a number, it is one dollar a month.
           </p>

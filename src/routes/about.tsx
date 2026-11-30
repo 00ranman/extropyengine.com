@@ -11,6 +11,12 @@ export const Route = createFileRoute("/about")({
         content:
           "Randall Gossett, founder of Extropy Engine LLC in Maxwell, Texas. Nobody keeps score of everyday help. The Extropy Engine is a free, open protocol that writes it down in public.",
       },
+      { property: "og:title", content: "About — Extropy Engine" },
+      {
+        property: "og:description",
+        content:
+          "Randall Gossett, founder of Extropy Engine LLC in Maxwell, Texas. Nobody keeps score of everyday help. The Extropy Engine is a free, open protocol that writes it down in public.",
+      },
     ],
   }),
 });

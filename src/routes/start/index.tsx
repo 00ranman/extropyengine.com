@@ -13,6 +13,12 @@ export const Route = createFileRoute("/start/")({
         content:
           "Why reward systems are broken. Why AI alignment fails. Why institutions drift. What if the useful part is measurable.",
       },
+      { property: "og:title", content: "Which problem is yours? — Extropy Engine" },
+      {
+        property: "og:description",
+        content:
+          "Why reward systems are broken. Why AI alignment fails. Why institutions drift. What if the useful part is measurable.",
+      },
     ],
   }),
 });
