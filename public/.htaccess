@@ -21,6 +21,10 @@ ErrorDocument 404 /404.html
   RewriteRule ^pricing/?$ /dollar [R=301,L]
   RewriteRule ^features/?$ /how-it-runs [R=301,L]
   RewriteRule ^customers/?$ /supporters [R=301,L]
+  # Client-side redirect stubs in the app (/it, /if-then) cannot run on a
+  # static host; mirror them here so the URLs still land where they point.
+  RewriteRule ^it/?$ /key#it [R=301,L,NE]
+  RewriteRule ^if-then/?$ /smart-contracts [R=301,L]
   # Anything that is not a real file or a real prerendered page is a 404.
   # Serving the homepage there made probe routes duplicate the homepage
   # (SEO basics audit); a missing page now says so.

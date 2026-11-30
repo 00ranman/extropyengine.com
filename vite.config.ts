@@ -194,6 +194,7 @@ export default defineConfig(({ command, mode }) => {
               { path: "/web3/governance" },
               { path: "/web3/truth" },
               { path: "/build" },
+              { path: "/how-it-runs" },
             ],
           }
         : {},

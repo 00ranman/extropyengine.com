@@ -146,7 +146,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div>
           © {site.year} {site.name.toUpperCase()} — {site.person}
         </div>
-        <div>
+        <div className="flex gap-5">
+          <Link to="/how-it-runs" className="uppercase hover:text-primary">
+            How it runs
+          </Link>
           <Link to="/about" className="uppercase hover:text-primary">
             About
           </Link>
