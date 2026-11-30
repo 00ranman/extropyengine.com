@@ -13,6 +13,14 @@ const ready =
   existsSync(".output/public/.htaccess");
 
 if (ready) {
+  // The vite build can exit non-zero on warnings while still producing a
+  // complete output, so the canonical injection keys off the output
+  // existing, not the build's exit status.
+  const inject = spawnSync("node", ["scripts/inject-canonical.mjs"], {
+    stdio: "inherit",
+    env: process.env,
+  });
+  if (inject.status !== 0) process.exit(inject.status ?? 1);
   console.log("Hostinger static output ready at .output/public");
   process.exit(0);
 }

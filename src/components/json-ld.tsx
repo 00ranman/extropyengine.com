@@ -40,6 +40,16 @@ export function JsonLd() {
         member: { "@id": `${origin}/#person` },
       },
       {
+        "@type": "Organization",
+        "@id": `${origin}/#org`,
+        name: "Extropy Engine",
+        url: origin,
+        logo: `${origin}/favicon.svg`,
+        description:
+          "A free, open protocol that turns everyday help into a public record. Anyone anywhere can start their own pocket from the spec.",
+        sameAs: socials.map((s) => s.href),
+      },
+      {
         "@type": "Service",
         "@id": `${origin}/#service`,
         name: "Extropy Engine",

@@ -26,6 +26,8 @@ function AboutPage() {
         <img
           src="/founder.jpg"
           alt="Randall Gossett"
+          width={150}
+          height={150}
           className="mb-8 w-40 border border-primary/18"
         />
         <div className="space-y-5 text-[15px] leading-[1.8] text-muted">
