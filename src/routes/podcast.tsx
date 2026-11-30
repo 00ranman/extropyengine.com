@@ -6,7 +6,7 @@ import { getBed, isPlayingPath, toggleSrc } from "@/lib/audio-bed";
 
 export const Route = createFileRoute("/podcast")({
   head: () => ({
-    meta: [{ title: "Extropy Engine — Podcast" }],
+    meta: [{ title: "Extropy Engine Podcast: Episodes" }, { name: "description", content: "The Extropy Engine podcast: episodes on the protocol, the papers, and the build, with show notes and the full archive. Free to listen." }],
     links: [
       {
         rel: "alternate",
@@ -162,6 +162,8 @@ function PodcastPage() {
         <img
           src={featuredSeries.cover}
           alt={`${featuredSeries.name} cover art`}
+          width={3840}
+          height={2160}
           className="mt-5 w-full border border-amber-300/40"
           loading="lazy"
         />

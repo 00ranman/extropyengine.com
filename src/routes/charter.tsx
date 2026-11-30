@@ -9,7 +9,7 @@ export const Route = createFileRoute("/charter")({
       {
         name: "description",
         content:
-          "Process charter. Claim to vertex to XP and CT to L to EP. Not payroll. Not the Codex.",
+          "The Distributed Charter of the Extropy Engine: the agreement nodes run under, written to be cloned. The rules are the product; nobody signs anything away.",
       },
     ],
   }),

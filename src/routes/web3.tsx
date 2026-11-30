@@ -8,7 +8,7 @@ export const Route = createFileRoute("/web3")({
       {
         name: "description",
         content:
-          "Web3 failed because the unit was a bag. This is keys on a box, a signed loop, both edges, no gas. Clone it.",
+          "Web3 failed because the unit was a bag. This is keys on a box, a signed loop, both edges, no gas. Clone it and run your own.",
       },
     ],
   }),

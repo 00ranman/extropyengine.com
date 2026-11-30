@@ -3,7 +3,7 @@ import { EssayLayout } from "@/components/essay-layout";
 
 export const Route = createFileRoute("/web3/identity")({
   head: () => ({
-    meta: [{ title: "Identity — Extropy Engine" }],
+    meta: [{ title: "Identity: Yours, Not a Platform's — Extropy Engine" }, { name: "description", content: "Identity in the Extropy Engine: your ledger stays on your device, a verifier gets a yes or a no, and looking at a record leaves footprints." }],
   }),
   component: Page,
 });

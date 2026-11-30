@@ -2,7 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { EssayLayout } from "@/components/essay-layout";
 import { docsIndex, docsPages, docsFiles, docsPapers, earlierDocs } from "@/content/site";
 
-export const Route = createFileRoute("/docs/")({ component: Docs });
+export const Route = createFileRoute("/docs/")({ head: () => ({
+    meta: [
+      { title: "Papers and Documents: The Full Index" },
+      { name: "description", content: "Every Extropy Engine paper, spec, and document in one index: the Codex, the technical spec, the charter, and the research library. All free." },
+    ],
+  }),
+  component: Docs });
 
 function isOnSitePage(href: string) {
   return href.startsWith("/") && !/\.pdf($|\?)/i.test(href);

@@ -3,7 +3,7 @@ import { EssayLayout } from "@/components/essay-layout";
 
 export const Route = createFileRoute("/web3/node")({
   head: () => ({
-    meta: [{ title: "Clone a node — Extropy Engine" }],
+    meta: [{ title: "Clone a Node, Run Your Own — Extropy Engine" }, { name: "description", content: "Clone a node: the Extropy Engine is a public protocol, so anyone can run their own node from the spec. No permission, no center, no franchise." }],
   }),
   component: Page,
 });

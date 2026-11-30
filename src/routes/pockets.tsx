@@ -14,11 +14,11 @@ export const Route = createFileRoute("/pockets")({
   component: PocketsPage,
   head: () => ({
     meta: [
-      { title: "Pockets — Extropy Engine" },
+      { title: "Pockets: Start Your Own — Extropy Engine" },
       {
         name: "description",
         content:
-          "A pocket is any group running the Extropy Engine protocol on its own: their place, their people, their rules. The list starts empty. Pocket #1 forms when somebody starts one.",
+          "A pocket is a local start of the Extropy Engine: your place, your people, your rules from the spec. Anyone anywhere can start one. Here is how.",
       },
     ],
   }),

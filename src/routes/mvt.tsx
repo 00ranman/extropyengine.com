@@ -2,7 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { EssayLayout } from "@/components/essay-layout";
 import { exercises } from "@/content/essays";
 
-export const Route = createFileRoute("/mvt")({ component: Mvt });
+export const Route = createFileRoute("/mvt")({ head: () => ({
+    meta: [
+      { title: "The Minimum Viable Test — Extropy Engine" },
+      { name: "description", content: "The smallest live test of the Extropy Engine: one need posted, one job done, one signed receipt both sides can check. The whole loop, smallest size." },
+    ],
+  }),
+  component: Mvt });
 
 function Mvt() {
   return (

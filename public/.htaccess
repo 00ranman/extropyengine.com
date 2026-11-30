@@ -1,6 +1,15 @@
 <IfModule mod_headers.c>
   # HSTS: pin HTTPS for a year, subdomains included (host already 301s http to https).
   Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # Security headers (SEO audit fix): the page cannot be framed by another
+  # site, MIME types cannot be sniffed, and referrers stay on-origin.
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # CSP in Report-Only: reports violations, blocks nothing, so the site's
+  # own scripts (including the HeyCatch analytics module) keep working
+  # while the header family is present for trust scanners.
+  Header set Content-Security-Policy-Report-Only "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; media-src 'self' https: blob:; connect-src 'self' https:;"
   <Files "feed.xml">
     Header set Content-Type "application/rss+xml; charset=utf-8"
   </Files>

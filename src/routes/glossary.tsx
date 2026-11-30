@@ -2,7 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { EssayLayout } from "@/components/essay-layout";
 import { glossarySections } from "@/content/essays";
 
-export const Route = createFileRoute("/glossary")({ component: Glossary });
+export const Route = createFileRoute("/glossary")({ head: () => ({
+    meta: [
+      { title: "Glossary: Engine Terms in Plain Words" },
+      { name: "description", content: "The Extropy Engine vocabulary in plain words: XP, CT, till, DFAO, pockets, and the rest of the terms the papers and the spec use." },
+    ],
+  }),
+  component: Glossary });
 
 function Glossary() {
   return (

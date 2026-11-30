@@ -10,7 +10,7 @@ export const Route = createFileRoute("/compare")({
       {
         name: "description",
         content:
-          "Local work runs through gig platforms, mutual-aid boards, and word of mouth. None of them keep a public record. The Extropy Engine is the record layer: who holds the record, what your history is worth, and who can change the rules.",
+          "Gig platforms take a cut and keep the record. Mutual-aid boards run on trust. The Extropy Engine writes the work down in public and takes nothing.",
       },
       {
         property: "og:title",

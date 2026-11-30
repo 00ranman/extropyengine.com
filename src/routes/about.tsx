@@ -5,17 +5,17 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () => ({
     meta: [
-      { title: "About — Extropy Engine" },
+      { title: "About Randall Gossett — Extropy Engine" },
       {
         name: "description",
         content:
-          "Randall Gossett, founder of Extropy Engine LLC in Maxwell, Texas. Nobody keeps score of everyday help. The Extropy Engine is a free, open protocol that writes it down in public.",
+          "Randall Gossett, founder of Extropy Engine LLC in Maxwell, Texas. Nobody keeps score of everyday help. The Engine writes it down in public.",
       },
-      { property: "og:title", content: "About — Extropy Engine" },
+      { property: "og:title", content: "About Randall Gossett — Extropy Engine" },
       {
         property: "og:description",
         content:
-          "Randall Gossett, founder of Extropy Engine LLC in Maxwell, Texas. Nobody keeps score of everyday help. The Extropy Engine is a free, open protocol that writes it down in public.",
+          "Randall Gossett, founder of Extropy Engine LLC in Maxwell, Texas. Nobody keeps score of everyday help. The Engine writes it down in public.",
       },
     ],
   }),

@@ -7,7 +7,7 @@ import { getBed, isPlayingPath, toggleSrc } from "@/lib/audio-bed";
 export const Route = createFileRoute("/redacted")({
   head: () => ({
     meta: [
-      { title: "Redacted — Extropy Engine" },
+      { title: "Redacted: What Stayed Off the Record" },
       { name: "description", content: redacted.description },
       { name: "robots", content: "noindex" },
     ],

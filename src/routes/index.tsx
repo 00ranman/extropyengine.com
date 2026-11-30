@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Somebody did the work and nobody wrote it down. The Extropy Engine is a public record where finished work gets counted, in the open, where anyone can check it. Everything is free. A dollar a month funds the test.",
+          "The Extropy Engine is a free, open protocol that turns everyday help into a public record: post a need, tap done, both sides get a signed receipt.",
       },
       { property: "og:title", content: "Extropy Engine: Work, Written Down in Public" },
       {

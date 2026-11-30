@@ -21,7 +21,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "The Extropy Engine is a public record where finished work gets counted, in the open, where anyone can check it. Everything is free. Supporters fund the test for a dollar a month.",
+          "The Extropy Engine is a public record where finished work gets counted, in the open, where anyone can check it. Everything is free.",
       },
       { name: "author", content: "Randall Gossett" },
       { name: "apple-mobile-web-app-title", content: "Extropy Engine" },

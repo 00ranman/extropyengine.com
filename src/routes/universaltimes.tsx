@@ -22,7 +22,13 @@ import {
   weeksInYear,
 } from "@/lib/timekeeping";
 
-export const Route = createFileRoute("/universaltimes")({ component: UniversalTimes });
+export const Route = createFileRoute("/universaltimes")({ head: () => ({
+    meta: [
+      { title: "Universal Times — Extropy Engine" },
+      { name: "description", content: "Universal Times, the Extropy Engine's own paper: issues and records from the network, set like a newspaper because the record is the product." },
+    ],
+  }),
+  component: UniversalTimes });
 
 function UniversalTimes() {
   const [calWeek, setCalWeek] = useState(() =>

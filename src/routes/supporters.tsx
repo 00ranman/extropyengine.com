@@ -6,11 +6,11 @@ export const Route = createFileRoute("/supporters")({
   component: SupportersPage,
   head: () => ({
     meta: [
-      { title: "Supporters · Extropy Engine" },
+      { title: "Supporters: the Founding Wall — Extropy Engine" },
       {
         name: "description",
         content:
-          "The public wall of Extropy Engine supporters, by number only. Every supporter keeps their number. The first 100 are Founding Supporters. Everything here is free either way; the dollar funds the work.",
+          "The public wall of Extropy Engine supporters, by number only. The first 100 are Founding Supporters. Everything is free; the dollar funds the work.",
       },
       { property: "og:title", content: "Supporters — Extropy Engine" },
       {

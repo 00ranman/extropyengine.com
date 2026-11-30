@@ -2,7 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { EssayLayout } from "@/components/essay-layout";
 import { proofLayers } from "@/content/essays";
 
-export const Route = createFileRoute("/proof-layers")({ component: ProofLayers });
+export const Route = createFileRoute("/proof-layers")({ head: () => ({
+    meta: [
+      { title: "Proof Layers: How a Claim Gets Checked" },
+      { name: "description", content: "The layers of proof under an Extropy Engine receipt: what was claimed, what was measured, who looked, and what the record shows when a loop closes." },
+    ],
+  }),
+  component: ProofLayers });
 
 function ProofLayers() {
   return (

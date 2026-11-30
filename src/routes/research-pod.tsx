@@ -7,8 +7,7 @@ import { getBed, isPlayingPath, toggleSrc } from "@/lib/audio-bed";
 export const Route = createFileRoute("/research-pod")({
   head: () => ({
     meta: [
-      { title: "Research Pod — Extropy Engine" },
-      { name: "description", content: researchLog.description },
+      { title: "The Research Pod — Extropy Engine" }, { name: "description", content: "The Research Pod: working notes from the dig through two years of chats and drafts, the raw material that became the book and the papers." },
     ],
     links: [
       {

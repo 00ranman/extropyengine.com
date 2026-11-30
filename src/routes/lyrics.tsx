@@ -9,7 +9,7 @@ import { catalogLock, jobForSlug } from "@/content/track-jobs";
 export const Route = createFileRoute("/lyrics")({
   head: () => ({
     meta: [
-      { title: "Lyrics — Lladnaros" },
+      { title: "Lladnaros Lyrics: Every Song's Words" },
       {
         name: "description",
         content:

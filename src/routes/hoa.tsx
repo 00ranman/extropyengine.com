@@ -14,11 +14,11 @@ export const Route = createFileRoute("/hoa")({
   component: HoaPage,
   head: () => ({
     meta: [
-      { title: "HOA takeover — Extropy Engine" },
+      { title: "Taking Over an HOA — Extropy Engine" },
       {
         name: "description",
         content:
-          "Take the jobs. Keep the book. Clone the app. Run it on a laptop. Make the HOA irrelevant by doing the work.",
+          "How an HOA gets taken over by the people who live under it: the Extropy Engine run on a homeowners association, receipts instead of board minutes.",
       },
     ],
   }),

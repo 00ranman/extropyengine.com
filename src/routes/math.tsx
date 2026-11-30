@@ -4,10 +4,10 @@ import { EssayLayout } from "@/components/essay-layout";
 export const Route = createFileRoute("/math")({
   head: () => ({
     meta: [
-      { title: "Math — Extropy Engine" },
+      { title: "Meter Math: the Engine's Formulas" },
       {
         name: "description",
-        content: "The letters that are not tokens. Mint formula, Auto H, three leaks.",
+        content: "Meter Math: the formulas under the Extropy Engine. The mint formula, XP, CT, and the till, with the arithmetic shown so anyone can check it.",
       },
     ],
   }),

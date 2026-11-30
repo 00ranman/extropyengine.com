@@ -18,6 +18,22 @@ export function EssayLayout({
   return (
     <SiteShell>
       <article className="mx-auto max-w-2xl px-6 py-14 md:px-8 md:py-20">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: title,
+              author: {
+                "@type": "Person",
+                name: "Randall Gossett",
+                url: "https://extropyengine.com/about",
+              },
+              publisher: { "@type": "Organization", name: "Extropy Engine", url: "https://extropyengine.com" },
+            }),
+          }}
+        />
         <Link
           to={backTo}
           className="mb-8 inline-block text-[11px] tracking-[0.22em] text-dim uppercase transition-colors hover:text-primary"

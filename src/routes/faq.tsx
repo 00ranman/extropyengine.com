@@ -6,7 +6,7 @@ export const Route = createFileRoute("/faq")({
   component: FaqPage,
   head: () => ({
     meta: [
-      { title: "FAQ — Extropy Engine" },
+      { title: "FAQ: Straight Answers — Extropy Engine" },
       {
         name: "description",
         content:

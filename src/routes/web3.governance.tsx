@@ -3,7 +3,7 @@ import { EssayLayout } from "@/components/essay-layout";
 
 export const Route = createFileRoute("/web3/governance")({
   head: () => ({
-    meta: [{ title: "Governance — Extropy Engine" }],
+    meta: [{ title: "Governance Without an Office — Extropy Engine" }, { name: "description", content: "Governance in the Extropy Engine: votes spent from local standing, weight that decays with distance, and no office at the top to capture." }],
   }),
   component: Page,
 });

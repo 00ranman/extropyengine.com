@@ -4,10 +4,10 @@ import { EssayLayout } from "@/components/essay-layout";
 export const Route = createFileRoute("/defaults")({
   head: () => ({
     meta: [
-      { title: "Defaults — Extropy Engine" },
+      { title: "Defaults: the Settings That Ship — Extropy Engine" },
       {
         name: "description",
-        content: "H_cap, λ, β, leaks. Who may change them. Publish before the first live till.",
+        content: "The defaults are the real policy: what the Extropy Engine ships turned on, what stays off, who may change a default, and why each one is set that way.",
       },
     ],
   }),

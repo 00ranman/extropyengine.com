@@ -6,10 +6,10 @@ export const Route = createFileRoute("/hoa/sunset-oaks")({
   component: SunsetOaksPage,
   head: () => ({
     meta: [
-      { title: "Sunset Oaks — Extropy Engine" },
+      { title: "Sunset Oaks HOA — Extropy Engine" },
       {
         name: "description",
-        content: "Sunset Oaks is the first MESO. Clone the app. Run it on a laptop. Crews are MICROs.",
+        content: "Sunset Oaks is a neighborhood in Maxwell, Texas: the local ground where the Extropy Engine's pocket idea meets an actual street and an actual HOA.",
       },
     ],
   }),

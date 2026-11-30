@@ -5,11 +5,11 @@ import { liveGaps } from "@/content/open-gaps";
 export const Route = createFileRoute("/build")({
   head: () => ({
     meta: [
-      { title: "Build — Extropy Engine" },
+      { title: "What's Needed — Extropy Engine" },
       {
         name: "description",
         content:
-          "The git is the network. Clone it. Close a loop. Building the missing pieces is posted work.",
+          "What the Extropy Engine still needs built: the router box, the mesh kits, the app, and the people. The build list, posted in public.",
       },
     ],
   }),

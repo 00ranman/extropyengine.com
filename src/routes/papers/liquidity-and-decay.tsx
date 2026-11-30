@@ -11,7 +11,7 @@ export const Route = createFileRoute("/papers/liquidity-and-decay")({
       {
         name: "description",
         content:
-          "Working paper. Why a transferable bag turns verification into a market. How Extropy Engine couples state resolution to decay instead. Codex letters not remapped.",
+          "Working paper: why a transferable bag turns verification into a market, and how the Extropy Engine couples standing to closed loops instead.",
       },
     ],
   }),

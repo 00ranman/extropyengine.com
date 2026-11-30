@@ -17,11 +17,11 @@ export const Route = createFileRoute("/dollar")({
   component: DollarPage,
   head: () => ({
     meta: [
-      { title: "The Dollar — Extropy Engine" },
+      { title: "The Dollar: Fund the Test — Extropy Engine" },
       {
         name: "description",
         content:
-          "Unfuck the World for a Dollar: one dollar a month from ten thousand people funds the Extropy Engine full time. For profit, not a charity, no tax deduction. If he is wrong, you lost a dollar a month.",
+          "One dollar a month from ten thousand people funds the Extropy Engine full time. Not a charity, no tax deduction. If he is wrong, you lost a dollar.",
       },
       { property: "og:title", content: "The Dollar: fund the test for $1 a month" },
       {

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/instead")({
       {
         name: "description",
         content:
-          "Better carbon accounting than a credit. Better deficit path than a wipe speech. Same meters. Closed loops.",
+          "Better carbon accounting than a credit. A better deficit path than a wipe speech. The same meters, the same closed loops, pointed at bigger ledgers.",
       },
     ],
   }),

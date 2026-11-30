@@ -121,6 +121,8 @@ export function BookHero() {
         <img
           src={book.cover}
           alt="Unf*ck the World for a Dollar book cover"
+          width={1400}
+          height={1812}
           className="w-full max-w-[420px] border-[3px] border-[#1a1a1a] shadow-[0_0_60px_rgb(255_90_31_/_0.15),0_0_120px_rgb(120_40_200_/_0.08)]"
         />
       </div>
@@ -174,7 +176,9 @@ export function MusicSection() {
             <div className="relative aspect-square overflow-hidden">
               <img
                 src={track.art}
-                alt=""
+                alt={track.title}
+                width={1000}
+                height={1000}
                 className="glitch-art absolute inset-0"
                 crossOrigin="anonymous"
               />
@@ -254,6 +258,8 @@ function AlbumFlip({
         <img
           src={album.art}
           alt={album.title}
+          width={1000}
+          height={1000}
           className={`glitch-art absolute inset-0 ${flipped ? "pointer-events-none opacity-0" : "opacity-100"}`}
           crossOrigin="anonymous"
         />

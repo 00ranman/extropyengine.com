@@ -3,7 +3,7 @@ import { EssayLayout } from "@/components/essay-layout";
 
 export const Route = createFileRoute("/web3/truth")({
   head: () => ({
-    meta: [{ title: "Truth engine — Extropy Engine" }],
+    meta: [{ title: "Truth Engine: Receipts Over Claims" }, { name: "description", content: "The truth engine is not a ministry. It is a public record of receipts anyone can re-check, so a claim stands only where the loop actually closed." }],
   }),
   component: Page,
 });

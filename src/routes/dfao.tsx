@@ -2,7 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { EssayLayout } from "@/components/essay-layout";
 import { DFAO_NAME, dfaoPhases, dfaoScales } from "@/content/dfao";
 
-export const Route = createFileRoute("/dfao")({ component: DfaoDoc });
+export const Route = createFileRoute("/dfao")({ head: () => ({
+    meta: [
+      { title: "DFAOs: Fractal Organizations, No Bosses" },
+      { name: "description", content: "A DFAO is a Decentralized Fractal Autonomous Organization: the same rules at every scale, household to nation, no layer in charge of the ones below." },
+    ],
+  }),
+  component: DfaoDoc });
 
 function DfaoDoc() {
   return (

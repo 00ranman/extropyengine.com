@@ -3,7 +3,7 @@ import { EssayLayout } from "@/components/essay-layout";
 
 export const Route = createFileRoute("/web3/loop")({
   head: () => ({
-    meta: [{ title: "The loop — Extropy Engine" }],
+    meta: [{ title: "The Loop: Work That Comes Back — Extropy Engine" }, { name: "description", content: "The loop is the unit: a claim goes out, the work happens, the receipt comes back signed by the other side. If the loop does not close, nothing mints." }],
   }),
   component: Page,
 });

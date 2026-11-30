@@ -3,7 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { EssayLayout } from "@/components/essay-layout";
 import { SAY, repairTranscript } from "@/lib/stt-lexicon";
 
-export const Route = createFileRoute("/say")({ component: SayPage });
+export const Route = createFileRoute("/say")({ head: () => ({
+    meta: [
+      { title: "Say the Names — Extropy Engine" },
+      { name: "description", content: "Say the names: crediting the actual people who did the work, in public, instead of letting an institution take the bow for them." },
+    ],
+  }),
+  component: SayPage });
 
 type Rec = {
   start: () => void;

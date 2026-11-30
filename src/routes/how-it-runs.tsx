@@ -7,11 +7,11 @@ export const Route = createFileRoute("/how-it-runs")({
   component: HowItRunsPage,
   head: () => ({
     meta: [
-      { title: "How It Runs — Extropy Engine" },
+      { title: "How the Engine Runs, Step by Step" },
       {
         name: "description",
         content:
-          "How the Extropy Engine runs: post a need, do the work, both sides tap done, and the closed loop becomes a signed public receipt. Standing comes from closed loops, is never bought, and decays when it is not renewed.",
+          "How the Extropy Engine runs: a need is posted, the work gets done, both sides sign, and the closed loop becomes a public record. Step by step.",
       },
       { property: "og:title", content: "How It Runs — Extropy Engine" },
       {
@@ -38,6 +38,7 @@ function HowItRunsPage() {
 
   return (
     <SiteShell>
+      <h1 className="sr-only">How the Engine Runs, Step by Step</h1>
       <CallToArms />
       <EngineSection />
     </SiteShell>

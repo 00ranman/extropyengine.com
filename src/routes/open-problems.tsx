@@ -2,7 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { EssayLayout } from "@/components/essay-layout";
 import { closedGaps, liveGaps, gapCounts } from "@/content/open-gaps";
 
-export const Route = createFileRoute("/open-problems")({ component: OpenProblems });
+export const Route = createFileRoute("/open-problems")({ head: () => ({
+    meta: [
+      { title: "Open Problems the Engine Has Not Solved" },
+      { name: "description", content: "The unsolved problems in the Extropy Engine design, listed in public: admission at nation scale, collusion edges, and what the spec cannot answer yet." },
+    ],
+  }),
+  component: OpenProblems });
 
 function OpenProblems() {
   const liveSections = [...new Set(liveGaps.map((p) => p.section))];

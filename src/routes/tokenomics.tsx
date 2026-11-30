@@ -4,11 +4,11 @@ import { EssayLayout } from "@/components/essay-layout";
 export const Route = createFileRoute("/tokenomics")({
   head: () => ({
     meta: [
-      { title: "Tokenomics — Extropy Engine" },
+      { title: "Tokenomics: Meters, Not Bags — Extropy Engine" },
       {
         name: "description",
         content:
-          "How the meters couple. Not bags. XP, CT, IT, EP, CAT. No exchange.",
+          "Extropy Engine tokenomics: XP is a meter of work actually done, not a bag of coins. Non-transferable, no exchange, nothing to speculate on.",
       },
     ],
   }),
