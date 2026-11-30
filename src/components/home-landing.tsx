@@ -61,6 +61,9 @@ export function LandingHero() {
           <Btn href="/start">Start a pocket</Btn>
           <Btn href="/dollar">Fund the test</Btn>
         </div>
+        <p className="mt-6 font-mono text-[11px] tracking-[0.08em] text-dim">
+          1 supporter funds the test right now. The first 100 sit on the founding wall.
+        </p>
       </div>
     </section>
   );
@@ -95,6 +98,66 @@ export function ReceiptBeat() {
           No tokens, no staking, nothing to buy or sell. Standing comes from closed loops and
           is never for sale.
         </p>
+        <div className="mx-auto mt-6 max-w-xl border border-primary/18 px-5 py-4 text-left">
+          <p className="font-mono text-[10px] tracking-[0.24em] text-dim uppercase">
+            Specimen — the format from the spec. Not a real record.
+          </p>
+          <div className="mt-3 space-y-1 font-mono text-[13px] leading-relaxed text-muted">
+            <p>Need posted: clear the fallen fence line, 40 ft</p>
+            <p>Work done: cleared and hauled</p>
+            <p>Posted by: Neighbor A · Done by: Neighbor B</p>
+            <p>Both sides tapped done: yes</p>
+            <p>Loop: closed · Receipt: signed by both keys</p>
+            <p>Standing: minted to Neighbor B on close</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WinningBeat() {
+  const claims = [
+    "Both sides tap done, or there is no receipt. One side alone cannot mint a record.",
+    "Standing is never for sale and cannot be transferred. It is earned from closed loops or it does not exist.",
+    "Standing leaks: 1% of what remains, every 10 days, so a reputation has to be maintained with fresh work.",
+    "Verification is yes or no. A verifier gets the answer, never the underlying file.",
+    "Your ledger lives on your own node. Keys stay on your box, and the network never receives your raw entries.",
+    "Rooms can set their own local rules. No room can rewrite anyone's standing or cash it out.",
+  ];
+  return (
+    <section className={sectionShell}>
+      <div className="mx-auto max-w-2xl text-center">
+        <Kicker>The point</Kicker>
+        <h2 className="font-display mt-2 text-[clamp(22px,3.4vw,34px)] tracking-[0.03em] text-fg">
+          What winning looks like
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+          A street where the finished work is just counted. Somebody&apos;s fence got fixed,
+          somebody&apos;s shift got covered, somebody&apos;s kid got a ride, and instead of
+          evaporating, all of it sits on a public record that anyone on the street can walk
+          and read. The people who show up carry standing that proves it, earned loop by
+          loop, and it holds on the next street over because the record is a protocol, not
+          an app with an owner. Nobody waits for a hero. Nobody asks a platform for
+          permission. That is the end state the test is testing for.
+        </p>
+        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+          Where it stands today: the spec is public, the record is open, 1 supporter funds
+          the test, and the first pockets are the ones early readers start themselves.
+        </p>
+        <div className="mt-6">
+          <RoleTag>The protocol claims</RoleTag>
+        </div>
+        <ul className="mx-auto mt-3 max-w-xl space-y-2 text-left text-[15px] leading-relaxed text-muted">
+          {claims.map((c) => (
+            <li key={c.slice(0, 24)} className="border border-primary/18 px-5 py-3">
+              {c}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-7">
+          <Btn href="/compare">See how it compares</Btn>
+        </div>
       </div>
     </section>
   );
@@ -225,6 +288,7 @@ export function DeepDoors() {
     { label: "The papers", href: "/papers", note: "Charters, codex, field notes", external: false },
     { label: "The music", href: "/music", note: "Lladnaros, on its own page, where it belongs", external: false },
     { label: "The code", href: "https://github.com/00ranman/extropy-engine", note: "The repo. Clone it and you are in it", external: true },
+    { label: "The comparison", href: "/compare", note: "How this differs from gig apps and aid boards", external: false },
   ];
   return (
     <section className="px-[8vw] py-14 max-md:px-[6vw]">
@@ -323,6 +387,35 @@ export function ProofStrip() {
             </div>
           ))}
         </div>
+        <p className="mt-8 text-center font-mono text-[11px] tracking-[0.08em] text-dim">
+          Also on record:{" "}
+          <a
+            href="https://orcid.org/0009-0003-1137-0664"
+            target="_blank"
+            rel="noreferrer"
+            className="text-primary hover:underline"
+          >
+            ORCID 0009-0003-1137-0664
+          </a>{" "}
+          ·{" "}
+          <a
+            href="https://scholar.google.com/citations?user=XuxocFgAAAAJ"
+            target="_blank"
+            rel="noreferrer"
+            className="text-primary hover:underline"
+          >
+            Google Scholar
+          </a>{" "}
+          ·{" "}
+          <a
+            href="https://archive.org/details/@lladnaros"
+            target="_blank"
+            rel="noreferrer"
+            className="text-primary hover:underline"
+          >
+            Internet Archive
+          </a>
+        </p>
       </div>
     </section>
   );

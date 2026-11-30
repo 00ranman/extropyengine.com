@@ -12,6 +12,8 @@
 </IfModule>
 AddType application/rss+xml .xml
 
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -19,7 +21,10 @@ AddType application/rss+xml .xml
   RewriteRule ^pricing/?$ /dollar [R=301,L]
   RewriteRule ^features/?$ /how-it-runs [R=301,L]
   RewriteRule ^customers/?$ /supporters [R=301,L]
+  # Anything that is not a real file or a real prerendered page is a 404.
+  # Serving the homepage there made probe routes duplicate the homepage
+  # (SEO basics audit); a missing page now says so.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  RewriteRule ^ - [R=404,L]
 </IfModule>

@@ -8,6 +8,7 @@ import {
   ProofStrip,
   ReceiptBeat,
   WallBeat,
+  WinningBeat,
 } from "@/components/home-landing";
 import { SiteShell } from "@/components/site-shell";
 
@@ -52,6 +53,7 @@ function Home() {
       </div>
       <ProofStrip />
       <ReceiptBeat />
+      <WinningBeat />
       <WallBeat />
       <DollarBeat />
       <DeepDoors />
