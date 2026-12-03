@@ -1,8 +1,74 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { SiteShell } from "@/components/site-shell";
 import { Btn } from "@/components/ui-bits";
 
 const VOTE_URL = "https://unstoppable-project.org/2026/randall-997d";
+
+// Voting opens December 14, 2026 at 10 AM Pacific = 18:00 UTC.
+const VOTE_OPENS_MS = Date.parse("2026-12-14T18:00:00Z");
+
+function pad(n: number) {
+  return String(Math.max(0, n)).padStart(2, "0");
+}
+
+function Countdown() {
+  const [now, setNow] = useState<number | null>(null);
+
+  useEffect(() => {
+    setNow(Date.now());
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  if (now !== null && now >= VOTE_OPENS_MS) {
+    return (
+      <div className="mt-10 border border-primary/18 px-5 py-5">
+        <p className="font-mono text-[11px] tracking-[0.14em] text-dim uppercase">
+          Voting is open now
+        </p>
+        <p className="mt-2 text-[15px] leading-relaxed text-muted">
+          The ballot is live. The button below and the code beside it both go to the same
+          place.
+        </p>
+      </div>
+    );
+  }
+
+  const diff = now === null ? null : VOTE_OPENS_MS - now;
+  const days = diff === null ? "--" : String(Math.floor(diff / 86_400_000));
+  const hours = diff === null ? "--" : pad(Math.floor(diff / 3_600_000) % 24);
+  const minutes = diff === null ? "--" : pad(Math.floor(diff / 60_000) % 60);
+  const seconds = diff === null ? "--" : pad(Math.floor(diff % 60_000 / 1000));
+
+  const cells: { value: string; label: string }[] = [
+    { value: days, label: "Days" },
+    { value: hours, label: "Hours" },
+    { value: minutes, label: "Minutes" },
+    { value: seconds, label: "Seconds" },
+  ];
+
+  return (
+    <div className="mt-10 border border-primary/18 px-5 py-5">
+      <p className="font-mono text-[11px] tracking-[0.14em] text-dim uppercase">
+        Voting opens in
+      </p>
+      <div className="mt-3 flex flex-wrap gap-6">
+        {cells.map((c) => (
+          <div key={c.label}>
+            <p className="font-display text-4xl text-fg tabular-nums">{c.value}</p>
+            <p className="mt-1 font-mono text-[11px] tracking-[0.14em] text-dim uppercase">
+              {c.label}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-[15px] leading-relaxed text-muted">
+        December 14, 2026 at 10 AM Pacific, noon Central.
+      </p>
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/unstoppable")({
   component: UnstoppablePage,
@@ -86,6 +152,8 @@ function UnstoppablePage() {
             This page exists for one reason: so the link, the QR code, and the reason to
             bother are all in one place when the voting opens.
           </p>
+
+          <Countdown />
 
           <div className="mt-10 flex flex-wrap items-start gap-8">
             <div className="max-w-sm">
