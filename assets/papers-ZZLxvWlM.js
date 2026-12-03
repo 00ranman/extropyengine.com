@@ -1,0 +1,1 @@
+import{r as e}from"./useRouter-80ermfqe.js";import{t}from"./site-shell-MX-Luran.js";import{a as n}from"./home-sections-k-fgriDR.js";var r=e();function i(){return(0,r.jsxs)(t,{children:[(0,r.jsx)(`h1`,{className:`sr-only`,children:`The Papers: Research Behind the Engine`}),(0,r.jsx)(n,{})]})}export{i as component};
