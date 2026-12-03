@@ -360,28 +360,8 @@ function PaperCard({ paper }: { paper: Paper }) {
     ? {}
     : { target: "_blank" as const, rel: "noreferrer" };
 
-  if (paper.academia) {
-    return (
-      <div className="flex flex-col border border-primary/18 bg-[rgb(20_12_8_/_0.45)] transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_12px_28px_rgb(255_90_31_/_0.12)]">
-        <a href={paper.href} {...linkProps} className="block px-[22px] pt-[22px] pb-[18px]">
-          <div className="mb-2.5 font-mono text-[10px] tracking-[0.25em] text-primary uppercase">
-            {paper.tag}
-          </div>
-          <h3 className="font-display text-base leading-snug font-normal tracking-[0.02em]">
-            {paper.title}
-          </h3>
-        </a>
-        <a
-          href={paper.academia}
-          target="_blank"
-          rel="noreferrer"
-          className="border-t border-primary/18 px-[22px] py-3 font-mono text-[11px] tracking-[0.18em] text-primary uppercase hover:bg-primary/8"
-        >
-          ↳ Read on Academia
-        </a>
-      </div>
-    );
-  }
+  // One door per paper: the card links to the native file or the Zenodo
+  // record (paper.href). There is no second door to a login wall.
   return (
     <a
       href={paper.href}
@@ -459,9 +439,6 @@ export function PapersSection() {
       </div>
 
       <div className="mt-10 flex flex-wrap justify-center gap-3.5">
-        <Btn href="https://rgossett1.academia.edu/research#papers" external>
-          All Papers on Academia →
-        </Btn>
         <Btn href="https://github.com/00ranman" external>
           Source on GitHub →
         </Btn>

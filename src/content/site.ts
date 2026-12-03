@@ -365,15 +365,11 @@ export const papers: Paper[] = [
     tag: "New · Journal article · 27 Nov 2026",
     title: "Loop Theory: A Notation for Whether the Loop Came Back",
     href: "https://doi.org/10.5281/zenodo.24616222",
-    academia:
-      "https://www.academia.edu/182148854/Loop_Theory_A_Notation_for_Whether_the_Loop_Came_Back",
   },
   {
     tag: "New · Working paper · 26 Nov 2026",
     title: "The Dollar Is the Test: A Funding Instrument, a Public Wager, and an Advertisement That Discloses Itself",
     href: "https://doi.org/10.5281/zenodo.24574957",
-    academia:
-      "https://www.academia.edu/182072914/The_Dollar_Is_the_Test_A_Funding_Instrument_a_Public_Wager_and_an_Advertisement_That_Discloses_Itself",
   },
   {
     tag: "Charter · 6 Sep 2026",
@@ -454,12 +450,12 @@ export const papers: Paper[] = [
     tag: "Framework · V4",
     title:
       "The Framework: An Emergence-First Theory of Adaptation, Governance, and Everything in Between",
-    href: "https://www.academia.edu/attachments/132017018/download_file?s=portfolio",
+    href: "https://doi.org/10.5281/zenodo.24520535",
   },
   {
     tag: "Philosophy",
     title: "Reality Forks: A Recursive Guide to Rethinking Everything",
-    href: "https://www.academia.edu/attachments/132024936/download_file?s=portfolio",
+    href: "https://doi.org/10.5281/zenodo.24520615",
   },
   {
     tag: "GUT",
@@ -478,7 +474,7 @@ export const earlierEditions: Paper[] = [
   {
     tag: "Music / Criticism · July 2026",
     title: "Signal, Loop, and Story",
-    href: "https://www.academia.edu/170725878/Signal_Loop_and_Story",
+    href: "https://doi.org/10.5281/zenodo.24520482",
   },
   {
     tag: "Codex · V2.0",
@@ -489,7 +485,6 @@ export const earlierEditions: Paper[] = [
     tag: "Codex",
     title: "Extropy Codex: Comprehensive Technical Specification",
     href: "/docs/Extropy_Codex_Technical_Specification_Final.pdf",
-    academia: "https://www.academia.edu/167088728/Extropy_Codex_Comprehensive_Technical_Specification",
   },
   {
     tag: "Tech Docs · V3.1.2",
@@ -500,9 +495,7 @@ export const earlierEditions: Paper[] = [
     tag: "Time",
     title:
       "Universal Times: Dual-System Temporal Infrastructure, Entropy Economics & the Post-Calendar Coordination Problem",
-    href: "https://www.academia.edu/attachments/132155612/download_file?s=portfolio",
-    academia:
-      "https://www.academia.edu/165180710/Universal_Times_Dual_System_Temporal_Infrastructure_Entropy_Economics_and_the_Post_Calendar_Coordination_Problem",
+    href: "https://doi.org/10.5281/zenodo.24520328",
   },
 ];
 
@@ -539,8 +532,8 @@ export const engineViews = {
     lines: [
       "Need a ride, a grocery run, a thing done. Post it.",
       "Someone nearby takes it. They do the work. Maybe they brought the car you don’t have.",
-      "You tap done. That’s the whole app.",
-      "Uber, Lyft, DoorDash, Grubhub — one pile. Not the protocol. Confirmation is the receipt.",
+      "The return gets measured. A second reading lands on the same line, and the loop closes.",
+      "Uber, Lyft, DoorDash, Grubhub. One pile. Not the protocol. The second mark is the receipt.",
     ],
   },
   house: {
@@ -921,7 +914,7 @@ export const docsIndex = [
 export const earlierDocs = [
   {
     title: "Signal, Loop, and Story",
-    href: "https://www.academia.edu/170725878/Signal_Loop_and_Story",
+    href: "https://doi.org/10.5281/zenodo.24520482",
     note: "July 2026 lyric analysis — recast as Closing the Loop",
   },
   {
@@ -946,7 +939,7 @@ export const earlierDocs = [
   },
   {
     title: "Universal Times (original)",
-    href: "https://www.academia.edu/165180710/Universal_Times_Dual_System_Temporal_Infrastructure_Entropy_Economics_and_the_Post_Calendar_Coordination_Problem",
+    href: "https://doi.org/10.5281/zenodo.24520328",
     note: "Pre-v4.2 dual-system timekeeping paper",
   },
 ] as const;

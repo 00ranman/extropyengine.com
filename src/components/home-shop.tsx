@@ -30,7 +30,7 @@ export function LoopStrip() {
   const steps = [
     { n: "01", t: "Post it", d: "Need a ride, a grocery run, a thing done." },
     { n: "02", t: "Someone does it", d: "Nearby. Maybe they brought the car you don’t have." },
-    { n: "03", t: "You tap done", d: "Confirmation is the receipt. That’s the whole app." },
+    { n: "03", t: "It gets read back", d: "The return is measured and a second reading lands on the same line: the poster, a neighbor, the next pass. Two marks, one line. That is the receipt." },
   ];
   return (
     <section className="border-b border-primary/12 px-[8vw] py-14 max-md:px-[6vw]">
@@ -149,8 +149,9 @@ export function MathTeaser() {
       <div className="mx-auto max-w-2xl border border-fg/12 px-6 py-8 text-center">
         <p className="font-mono text-[10px] tracking-[0.24em] text-dim uppercase">Most people never see this</p>
         <p className="mt-4 text-[15px] leading-relaxed text-muted">
-          You post. Someone does it. You tap done. That is the product. The formula is for people
-          who want to know what the mint is claiming.
+          You post. Someone does it. The return gets measured, and a second reading closes
+          it. That is the product. The formula is for people who want to know what the mint
+          is claiming.
         </p>
         <p className="font-brand mt-5 text-[clamp(16px,2.6vw,22px)] tracking-[0.03em] text-fg">
           XP = R × F × ΔS × (w · E) × log(1/Tₛ)

@@ -65,8 +65,10 @@ export function LandingHero() {
           1 supporter funds the test right now. The first 100 sit on the founding wall.
         </p>
         <p className="mx-auto mt-4 max-w-md border border-primary/18 px-4 py-3 font-mono text-[11px] leading-relaxed text-dim">
-          SPECIMEN RECEIPT · Need: fence line cleared · Both sides tapped done · Loop:
-          closed · Standing minted on close
+          SPECIMEN RECEIPT · Need: fence line cleared · Written by the one who did the
+          work · Return measured: the line walked, nothing left standing · Second mark: a
+          neighbor, next morning · Loop: closed on the second mark · XP minted on the
+          measured close
         </p>
       </div>
     </section>
@@ -85,15 +87,19 @@ export function ReceiptBeat() {
           The confirmation is the record
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
-          When both sides tap done, the confirmation lands on a public record. It is not a
-          review, it is not a star rating, and it does not live on one company&apos;s server
-          where it can be quietly edited. It is a receipt. It says this work happened, both
-          sides signed it, and the loop closed.
+          One person writes the entry, alone if it comes to that, and it lands on a public
+          record. It is not a review, it is not a star rating, and it does not live on one
+          company&apos;s server where it can be quietly edited. The entry stands as a claim
+          until the return is measured and a second mark lands on the same line: the other
+          side, a neighbor who saw it, a meter, the next pass of the same job. That second
+          mark is the close, and the close is the receipt.
         </p>
         <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
-          Standing comes from how many of those a person has closed. Not from followers, not
-          from a profile, not from who vouches for you in private. Anyone can walk the record
-          and count for themselves.
+          XP comes from closes like that, and XP is only one letter of standing. What a
+          reader sees is the stack: XP remaining, the weight of the verification behind it,
+          and the local coupling where the work happened, which stays local. Not followers,
+          not a profile, not who vouches for you in private. Anyone can walk the record and
+          read it for themselves.
         </p>
         <div className="mt-6">
           <RoleTag>The mechanism</RoleTag>
@@ -108,11 +114,11 @@ export function ReceiptBeat() {
           </p>
           <div className="mt-3 space-y-1 font-mono text-[13px] leading-relaxed text-muted">
             <p>Need posted: clear the fallen fence line, 40 ft</p>
-            <p>Work done: cleared and hauled</p>
-            <p>Posted by: Neighbor A · Done by: Neighbor B</p>
-            <p>Both sides tapped done: yes</p>
-            <p>Loop: closed · Receipt: signed by both keys</p>
-            <p>Standing: minted to Neighbor B on close</p>
+            <p>Work done: cleared and hauled, written up by Neighbor B alone</p>
+            <p>Return measured: the line walked end to end, nothing left standing</p>
+            <p>Second mark: Neighbor A, same line, next morning</p>
+            <p>Loop: closed on the second mark, a day later</p>
+            <p>XP: minted to Neighbor B on the measured close. An instant close mints zero.</p>
           </div>
         </div>
       </div>
@@ -122,10 +128,11 @@ export function ReceiptBeat() {
 
 export function WinningBeat() {
   const claims = [
-    "Both sides tap done, or there is no receipt. One side alone cannot mint a record.",
+    "One person can write the record. It closes when the return is measured and a second reading lands on the same line. No measure, no close.",
     "Standing is never for sale and cannot be transferred. It is earned from closed loops or it does not exist.",
-    "Standing leaks: 1% of what remains, every 10 days, so a reputation has to be maintained with fresh work.",
-    "Verification is yes or no. A verifier gets the answer, never the underlying file.",
+    "XP leaks: 1% of what remains, every 10 days, so the score has to be maintained with fresh work.",
+    "XP travels. L does not. L is local coupling at the door where the work happened, so standing is a stack, never one number.",
+    "A verifier is meant to get yes or no, never the underlying file. The proof circuits are not in Codex v2.1, the signed spec, and are not running anywhere yet.",
     "Your ledger lives on your own node. Keys stay on your box, and the network never receives your raw entries.",
     "Rooms can set their own local rules. No room can rewrite anyone's standing or cash it out.",
   ];
@@ -174,9 +181,9 @@ export function WinningBeat() {
 
 export function WallBeat() {
   // D2.5/D3.1: the initial value mirrors public/supporter-count.json
-  // (count 1, updated 2026-11-19) so the number is baked into the served
-  // HTML instead of appearing only after the fetch. The effect below
-  // still refreshes it live.
+  // (count 1, verified against Stripe 2026-12-02) so the number is baked
+  // into the served HTML instead of appearing only after the fetch. The
+  // effect below still refreshes it live.
   const [count, setCount] = useState<number>(1);
   useEffect(() => {
     let live = true;
@@ -350,7 +357,8 @@ export function DeepDoors() {
  * skeptic can check it. Every fact is verifiable from this repo: the
  * Zenodo archive in src/content/site.ts (21 works, latest Loop Theory,
  * 27 Nov 2026), the Codex v2.1 PDF's git history (2026-10-09), and
- * public/supporter-count.json (count 1, updated 2026-11-19).
+ * public/supporter-count.json (count 1, verified against Stripe
+ * 2026-12-02: one active $1/mo subscription, the only one).
  */
 export function ProofStrip() {
   const facts = [
@@ -367,7 +375,7 @@ export function ProofStrip() {
       external: false,
     },
     {
-      text: "1 supporter funds the test right now. The count was last updated 19 Nov 2026.",
+      text: "1 supporter funds the test right now. The count was verified against Stripe on 2 Dec 2026.",
       label: "See the wall",
       href: "/supporters",
       external: false,
