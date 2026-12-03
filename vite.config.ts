@@ -195,6 +195,7 @@ export default defineConfig(({ command, mode }) => {
               { path: "/web3/truth" },
               { path: "/build" },
               { path: "/how-it-runs" },
+              { path: "/unstoppable" },
             ],
           }
         : {},

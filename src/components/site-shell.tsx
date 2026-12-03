@@ -150,6 +150,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <Link to="/how-it-runs" className="uppercase hover:text-primary">
             How it runs
           </Link>
+          <Link to="/unstoppable" className="uppercase hover:text-primary">
+            Unstoppable
+          </Link>
           <Link to="/about" className="uppercase hover:text-primary">
             About
           </Link>

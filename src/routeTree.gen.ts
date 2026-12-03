@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as BuildRouteImport } from './routes/build'
 import { Route as CharterRouteImport } from './routes/charter'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DefaultsRouteImport } from './routes/defaults'
 import { Route as DfaoRouteImport } from './routes/dfao'
 import { Route as DollarRouteImport } from './routes/dollar'
@@ -42,6 +43,7 @@ import { Route as SmartContractsRouteImport } from './routes/smart-contracts'
 import { Route as SupportersRouteImport } from './routes/supporters'
 import { Route as TokenomicsRouteImport } from './routes/tokenomics'
 import { Route as UniversaltimesRouteImport } from './routes/universaltimes'
+import { Route as UnstoppableRouteImport } from './routes/unstoppable'
 import { Route as Web3RouteImport } from './routes/web3'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as HoaSunsetOaksRouteImport } from './routes/hoa.sunset-oaks'
@@ -87,6 +89,11 @@ const BuildRoute = BuildRouteImport.update({
 const CharterRoute = CharterRouteImport.update({
   id: '/charter',
   path: '/charter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DefaultsRoute = DefaultsRouteImport.update({
@@ -229,6 +236,11 @@ const UniversaltimesRoute = UniversaltimesRouteImport.update({
   path: '/universaltimes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnstoppableRoute = UnstoppableRouteImport.update({
+  id: '/unstoppable',
+  path: '/unstoppable',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Web3Route = Web3RouteImport.update({
   id: '/web3',
   path: '/web3',
@@ -342,6 +354,7 @@ export interface FileRoutesByFullPath {
   '/book': typeof BookRoute
   '/build': typeof BuildRoute
   '/charter': typeof CharterRoute
+  '/compare': typeof CompareRoute
   '/defaults': typeof DefaultsRoute
   '/dfao': typeof DfaoRoute
   '/dollar': typeof DollarRoute
@@ -370,6 +383,7 @@ export interface FileRoutesByFullPath {
   '/supporters': typeof SupportersRoute
   '/tokenomics': typeof TokenomicsRouteWithChildren
   '/universaltimes': typeof UniversaltimesRoute
+  '/unstoppable': typeof UnstoppableRoute
   '/web3': typeof Web3RouteWithChildren
   '/hoa/sunset-oaks': typeof HoaSunsetOaksRoute
   '/papers/closing-the-loop': typeof PapersClosingTheLoopRoute
@@ -398,6 +412,7 @@ export interface FileRoutesByTo {
   '/book': typeof BookRoute
   '/build': typeof BuildRoute
   '/charter': typeof CharterRoute
+  '/compare': typeof CompareRoute
   '/defaults': typeof DefaultsRoute
   '/dfao': typeof DfaoRoute
   '/dollar': typeof DollarRoute
@@ -426,6 +441,7 @@ export interface FileRoutesByTo {
   '/supporters': typeof SupportersRoute
   '/tokenomics': typeof TokenomicsRouteWithChildren
   '/universaltimes': typeof UniversaltimesRoute
+  '/unstoppable': typeof UnstoppableRoute
   '/web3': typeof Web3RouteWithChildren
   '/hoa/sunset-oaks': typeof HoaSunsetOaksRoute
   '/papers/closing-the-loop': typeof PapersClosingTheLoopRoute
@@ -455,6 +471,7 @@ export interface FileRoutesById {
   '/book': typeof BookRoute
   '/build': typeof BuildRoute
   '/charter': typeof CharterRoute
+  '/compare': typeof CompareRoute
   '/defaults': typeof DefaultsRoute
   '/dfao': typeof DfaoRoute
   '/dollar': typeof DollarRoute
@@ -483,6 +500,7 @@ export interface FileRoutesById {
   '/supporters': typeof SupportersRoute
   '/tokenomics': typeof TokenomicsRouteWithChildren
   '/universaltimes': typeof UniversaltimesRoute
+  '/unstoppable': typeof UnstoppableRoute
   '/web3': typeof Web3RouteWithChildren
   '/hoa/sunset-oaks': typeof HoaSunsetOaksRoute
   '/papers/closing-the-loop': typeof PapersClosingTheLoopRoute
@@ -513,6 +531,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/build'
     | '/charter'
+    | '/compare'
     | '/defaults'
     | '/dfao'
     | '/dollar'
@@ -541,6 +560,7 @@ export interface FileRouteTypes {
     | '/supporters'
     | '/tokenomics'
     | '/universaltimes'
+    | '/unstoppable'
     | '/web3'
     | '/hoa/sunset-oaks'
     | '/papers/closing-the-loop'
@@ -569,6 +589,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/build'
     | '/charter'
+    | '/compare'
     | '/defaults'
     | '/dfao'
     | '/dollar'
@@ -597,6 +618,7 @@ export interface FileRouteTypes {
     | '/supporters'
     | '/tokenomics'
     | '/universaltimes'
+    | '/unstoppable'
     | '/web3'
     | '/hoa/sunset-oaks'
     | '/papers/closing-the-loop'
@@ -625,6 +647,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/build'
     | '/charter'
+    | '/compare'
     | '/defaults'
     | '/dfao'
     | '/dollar'
@@ -653,6 +676,7 @@ export interface FileRouteTypes {
     | '/supporters'
     | '/tokenomics'
     | '/universaltimes'
+    | '/unstoppable'
     | '/web3'
     | '/hoa/sunset-oaks'
     | '/papers/closing-the-loop'
@@ -682,6 +706,7 @@ export interface RootRouteChildren {
   BookRoute: typeof BookRoute
   BuildRoute: typeof BuildRoute
   CharterRoute: typeof CharterRoute
+  CompareRoute: typeof CompareRoute
   DefaultsRoute: typeof DefaultsRoute
   DfaoRoute: typeof DfaoRoute
   DollarRoute: typeof DollarRoute
@@ -710,6 +735,7 @@ export interface RootRouteChildren {
   SupportersRoute: typeof SupportersRoute
   TokenomicsRoute: typeof TokenomicsRouteWithChildren
   UniversaltimesRoute: typeof UniversaltimesRoute
+  UnstoppableRoute: typeof UnstoppableRoute
   Web3Route: typeof Web3RouteWithChildren
   PapersClosingTheLoopRoute: typeof PapersClosingTheLoopRoute
   PapersLiquidityAndDecayRoute: typeof PapersLiquidityAndDecayRoute
@@ -760,6 +786,13 @@ declare module '@tanstack/react-router' {
       path: '/charter'
       fullPath: '/charter'
       preLoaderRoute: typeof CharterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/defaults': {
@@ -956,6 +989,13 @@ declare module '@tanstack/react-router' {
       path: '/universaltimes'
       fullPath: '/universaltimes'
       preLoaderRoute: typeof UniversaltimesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unstoppable': {
+      id: '/unstoppable'
+      path: '/unstoppable'
+      fullPath: '/unstoppable'
+      preLoaderRoute: typeof UnstoppableRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/web3': {
@@ -1165,6 +1205,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookRoute: BookRoute,
   BuildRoute: BuildRoute,
   CharterRoute: CharterRoute,
+  CompareRoute: CompareRoute,
   DefaultsRoute: DefaultsRoute,
   DfaoRoute: DfaoRoute,
   DollarRoute: DollarRoute,
@@ -1193,6 +1234,7 @@ const rootRouteChildren: RootRouteChildren = {
   SupportersRoute: SupportersRoute,
   TokenomicsRoute: TokenomicsRouteWithChildren,
   UniversaltimesRoute: UniversaltimesRoute,
+  UnstoppableRoute: UnstoppableRoute,
   Web3Route: Web3RouteWithChildren,
   PapersClosingTheLoopRoute: PapersClosingTheLoopRoute,
   PapersLiquidityAndDecayRoute: PapersLiquidityAndDecayRoute,
