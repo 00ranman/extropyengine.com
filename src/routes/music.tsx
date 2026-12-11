@@ -1,5 +1,6 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { AlbumFeature } from "@/components/album-feature";
 import { MusicSection } from "@/components/home-sections";
 import { SiteShell } from "@/components/site-shell";
 
@@ -27,6 +28,7 @@ function MusicPage() {
   return (
     <SiteShell>
       <h1 className="sr-only">Lladnaros: Systems Theory as Music</h1>
+      <AlbumFeature />
       <MusicSection />
     </SiteShell>
   );

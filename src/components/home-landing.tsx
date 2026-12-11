@@ -438,3 +438,66 @@ export function ProofStrip() {
     </section>
   );
 }
+
+const ALBUM_BANNER_KEY = "aws-album-banner-dismissed";
+
+/**
+ * Slim in-flow strip above the landing hero for the Arguing with Strangers
+ * release. It sits in the page flow, never overlays content, and the close
+ * button puts it away for the rest of the session.
+ */
+export function AlbumBanner() {
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(ALBUM_BANNER_KEY) === "1") setDismissed(true);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  if (dismissed) return null;
+
+  const close = () => {
+    setDismissed(true);
+    try {
+      window.sessionStorage.setItem(ALBUM_BANNER_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+  };
+
+  return (
+    <div className="border-b border-primary/25 bg-primary/10 px-[8vw] py-3 max-md:px-[6vw]">
+      <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
+        <p className="text-center font-mono text-[12px] leading-relaxed text-fg">
+          <span className="font-bold text-primary">Arguing with Strangers</span>, the new
+          Lladnaros album, officially releases Dec 15. Stream the whole thing free right
+          now.
+        </p>
+        <span className="flex items-center gap-4 font-mono text-[11px] font-bold tracking-[0.18em] uppercase">
+          <Link to="/music" className="text-accent hover:underline">
+            Listen here
+          </Link>
+          <a
+            href="https://suno.com/album/e561d1ea-d775-4123-9b80-f1313c241128"
+            target="_blank"
+            rel="noreferrer"
+            className="text-accent hover:underline"
+          >
+            On Suno
+          </a>
+        </span>
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Dismiss album announcement"
+          className="flex size-6 shrink-0 items-center justify-center border border-primary/30 text-sm leading-none text-dim transition-colors hover:border-primary hover:text-fg"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+  );
+}

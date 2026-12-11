@@ -2,6 +2,7 @@ import { createFileRoute, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { LoopStrip } from "@/components/home-shop";
 import {
+  AlbumBanner,
   DeepDoors,
   DollarBeat,
   LandingHero,
@@ -47,6 +48,7 @@ function Home() {
 
   return (
     <SiteShell>
+      <AlbumBanner />
       <LandingHero />
       <div id="loop" className="scroll-mt-24">
         <LoopStrip />
