@@ -62,7 +62,7 @@ export function LandingHero() {
           <Btn href="/dollar">Fund the test</Btn>
         </div>
         <p className="mt-6 font-mono text-[11px] tracking-[0.08em] text-dim">
-          1 supporter funds the test right now. The first 100 sit on the founding wall.
+          The first 100 supporters sit on the founding wall.
         </p>
         <p className="mx-auto mt-4 max-w-md border border-primary/18 px-4 py-3 font-mono text-[11px] leading-relaxed text-dim">
           SPECIMEN RECEIPT · Need: fence line cleared · Written by the one who did the
@@ -158,7 +158,7 @@ export function WinningBeat() {
           neighborhood crew running on memory and trust.
         </p>
         <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
-          Where it stands today: the spec is public, the record is open, 1 supporter funds
+          Where it stands today: the spec is public, the record is open, supporters fund
           the test, and the first pockets are the ones early readers start themselves.
         </p>
         <div className="mt-6">
@@ -207,15 +207,19 @@ export function WallBeat() {
         <div className="mt-6">
           <RoleTag>The urgency</RoleTag>
         </div>
-        <div className="mx-auto mt-3 flex max-w-md flex-wrap items-baseline justify-center gap-x-3 gap-y-1 border border-primary/18 px-5 py-4">
-          <span className="font-display text-3xl tracking-[0.03em] text-fg">{count}</span>
-          <span className="text-[15px] text-muted">
-            {count === 1
-              ? "supporter funds the test right now."
-              : "supporters fund the test right now."}{" "}
-            The first 100 sit on the founding wall.
-          </span>
-        </div>
+        {/* Randall, Dec 11, 2026: the counter stays hidden while the count
+            is small. It returns on its own at 10 supporters. */}
+        {count >= 10 && (
+          <div className="mx-auto mt-3 flex max-w-md flex-wrap items-baseline justify-center gap-x-3 gap-y-1 border border-primary/18 px-5 py-4">
+            <span className="font-display text-3xl tracking-[0.03em] text-fg">{count}</span>
+            <span className="text-[15px] text-muted">
+              {count === 1
+                ? "supporter funds the test right now."
+                : "supporters fund the test right now."}{" "}
+              The first 100 sit on the founding wall.
+            </span>
+          </div>
+        )}
         <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
           Every supporter sits on the wall as a number, in the order they showed up. The goal
           is ten thousand. No names sold, no tiers, no locked door behind the number.
@@ -375,7 +379,7 @@ export function ProofStrip() {
       external: false,
     },
     {
-      text: "1 supporter funds the test right now. The count was verified against Stripe on 2 Dec 2026.",
+      text: "Supporters fund the test at a dollar a month. The count is verified against Stripe.",
       label: "See the wall",
       href: "/supporters",
       external: false,

@@ -140,9 +140,13 @@ function SupportersPage() {
             up here or not. The dollar does not gate a single page, paper, or song. It funds the work so the
             work can stay free.
           </p>
-          <p className="font-mono text-[12px] tracking-[0.14em] text-dim uppercase">
-            {count} supporter{count === 1 ? "" : "s"} on the wall · Count updated {formatDate(updated)}
-          </p>
+          {/* Counter hidden under 10 supporters (Randall, Dec 11, 2026);
+              it returns on its own at 10. */}
+          {count >= 10 && (
+            <p className="font-mono text-[12px] tracking-[0.14em] text-dim uppercase">
+              {count} supporter{count === 1 ? "" : "s"} on the wall · Count updated {formatDate(updated)}
+            </p>
+          )}
           <Wall count={count} />
           <p>
             The goal is ten thousand. If you want a number, it is one dollar a month.

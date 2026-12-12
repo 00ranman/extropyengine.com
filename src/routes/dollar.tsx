@@ -113,7 +113,9 @@ function SupporterCounter() {
       live = false;
     };
   }, []);
-  if (count === null) return null;
+  // Randall, Dec 11, 2026: the counter stays hidden while the count is
+  // small. It returns on its own the moment the count reaches 10.
+  if (count === null || count < 10) return null;
   return (
     <>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-primary/18 px-5 py-4">
