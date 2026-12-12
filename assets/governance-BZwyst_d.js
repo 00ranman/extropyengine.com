@@ -1,0 +1,1 @@
+import{r as e}from"./useRouter-80ermfqe.js";import{q as t}from"./index-BzwC1Y2V.js";var n=e(),r=()=>(0,n.jsx)(t,{to:`/start`,hash:`governance`});export{r as component};

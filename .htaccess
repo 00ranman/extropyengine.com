@@ -1,0 +1,60 @@
+<IfModule mod_headers.c>
+  # HSTS: pin HTTPS for a year, subdomains included (host already 301s http to https).
+  Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # Security headers (SEO audit fix): the page cannot be framed by another
+  # site, MIME types cannot be sniffed, and referrers stay on-origin.
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # CSP in Report-Only: reports violations, blocks nothing, so the site's
+  # own scripts (including the HeyCatch analytics module) keep working
+  # while the header family is present for trust scanners.
+  Header set Content-Security-Policy-Report-Only "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; media-src 'self' https: blob:; connect-src 'self' https:;"
+  <Files "feed.xml">
+    Header set Content-Type "application/rss+xml; charset=utf-8"
+  </Files>
+  # Pages revalidate on every load, so a new deploy shows up right away
+  # instead of a browser serving a cached page from the last deploy.
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+AddType application/rss+xml .xml
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # Retired duplicate routes (D5.1/D5.2): 301 to their canonical pages.
+  RewriteRule ^pricing/?$ /dollar [R=301,L]
+  RewriteRule ^features/?$ /how-it-runs [R=301,L]
+  RewriteRule ^customers/?$ /supporters [R=301,L]
+  # Client-side redirect stubs in the app (/it, /if-then) cannot run on a
+  # static host; mirror them here so the URLs still land where they point.
+  RewriteRule ^it/?$ /key#it [R=301,L,NE]
+  RewriteRule ^if-then/?$ /smart-contracts [R=301,L]
+  # The /start/<door> routes are client-side redirects to sections of /start;
+  # mirror them here so the URLs land on the right door.
+  RewriteRule ^start/money/?$ /start#money [R=301,L,NE]
+  RewriteRule ^start/ai/?$ /start#ai [R=301,L,NE]
+  RewriteRule ^start/governance/?$ /start#governance [R=301,L,NE]
+  RewriteRule ^start/physics/?$ /start#physics [R=301,L,NE]
+  # HeyCatch short links: source-tagged paths printed in the social bios.
+  # They land on the homepage; the letter tags which profile the click
+  # came from (i Instagram, h Threads, f Facebook, y YouTube, t TikTok,
+  # r Reddit, x X). 302 because the targets may be re-pointed later.
+  RewriteRule ^i/?$ / [R=302,L]
+  RewriteRule ^h/?$ / [R=302,L]
+  RewriteRule ^f/?$ / [R=302,L]
+  RewriteRule ^y/?$ / [R=302,L]
+  RewriteRule ^t/?$ / [R=302,L]
+  RewriteRule ^r/?$ / [R=302,L]
+  RewriteRule ^x/?$ / [R=302,L]
+  # Anything that is not a real file or a real prerendered page is a 404.
+  # Serving the homepage there made probe routes duplicate the homepage
+  # (SEO basics audit); a missing page now says so.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ - [R=404,L]
+</IfModule>

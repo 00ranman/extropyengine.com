@@ -1,0 +1,1 @@
+import{r as e}from"./useRouter-80ermfqe.js";import{t}from"./paper-2jQkiEfk.js";import{t as n}from"./site-shell-BGnm7X3T.js";var r=e();function i(){return(0,r.jsx)(n,{children:(0,r.jsx)(t,{})})}export{i as component};
