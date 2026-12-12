@@ -17,17 +17,17 @@ export const Route = createFileRoute("/dollar")({
   component: DollarPage,
   head: () => ({
     meta: [
-      { title: "The Dollar: Fund the Test — Extropy Engine" },
+      { title: "Unfuck the World for a Dollar — Extropy Engine" },
       {
         name: "description",
         content:
-          "One dollar a month from ten thousand people funds the Extropy Engine full time. Not a charity, no tax deduction. If he is wrong, you lost a dollar.",
+          "Unfuck the World for a Dollar: $1 a month, not a charity, not an investment. Ten thousand of them fund the Extropy Engine. The math is public. Come break it.",
       },
-      { property: "og:title", content: "The Dollar: fund the test for $1 a month" },
+      { property: "og:title", content: "Unfuck the World for a Dollar — Extropy Engine" },
       {
         property: "og:description",
         content:
-          "Unfuck the World for a Dollar: one dollar a month from ten thousand people funds the Extropy Engine full time. For profit, not a charity, no tax deduction. If he is wrong, you lost a dollar a month.",
+          "Unfuck the World for a Dollar: $1 a month, not a charity, not an investment. Ten thousand of them fund the Extropy Engine. The math is public. Come break it.",
       },
     ],
   }),
@@ -144,7 +144,13 @@ function DollarPage() {
           {dollarPage.title}
         </h1>
         <div className="space-y-5 text-[15px] leading-[1.8] text-muted">
-          <p>{dollarPage.lead}</p>
+          <p>
+            {dollarPage.leadBefore}
+            <Link to="/math" className="text-primary hover:underline">
+              {dollarPage.leadLinkText}
+            </Link>
+            {dollarPage.leadAfter}
+          </p>
           <Section section={dollarWho} />
           <Section section={dollarMoney} />
           <Section section={dollarMath} />

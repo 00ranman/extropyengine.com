@@ -16,7 +16,11 @@ export const dollarCheckout = {
 export const dollarPage = {
   kicker: "The ask",
   title: "Unfuck the World for a Dollar",
-  lead: "The whole pitch is one thought: fuck it, it's only a dollar. It buys you nothing, because everything I make is already free whether you pay or not, and it is not a donation and it is not an investment. It is the smallest unit of serious there is. Ten thousand people aim that same dollar at the same place and it stops being nothing. No investors. I do not want investors. Just the dollar, times ten thousand, and one question riding under the whole thing. But what if I'm right.",
+  leadBefore:
+    "You're already on the ask, so I'll skip the warmup. Fuck it, it's only a dollar. It buys you nothing. If you pay me $1 a month, I can build this full-time. It's that simple, and that dumb. It either works, or it doesn't. If it doesn't, you are out a dollar a month. The math is the real dare. Go ",
+  leadLinkText: "break the math",
+  leadAfter:
+    ". It's public, and it is not hiding behind this paragraph. If it survives you, then ten thousand people doing the same thing is enough to fund the test.",
   spotifyArtist: "https://open.spotify.com/artist/0A1tRZXeo8dFeEWFycvjUV",
 } as const;
 
@@ -28,32 +32,32 @@ export type DollarSection = {
 export const dollarWho: DollarSection = {
   heading: "Who is asking",
   paragraphs: [
-    "By day I bury wire and train dogs for a living. Field work, twelve hour days. The rest of my time goes into two things that are really one thing: I make music as Lladnaros, and I am building the Extropy Engine.",
-    "The Engine is a system where the work you actually do for people around you stops evaporating. Right now you help your neighbor, you fix something, you show up, and it is gone. Nobody counts it, it buys you nothing. The Engine counts it, verifies it, and turns it into standing you can actually use. Unfucking the world, one closed loop at a time, instead of just yelling about how fucked it is online.",
+    "By day I bury wire and train dogs for a living. Field work, twelve hour days. The name on the papers is Randall Gossett. The name on the songs is Lladnaros. Same person, same work, different door. I am not a founder with a pitch deck. I am a guy with a shovel, a dog, and a system that will not leave me alone.",
+    "The Engine is the record of work that currently evaporates. You help your neighbor, you fix something, you teach somebody's kid, and there is nothing to show for it when the day is over. No pay, no record, no standing. Then the next day you do it again, and the system that counts everything misses it again. I am building the record that catches it. That is the whole job.",
   ],
 };
 
 export const dollarMoney: DollarSection = {
   heading: "Where the dollar goes",
   paragraphs: [
-    "First it buys time, because right now the Engine gets whatever is left of me after the twelve hour day, and leftovers are a slow way to build anything. A few thousand dollars a month replaces the paycheck, and yes, a paycheck is bills, rent and lights and the unglamorous machinery that keeps a person fed and working. I am saying it out loud because hiding it would be the scam. But what you are buying is not my rent, it is my hours, every one of them pointed at this instead of at a fence line.",
+    "First it buys time, because right now the Engine gets whatever is left of me after the twelve hour day, and leftovers are a slow way to build anything. A few thousand dollars a month replaces the paycheck, and yes, a paycheck is bills, rent and lights and the unglamorous machinery that keeps a person fed and working. I am saying that at full volume because hiding it would be the scam. You were going to assume the dollar buys groceries. This way you don't have to. What you are buying is not the rent. It is the hours, every one of them pointed at this instead of at a fence line.",
     "Everything past the paycheck is research and nodes. Standing set up in the places the current system writes off, run by the people who live there, starting with homeless communities, because their work evaporates hardest. The nonprofits already doing the work get access donated and set up as their own operations in the mesh. Not underneath me. Nobody is underneath anybody in a mesh, that is the whole point of building it this way.",
   ],
 };
 
 export const dollarMath: DollarSection = {
-  heading: "The math is stupid small",
+  heading: "Ten thousand is a rounding error",
   paragraphs: [
-    "Ten thousand people sounds like a crowd until you put it against the country. It is three thousandths of one percent of America. One person in every thirty-four thousand. I do not need a movement, I need one person in every thirty-four thousand to decide a dollar is a fair price for finding out.",
-    "You spend more than a dollar on a gas station drink you forget in the truck. This dollar has an address.",
+    "Ten thousand people sounds like a crowd until you put it against the country. It is three thousandths of one percent of America. One person in every thirty-four thousand. I do not need a movement, I need one person in every thirty-four thousand to look at this and say, sure, a dollar.",
+    "You spend more than a dollar on a gas station drink you forget in the truck. This dollar has an address. It goes to the hours, and the hours go to the test. Ten thousand of them, and the test is funded. That is the whole math. It is not a metaphor. It is a headcount.",
   ],
 };
 
 export const dollarFinePrint: DollarSection = {
   heading: "The fine print, said out loud",
   paragraphs: [
-    "This is a for-profit operation, not a charity, and I am not starting a nonprofit. Deliberately. I am not spending my life jumping through compliance hoops to prove I am allowed to help people. A subscription here is not a tax-deductible donation and it is not an investment, nobody is promised a return on a dollar, that is not what this is. It is a dollar a month pointed at a project, with receipts, in public.",
-    "And here is the whole bet, priced honest. If I am wrong, if the Engine never works and it is all a dead end, you lost a dollar a month finding out. You have lost more than that in your couch. But what if I'm right. Then your dollar was in from the beginning, back when it was a guy, a laptop, and twelve hour days, and you were one of the ten thousand who kept it alive long enough to find out.",
+    "This is the part a lawyer would have written if I had one. I don't. So. This is a for-profit operation, not a charity and not an investment. Your dollar is buying my time to build a system that, if it works, makes the current one unnecessary. If it doesn't work, you paid a dollar to find out.",
+    "And here is the whole bet, priced honest. If I am wrong, if the Engine never works and it is all a delusion, then I have wasted a year of my life and you have wasted twelve dollars. That is the worst case. It is not a retirement plan. It is not a grift. It is a dollar.",
   ],
 };
 
@@ -79,7 +83,7 @@ export const dollarCheckoutCopy = {
 export const dollarDoors: DollarSection = {
   heading: "Every door counts",
   paragraphs: [
-    "No dollar to spare? Stream the music. It is on Spotify, YouTube, everywhere, under Lladnaros. Every stream pays a fraction of a cent, those fractions add up to project money, and it costs you nothing you were not already doing with your ears.",
-    "Follow and subscribe everywhere you see the name. That is not vanity, those numbers are gates. The platforms do not let you turn on subscriptions and the real monetization until you cross their lines, and every follow is a brick toward the line.",
+    "No dollar to spare? Stream the music. It is on Spotify, YouTube, everywhere, under Lladnaros. Every stream puts a few cents toward the same rent. Every share puts the offer in front of a person who does have a dollar. The music is not a side project. It is the other door into the same room.",
+    "And yes, this is the part where I tell you to follow the name. I'm not going to pretend it isn't. The name is Lladnaros, the work is the Engine, and the dollar is the ask. Follow the music, fund the test, or break the math. Pick one. All three count.",
   ],
 };
