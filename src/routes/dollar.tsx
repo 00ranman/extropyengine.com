@@ -134,6 +134,32 @@ function SupporterCounter() {
   );
 }
 
+function OneTimeCounter() {
+  const [total, setTotal] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/onetime-count.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (live && d && typeof d.total_dollars === "number") setTotal(d.total_dollars);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  // Randall, Dec 12, 2026: the one-time tally stays hidden until it
+  // reaches $10, same gate as the supporter counter. It returns on its
+  // own the moment the total reaches 10.
+  if (total === null || total < 10) return null;
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-primary/18 px-5 py-4">
+      <span className="font-display text-3xl tracking-[0.03em] text-fg">${total}</span>
+      <span>given one time through the Side Door, no subscriptions attached.</span>
+    </div>
+  );
+}
+
 function DollarPage() {
   const checkoutLive = Boolean(dollarCheckout.monthlyAchUrl || dollarCheckout.yearlyCardUrl);
   return (
@@ -158,6 +184,7 @@ function DollarPage() {
             <h2 className="font-display text-2xl tracking-[0.04em] text-fg">{dollarCheckoutCopy.heading}</h2>
             <p>{dollarCheckoutCopy.lead}</p>
             <SupporterCounter />
+            <OneTimeCounter />
             <div className="space-y-4">
               <CheckoutCard
                 name={dollarCheckoutCopy.monthly.name}
@@ -173,6 +200,13 @@ function DollarPage() {
                 body={dollarCheckoutCopy.yearly.body}
                 button={dollarCheckoutCopy.yearly.button}
                 url={dollarCheckout.yearlyCardUrl}
+              />
+              <CheckoutCard
+                name={dollarCheckoutCopy.sideDoor.name}
+                rail={dollarCheckoutCopy.sideDoor.rail}
+                body={dollarCheckoutCopy.sideDoor.body}
+                button={dollarCheckoutCopy.sideDoor.button}
+                url={dollarCheckoutCopy.sideDoorUrl}
               />
             </div>
             {checkoutLive ? null : <p className="text-dim">{dollarCheckoutCopy.pending}</p>}

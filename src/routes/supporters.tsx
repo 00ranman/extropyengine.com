@@ -51,6 +51,25 @@ function useSupporterCount() {
   return state;
 }
 
+function useOneTimeTotal() {
+  const [total, setTotal] = useState<number>(0);
+  useEffect(() => {
+    let live = true;
+    fetch("/onetime-count.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (live && d && typeof d.total_dollars === "number") {
+          setTotal(d.total_dollars);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  return total;
+}
+
 function formatDate(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
@@ -123,6 +142,7 @@ function Wall({ count }: { count: number }) {
 
 function SupportersPage() {
   const { count, updated } = useSupporterCount();
+  const oneTimeTotal = useOneTimeTotal();
   return (
     <SiteShell>
       <article className="mx-auto max-w-2xl px-6 py-14 md:px-8 md:py-20">
@@ -145,6 +165,13 @@ function SupportersPage() {
           {count >= 10 && (
             <p className="font-mono text-[12px] tracking-[0.14em] text-dim uppercase">
               {count} supporter{count === 1 ? "" : "s"} on the wall · Count updated {formatDate(updated)}
+            </p>
+          )}
+          {/* One-time tally hidden under $10 (Randall, Dec 12, 2026);
+              it returns on its own at 10. */}
+          {oneTimeTotal >= 10 && (
+            <p className="font-mono text-[12px] tracking-[0.14em] text-dim uppercase">
+              Plus ${oneTimeTotal} given one time through the Side Door
             </p>
           )}
           <Wall count={count} />
