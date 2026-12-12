@@ -174,6 +174,13 @@ function DollarPage() {
                 button={dollarCheckoutCopy.yearly.button}
                 url={dollarCheckout.yearlyCardUrl}
               />
+              <CheckoutCard
+                name={dollarCheckoutCopy.sideDoor.name}
+                rail={dollarCheckoutCopy.sideDoor.rail}
+                body={dollarCheckoutCopy.sideDoor.body}
+                button={dollarCheckoutCopy.sideDoor.button}
+                url={dollarCheckout.sideDoorUrl}
+              />
             </div>
             {checkoutLive ? null : <p className="text-dim">{dollarCheckoutCopy.pending}</p>}
           </section>

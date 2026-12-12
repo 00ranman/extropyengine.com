@@ -11,6 +11,8 @@ export const dollarCheckout = {
   monthlyAchUrl: "https://buy.stripe.com/00w6oHbgGgBN7PE4Xb5J600",
   /** $12/year plan, paid by card. */
   yearlyCardUrl: "https://buy.stripe.com/00w7sLckKfxJfi6dtH5J601",
+  /** The Side Door: one-time, $1 per unit, buyer picks the quantity (added Dec 12, 2026). */
+  sideDoorUrl: "https://buy.stripe.com/dRm8wP5WmfxJ3zocpD5J603",
 } as const;
 
 export const dollarPage = {
@@ -63,7 +65,7 @@ export const dollarFinePrint: DollarSection = {
 
 export const dollarCheckoutCopy = {
   heading: "Set the dollar",
-  lead: "Two doors, same dollar. Pick the rail, the rest is automatic, cancel anytime.",
+  lead: "Three doors, same dollar. Two of them subscribe, one of them doesn't. Pick the rail, the rest is automatic, cancel anytime.",
   monthly: {
     name: "$1 a month",
     rail: "Bank account (ACH)",
@@ -75,6 +77,12 @@ export const dollarCheckoutCopy = {
     rail: "Card",
     body: "For people who would rather not link a bank account. One card charge a year, twelve dollars at a time, the toll paid once instead of twelve times. Same project, same standing offer: if I am wrong, you lost twelve bucks that year.",
     button: "Subscribe: $12/year",
+  },
+  sideDoor: {
+    name: "The Side Door",
+    rail: "One time",
+    body: "No subscription, no renewal, no blank amount box. One unit is one dollar and you pick how many units: five units is five dollars, fifty is fifty, the quantity is the amount. For people who want to fund the test once and walk away, or put in more than the monthly without signing up for anything. It buys the same nothing the other two doors buy.",
+    button: "Give once: you pick the dollars",
   },
   pending:
     "Checkout is not open yet: the payment account is still being connected. When it finishes, these two buttons go live on this page and the ask starts.",
