@@ -206,7 +206,7 @@ function DollarPage() {
                 rail={dollarCheckoutCopy.sideDoor.rail}
                 body={dollarCheckoutCopy.sideDoor.body}
                 button={dollarCheckoutCopy.sideDoor.button}
-                url={dollarCheckoutCopy.sideDoorUrl}
+                url={dollarCheckout.sideDoorUrl}
               />
             </div>
             {checkoutLive ? null : <p className="text-dim">{dollarCheckoutCopy.pending}</p>}
