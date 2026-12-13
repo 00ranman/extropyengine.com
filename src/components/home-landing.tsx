@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Btn } from "@/components/ui-bits";
-import { dollarCheckout } from "@/content/dollar";
+import { dollarCheckout, skipBusinessUrl } from "@/content/dollar";
 
 /**
  * The landing page ladder, in the order a cold visitor can hold it:
@@ -60,6 +60,9 @@ export function LandingHero() {
           </Btn>
           <Btn href="/start">Start a pocket</Btn>
           <Btn href="/dollar">Fund the test</Btn>
+          <Btn href={skipBusinessUrl} external>
+            Talk to an AI about the Engine
+          </Btn>
         </div>
         <p className="mt-6 font-mono text-[11px] tracking-[0.08em] text-dim">
           The first 100 supporters sit on the founding wall.

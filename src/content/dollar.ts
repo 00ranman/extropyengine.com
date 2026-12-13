@@ -95,3 +95,20 @@ export const dollarDoors: DollarSection = {
     "And yes, this is the part where I tell you to follow the name. I'm not going to pretend it isn't. The name is Lladnaros, the work is the Engine, and the dollar is the ask. Follow the music, fund the test, or break the math. Pick one. All three count.",
   ],
 };
+
+/**
+ * Randall's Skip (Hello Skip) business page, carrying his referral code.
+ * The AI agent on that page answers questions about the Engine, and a
+ * signup through the link earns the LLC referral credit and, since
+ * Dec 13, 2026, an affiliate commission. One URL serves both jobs.
+ */
+export const skipBusinessUrl = "https://helloskip.com/b/extropy-engine-llc?ref=RANDALL623";
+
+export const dollarAffiliate = {
+  heading: "Ways to help that cost you nothing",
+  paragraphs: [
+    "The listings, the grants, the back office: Extropy Engine LLC runs that side of the operation on Skip (Hello Skip). Sign up for Skip through the link below and the LLC earns a referral credit, plus a cash commission now that Randall is an approved Skip affiliate. Same Skip, same price. The cut comes out of Skip's side, not yours.",
+    "Disclosure, said out loud like everything else on this page: that is an affiliate link. Extropy Engine LLC gets paid when you sign up through it, and it costs you nothing extra.",
+  ],
+  button: "Sign up for Skip",
+} as const;

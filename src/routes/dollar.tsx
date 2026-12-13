@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site-shell";
 import {
+  dollarAffiliate,
   dollarCheckout,
   dollarCheckoutCopy,
   dollarDoors,
@@ -10,6 +11,7 @@ import {
   dollarMoney,
   dollarPage,
   dollarWho,
+  skipBusinessUrl,
   type DollarSection,
 } from "@/content/dollar";
 
@@ -177,6 +179,9 @@ function DollarPage() {
             </Link>
             {dollarPage.leadAfter}
           </p>
+          <div>
+            <CheckoutButton url={skipBusinessUrl} label="Talk to an AI about the Engine" />
+          </div>
           <Section section={dollarWho} />
           <Section section={dollarMoney} />
           <Section section={dollarMath} />
@@ -210,6 +215,13 @@ function DollarPage() {
               />
             </div>
             {checkoutLive ? null : <p className="text-dim">{dollarCheckoutCopy.pending}</p>}
+          </section>
+          <section className="space-y-4 pt-4">
+            <h2 className="font-display text-2xl tracking-[0.04em] text-fg">{dollarAffiliate.heading}</h2>
+            {dollarAffiliate.paragraphs.map((p) => (
+              <p key={p.slice(0, 32)}>{p}</p>
+            ))}
+            <CheckoutButton url={skipBusinessUrl} label={dollarAffiliate.button} />
           </section>
           <Section section={dollarFinePrint} />
           <Section section={dollarDoors} />
