@@ -41,6 +41,7 @@ import { Route as RhoRouteImport } from './routes/rho'
 import { Route as SayRouteImport } from './routes/say'
 import { Route as SmartContractsRouteImport } from './routes/smart-contracts'
 import { Route as SupportersRouteImport } from './routes/supporters'
+import { Route as TillSparkRouteImport } from './routes/till-spark'
 import { Route as TokenomicsRouteImport } from './routes/tokenomics'
 import { Route as UniversaltimesRouteImport } from './routes/universaltimes'
 import { Route as UnstoppableRouteImport } from './routes/unstoppable'
@@ -226,6 +227,11 @@ const SupportersRoute = SupportersRouteImport.update({
   path: '/supporters',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TillSparkRoute = TillSparkRouteImport.update({
+  id: '/till-spark',
+  path: '/till-spark',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TokenomicsRoute = TokenomicsRouteImport.update({
   id: '/tokenomics',
   path: '/tokenomics',
@@ -381,6 +387,7 @@ export interface FileRoutesByFullPath {
   '/say': typeof SayRoute
   '/smart-contracts': typeof SmartContractsRoute
   '/supporters': typeof SupportersRoute
+  '/till-spark': typeof TillSparkRoute
   '/tokenomics': typeof TokenomicsRouteWithChildren
   '/universaltimes': typeof UniversaltimesRoute
   '/unstoppable': typeof UnstoppableRoute
@@ -439,6 +446,7 @@ export interface FileRoutesByTo {
   '/say': typeof SayRoute
   '/smart-contracts': typeof SmartContractsRoute
   '/supporters': typeof SupportersRoute
+  '/till-spark': typeof TillSparkRoute
   '/tokenomics': typeof TokenomicsRouteWithChildren
   '/universaltimes': typeof UniversaltimesRoute
   '/unstoppable': typeof UnstoppableRoute
@@ -498,6 +506,7 @@ export interface FileRoutesById {
   '/say': typeof SayRoute
   '/smart-contracts': typeof SmartContractsRoute
   '/supporters': typeof SupportersRoute
+  '/till-spark': typeof TillSparkRoute
   '/tokenomics': typeof TokenomicsRouteWithChildren
   '/universaltimes': typeof UniversaltimesRoute
   '/unstoppable': typeof UnstoppableRoute
@@ -558,6 +567,7 @@ export interface FileRouteTypes {
     | '/say'
     | '/smart-contracts'
     | '/supporters'
+    | '/till-spark'
     | '/tokenomics'
     | '/universaltimes'
     | '/unstoppable'
@@ -616,6 +626,7 @@ export interface FileRouteTypes {
     | '/say'
     | '/smart-contracts'
     | '/supporters'
+    | '/till-spark'
     | '/tokenomics'
     | '/universaltimes'
     | '/unstoppable'
@@ -674,6 +685,7 @@ export interface FileRouteTypes {
     | '/say'
     | '/smart-contracts'
     | '/supporters'
+    | '/till-spark'
     | '/tokenomics'
     | '/universaltimes'
     | '/unstoppable'
@@ -733,6 +745,7 @@ export interface RootRouteChildren {
   SayRoute: typeof SayRoute
   SmartContractsRoute: typeof SmartContractsRoute
   SupportersRoute: typeof SupportersRoute
+  TillSparkRoute: typeof TillSparkRoute
   TokenomicsRoute: typeof TokenomicsRouteWithChildren
   UniversaltimesRoute: typeof UniversaltimesRoute
   UnstoppableRoute: typeof UnstoppableRoute
@@ -975,6 +988,13 @@ declare module '@tanstack/react-router' {
       path: '/supporters'
       fullPath: '/supporters'
       preLoaderRoute: typeof SupportersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/till-spark': {
+      id: '/till-spark'
+      path: '/till-spark'
+      fullPath: '/till-spark'
+      preLoaderRoute: typeof TillSparkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tokenomics': {
@@ -1232,6 +1252,7 @@ const rootRouteChildren: RootRouteChildren = {
   SayRoute: SayRoute,
   SmartContractsRoute: SmartContractsRoute,
   SupportersRoute: SupportersRoute,
+  TillSparkRoute: TillSparkRoute,
   TokenomicsRoute: TokenomicsRouteWithChildren,
   UniversaltimesRoute: UniversaltimesRoute,
   UnstoppableRoute: UnstoppableRoute,

@@ -8,6 +8,7 @@ import {
   LandingHero,
   ProofStrip,
   ReceiptBeat,
+  TillSparkBeat,
   WallBeat,
   WinningBeat,
 } from "@/components/home-landing";
@@ -50,6 +51,7 @@ function Home() {
     <SiteShell>
       <AlbumBanner />
       <LandingHero />
+      <TillSparkBeat />
       <div id="loop" className="scroll-mt-24">
         <LoopStrip />
       </div>

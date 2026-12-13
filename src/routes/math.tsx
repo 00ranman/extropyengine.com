@@ -88,6 +88,14 @@ function MathPage() {
           — the product. Not a token.
         </li>
       </ul>
+      <p>
+        This ticket in plain words, with worked examples of a regular, a stranger, and a taker at
+        the same register:{" "}
+        <Link to="/till-spark" className="text-primary hover:underline">
+          The Till Spark
+        </Link>
+        .
+      </p>
 
       <h2 id="leaks" className="font-display scroll-mt-24 pt-4 text-2xl text-fg">
         Three leaks

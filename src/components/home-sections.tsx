@@ -510,6 +510,10 @@ export function EngineSection() {
         })}
       </div>
       <p className="mx-auto mt-3 max-w-5xl font-mono text-[11px] tracking-[0.08em]">
+        <Link to="/till-spark" className="text-primary hover:underline">
+          The Till Spark →
+        </Link>
+        <span className="text-faint"> · </span>
         <Link to="/faq" hash="milk" className="text-primary hover:underline">
           Can I still pay cash for milk? →
         </Link>

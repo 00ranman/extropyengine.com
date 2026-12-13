@@ -43,6 +43,13 @@ function TokenomicsHub() {
         ))}
       </ul>
       <p>
+        EP is the one a stranger meets first, so it gets a page of its own:{" "}
+        <Link to="/till-spark" className="text-primary hover:underline">
+          The Till Spark
+        </Link>
+        , the sale moment worked out as scenes and examples, not just couplings.
+      </p>
+      <p>
         Full names live on the{" "}
         <Link to="/key" className="text-primary hover:underline">
           letter key

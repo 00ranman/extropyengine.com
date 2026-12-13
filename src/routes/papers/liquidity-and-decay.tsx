@@ -77,6 +77,14 @@ function Paper() {
             EP = XP · L + λ · L.
           </p>
           <p>
+            The spark itself, worked as scenes and examples at a register rather than as
+            couplings, lives on its own page:{" "}
+            <Link to="/till-spark" className="text-primary hover:underline">
+              The Till Spark
+            </Link>
+            .
+          </p>
+          <p>
             ΔS is not the asset. A versioned mapper M_v turns a domain-native signal into a
             bits-equivalent proxy. Unknown leakage stays unknown. It does not default to zero so the
             mint can fire. XP is what the ledger keeps after that mint. Chatbots that merge those two

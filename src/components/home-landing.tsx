@@ -306,6 +306,7 @@ export function DollarBeat() {
 export function DeepDoors() {
   const tiles = [
     { label: "The math", href: "/math", note: "What the mint is claiming, line by line", external: false },
+    { label: "The spark", href: "/till-spark", note: "The register moment, with examples and the math", external: false },
     { label: "The build", href: "/build", note: "What exists, what is needed, where it is going", external: false },
     { label: "The book", href: "/book", note: "The field guide, free to read", external: false },
     { label: "The papers", href: "/papers", note: "Charters, codex, field notes", external: false },
@@ -355,6 +356,37 @@ export function DeepDoors() {
       <p className="mt-10 text-center text-xs tracking-[0.15em] text-[#666]">
         Built by Randall Gossett. Everything on this site is free.
       </p>
+    </section>
+  );
+}
+
+export function TillSparkBeat() {
+  return (
+    <section className={sectionShell}>
+      <Link
+        to="/till-spark"
+        aria-label="The Till Spark: how standing touches a sale, explained in full"
+        className="group mx-auto block max-w-2xl border border-primary/18 bg-[rgb(20_12_8_/_0.45)] px-6 py-8 text-center transition-all hover:-translate-y-0.5 hover:border-primary max-md:px-5"
+      >
+        <Kicker>The Till Spark</Kicker>
+        <div className="mt-3">
+          <RoleTag>The sale</RoleTag>
+        </div>
+        <h2 className="font-display mt-2 text-[clamp(22px,3.4vw,34px)] tracking-[0.03em] text-fg">
+          Where the record meets the register
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+          Picture $40 of groceries on the belt. The till is not checking a balance, and it is
+          not checking a credit score. It is reading the public record of work you have finished
+          in your own community, and where that record is real, part of the ticket never has to
+          ring in cash. That part is the spark. The till works it out once, for this sale only,
+          and it is gone the moment the ticket closes. Nothing to save up, nothing to spend
+          later, nothing to sell to anyone.
+        </p>
+        <p className="mt-5 font-mono text-[11px] tracking-[0.08em] text-primary">
+          How the spark works, with examples and the math →
+        </p>
+      </Link>
     </section>
   );
 }
