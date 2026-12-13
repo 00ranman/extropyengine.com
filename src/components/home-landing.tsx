@@ -221,8 +221,8 @@ export function WallBeat() {
           </div>
         )}
         <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-          Every supporter sits on the wall as a number, in the order they showed up. The goal
-          is ten thousand. No names sold, no tiers, no locked door behind the number.
+          Every supporter sits on the wall as a number, in the order they showed up. The ladder
+          runs ten, a hundred, ten thousand, a million, and it does not top out. No names sold, no tiers, no locked door behind the number.
         </p>
         <div className="mt-7">
           <Btn href="/supporters">See the wall</Btn>

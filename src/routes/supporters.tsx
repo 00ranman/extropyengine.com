@@ -176,7 +176,7 @@ function SupportersPage() {
           )}
           <Wall count={count} />
           <p>
-            The goal is ten thousand. If you want a number, it is one dollar a month.
+            The ladder runs ten, a hundred, ten thousand, a million, and it does not top out. If you want a number, it is one dollar a month.
           </p>
           <p>
             <Link to="/dollar" className="text-primary hover:underline">

@@ -121,7 +121,7 @@ function SupporterCounter() {
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-primary/18 px-5 py-4">
         <span className="font-display text-3xl tracking-[0.03em] text-fg">{count}</span>
         <span>
-          {count === 1 ? "supporter is in." : "supporters are in."} The goal is ten thousand.
+          {count === 1 ? "supporter is in." : "supporters are in."} Ten thousand is one rung. The ladder does not top out.
         </span>
       </div>
       <p className="text-[13px] text-dim">

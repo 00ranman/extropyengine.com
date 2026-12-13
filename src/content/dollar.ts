@@ -22,7 +22,7 @@ export const dollarPage = {
     "You're already on the ask, so I'll skip the warmup. Fuck it, it's only a dollar. It buys you nothing. If you pay me $1 a month, I can build this full-time. It's that simple, and that dumb. It either works, or it doesn't. If it doesn't, you are out a dollar a month. The math is the real dare. Go ",
   leadLinkText: "break the math",
   leadAfter:
-    ". It's public, and it is not hiding behind this paragraph. If it survives you, then ten thousand people doing the same thing is enough to fund the test.",
+    ". It's public, and it is not hiding behind this paragraph. If it survives you, then ten thousand people doing the same thing funds the test full-time, and the ladder does not stop there.",
   spotifyArtist: "https://open.spotify.com/artist/0A1tRZXeo8dFeEWFycvjUV",
 } as const;
 
