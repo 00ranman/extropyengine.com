@@ -124,7 +124,7 @@ export const albums: Album[] = [
     blurb: "Fourteen tracks on the mechanics of modern arguments: maps sold as territory, scripts rehearsed before the fight starts, and the loudest stranger in the thread turning out to be the voice in your own head.",
     art: "/music/cover.jpg",
     links: {
-      spotify: "https://distrokid.com/hyperfollow/lladnaros/arguing-with-strangers",
+      spotify: "https://open.spotify.com/album/559KWKWoLIGtu1CvND67Mm",
       apple: "https://distrokid.com/hyperfollow/lladnaros/arguing-with-strangers",
       youtube: "https://music.youtube.com/playlist?list=OLAK5uy_moh4J6FQauAQVLT1L0MCL9FHyz3h4y4eA",
     },
