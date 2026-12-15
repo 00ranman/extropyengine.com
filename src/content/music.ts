@@ -45,6 +45,20 @@ const LOCAL: Record<string, string> = {
   photon_404: "/audio/photon-404-exe.mp3",
   "just-another-brick": "/audio/just-another-brick.mp3",
   "power-lunch-at-the-soup-kitchen": "/audio/power-lunch-at-the-soup-kitchen.mp3",
+  "map-word": "/music/01-map-word.mp3",
+  "rehearsing": "/music/02-rehearsing.mp3",
+  "freedom-isnt-free-thank-a-slogan": "/music/03-freedom-isnt-free.mp3",
+  "civilizational-facepalm-26": "/music/04-civilizational-facepalm-26.mp3",
+  "no-confidence": "/music/05-no-confidence.mp3",
+  "map-word-part-2": "/music/06-map-word-part-2.mp3",
+  "mirage-math": "/music/07-mirage-math.mp3",
+  "you-know": "/music/08-you-know.mp3",
+  "a-thousand-times": "/music/09-a-thousand-times.mp3",
+  "nothing-too-small": "/music/10-nothing-too-small.mp3",
+  "arguing-with-myself": "/music/11-arguing-with-myself.mp3",
+  "one-inch": "/music/12-one-inch.mp3",
+  "looking-ethical": "/music/13-looking-ethical.mp3",
+  "you-aint-never-had-a-loop-like-me": "/music/14-loop-like-me.mp3",
 };
 
 export const localAudioBySlug = LOCAL;
@@ -90,6 +104,22 @@ export function lyricsFor(title: string) {
 }
 
 const ALBUM_SONGS: Record<string, string[]> = {
+  "Arguing with Strangers": [
+    "Map Word",
+    "Rehearsing",
+    "Freedom Isn't Free (Thank a Slogan)",
+    "Civilizational Facepalm '26",
+    "No Confidence",
+    "Map Word Part 2",
+    "Mirage Math",
+    "You Know",
+    "A Thousand Times",
+    "Nothing Too Small",
+    "Arguing With Myself",
+    "One Inch",
+    "Looking Ethical",
+    "You Ain't Never Had a Loop Like Me",
+  ],
   "The Lladnaros EP": [
     "Blueprint",
     "Unrendered Sky",

@@ -6,6 +6,1075 @@ Irrelevance (Is the Killshot) is track 9 on Unf*ck the World for a Dollar. Same 
 
 Source: the recordings. Also listed at [lyricsondemand.com/lladnaros](https://lyricsondemand.com/lladnaros).
 
+## Arguing with Strangers
+
+### 1. Map Word
+
+I said nothing is ontologically true and the comments caught fire,
+like I told the room the floor was gone and everybody called me a liar.
+It's map-true, that's the whole trick, it doesn't claim what it denies,
+it says the sentence is a map too, and the map is where the lie hides.
+"Real" is a map word, man, it's what they say to make you stop checking,
+a stamp on the moment that starts rotting the second it leaves the second.
+Syllables, patterns, maps, all one level all the way down,
+there's no bottom with a basement, just patterns wearing the crown.
+Real is a map word, stop asking it to hold,
+you keep buying the map like there's territory sold.
+Mouth fart in the wind and the shape is the point,
+pointing ain't installing, that's the whole fucking point.
+Fabien said "there is something rather than nothing," asked me what it's about,
+I said that's an observation, not an ontology, you're asking with your mouth full, spit it out.
+"Something" does the same job as "real," it's a map word in a suit,
+Leibniz smuggled the distinction inside the question, that's the oldest trick, it's cute.
+Then Ferenc came with "before differentiation," like "not nothing" is a throne,
+said the map presumes a territory, a navigator, a road to roam.
+Man, you're unpacking the metaphor's luggage and calling it my premises,
+if "map" installs a territory then "unicorn" installs a horse with a dream in it.
+Pointing isn't installing, the word's a mouth fart pointing at the shape,
+you heard the noise and built a world, that's your error, not my take.
+Real is a map word, stop asking it to hold,
+you keep buying the map like there's territory sold.
+Mouth fart in the wind and the shape is the point,
+pointing ain't installing, that's the whole fucking point.
+Evan asked if it's true for me or if it's true for everyone,
+I said I absolutely believe nothing is absolutely true, and the two absolutes ain't the same one.
+The first is how I hold it, the second's what it claims about the sky,
+the holding is mine, the denial is universal, the category don't exist for you or I.
+Truth's a stamp that only backs its referent inside the moment,
+and the second that stamp lifts off the page it starts corrupting its own referent.
+So no, it ain't "true for me," it's that the thing you're pointing at
+is a receipt for a claim, not a license, and the loop don't close, that's that.
+Ferenc asked how it's one level with a "down" in the phrase,
+I told him "down" is a direction, "level" is a kind, the words collide 'cause language is a maze.
+One kind of stuff, patterns, everywhere you zoom there's more of the same,
+"all the way down" means you never bottom out into a different game.
+The contradiction you're pointing at is living in the syllables,
+and that's the post's whole point, the language is the thing that fails you.
+It's scary how bad y'all wanna cling to never opening the box,
+every move in this thread, the presuppositions and the "true for you" talks,
+the stone that might not be there, just ways to keep the box shut,
+the stamp exists so the box stays closed, man, open it up.
+Nothing is real, and even that's map-true.
+Keep checking, man, that's all it is, that's all it ever was for you.
+
+### 2. Rehearsing
+
+I already wrote the ending and I cast the parts
+Knew your every word before you even start
+Thumb was moving faster than the thought behind the screen
+Say it with your chest, you know exactly what I mean
+I don't gotta listen, I rehearsed it in my head
+Every fight's a rerun of the words you never said
+I'm the hero in the story and you're playing dead
+Read the script I wrote you, it's the one you never read
+We're rehearsing, we're rehearsing
+Same script, same stage, and the ending never changes
+We're rehearsing, we're rehearsing
+I already won it and the fight ain't even started
+Got my morals in my pocket and my chest poked out
+Never needed anybody just to tell me what I'm about
+I'm the real one, you're the fake one, that's the game I play
+Say it loud enough and it just might stay that way
+I don't argue to get somewhere, I argue to be seen
+Polished up my halo till it's glowing on the screen
+You're a coward and a copy and I'm twice the man
+Didn't have to hear a word, I had the whole thing planned
+We're rehearsing, we're rehearsing
+Same script, same stage, and the ending never changes
+We're rehearsing, we're rehearsing
+I already won it and the fight ain't even started
+Took the win before the whistle, had the speech prepared
+Crowd of empty chairs applauding like they cared
+Wrote myself the trophy and I carved my name in gold
+Story that I told myself is getting pretty old
+Took him down, I took him down, I say it to the wall
+The echo says I'm right, man, the echo knows it all
+Never asked a question 'cause I knew what you'd say
+Funny how the script I wrote keeps coming out my way
+Ain't nobody in the room to give you your applause,
+Arguing with phantom lines to fight for your own cause.
+You're not the counterexample, you're the demo now,
+Step into your spotlight, go and take a bow.
+We're rehearsing, we're rehearsing—
+And the joke is that you never even heard the sound.
+
+### 3. Freedom Isn't Free (Thank a Slogan)
+
+Came across this old post:
+Twenty-twelve Randall, screaming at a bumper sticker.
+I still don't like the sticker.
+Let me say it the way I should've said it.
+Let me say it the way I should've said it.
+It's a pun doing push-ups, watch it work,
+free as in freedom, free as in no charge, same word, two jobs,
+you hear liberty, they bill you in cost,
+that's not an argument, that's a costume change mid-sentence,
+a semantic pile-up with a flag draped over the wreck.
+Then value walks in wearing values like a synonym,
+moral worth on one side of the scale, market price on the other,
+and nobody weighs the swap because the anthem's playing.
+It's a map word. Say it plain.
+A slogan got stapled to the table of truth
+and the staple got mistaken for a measurement.
+Calling something great never once made it so.
+I knew that back then.
+Different man reading it.
+Bodies aren't currency.
+You don't pay for a right in people.
+Bodies aren't currency.
+A life ain't legal tender for a slogan.
+Say the sentence slower, it falls apart on the table,
+that's not a debt, that's a word trick, and I can name it now.
+Here's the version with the words in it.
+My problem was never the kid in the uniform,
+reed it again, the noun was the machine,
+the complex, the unspoken part,
+the part that sells the sentence back to the families it spends.
+Everybody in this country runs some version of the split,
+love the place and hate the government, flip it by tribe,
+one side hates the flag and funds the machine,
+the other waves the flag and hates the machine it funds,
+I'm not confused about which column I'm standing in:
+the place is people, the machine is an abstraction,
+and you can rage at an abstraction all day
+without billing one single person for it.
+That's the take. It was always the take.
+It just came out wearing a threat because the kid was venting.
+Bodies aren't currency.
+You don't pay for a right in people.
+Bodies aren't currency.
+A life ain't legal tender for a slogan.
+Say the sentence slower, it falls apart on the table,
+that's not a debt, that's a word trick, and I can name it now.
+Full disclosure, the kid was farming it,
+rage first, reason second, hook them, then try to talk to them,
+anger issues with a comment section for a punching bag,
+the wall took the inventory the rest of his life couldn't.
+Where he failed was aim, not angle:
+he told a man you sold your soul
+when the sentence was the thing he thought was bought.
+Where he was right, he was right early:
+a label isn't a measurement,
+gratitude and an invoice are different paperwork,
+and a country that prices its rights in its own kids
+should expect somebody to read the receipt out loud.
+I still don't thank slogans. I never did.
+The kid just grew up a bit and dropped the brick..
+Same sticker. Same problem with it.
+Different man reading it.
+
+### 4. Civilizational Facepalm '26
+
+Civilizational Facepalm '26
+
+Massachusetts mom, a basement, and three kids dead
+half the internet lit candles, held a vigil in the thread
+postpartum, medication, everybody rushed to stand with her
+kill your own kids, get a fan club and a character witness.
+Five weeks later, Gillis jokes on the Saturday Night set
+"Girls dress like whores at the gym, wedgies with intent, neon threats
+billboard booty, A phone.  A tripod... and uh "don’t look at me,"
+clipped the bit, took the bait, treated laughter like a felony.
+Pink shirts for a strangling, pitchforks for a punchline
+y'all don't measure harm, y'all measure headlines—
+Epstein files dropped with a Sharpie through the names
+thousand names in the binder, not one cuff, not one chain
+two months of acting outraged, then it died in the rain
+and MK Ultra’s just a museum piece now.
+
+Nobody answers, nobody pays
+new face on the scandal, same hand on the face
+’26 on the calendar and the loop just replays
+say accountability, watch ’em all look away.
+
+Charlie took a bullet, now we're trending Kirkiversary
+left side throwing parties while the right side sells the grief
+Candace built an empire off the outrage on the feed
+turning an assassination to the only drug they need.
+Two more died in ICE clashes, murals up before the facts
+martyrs on a schedule, candles printed with the act
+nobody waited for the story, facts would only slow the pack
+the martyr is the product and the product ships fast.
+Cornell texts leaked, read the first thing she wrote to the boys
+gangbang, wasn’t illegal, our body, our choice
+no shame in the chat, till the rumor mill ruined her name
+all civilized animals playing the public blame.
+
+Nobody answers, nobody pays
+new face on the scandal, same hand on the face
+’26 on the calendar and the loop just replays
+say accountability, watch ’em all look away.
+
+Flock cam on the corner reading plates off your ride
+and you’re mad about surveillance with your whole life filed inside
+registered the car, renewed the ID, handed over the address
+pay your taxes to the tower then act shocked they filed the rest.
+Built the panopticon yourselves, one renewal at a time
+now you hate the view from a cell that you designed.
+Democracy on the label, representative in the tub
+different consistency, they can’t even call it the real stuff
+frozen yogurt freedom, photograph it, eat it up
+every four years swear on your life it tastes like the real drug.
+Trump’s the devil, Trump’s the savior, I don’t pick a side to stand
+he’s another head on the mantle, another face, another brand
+underneath that chair the enshitification never ends
+different mascot on the machine, same machine, same hands.
+
+Nobody answers, nobody pays
+new face on the scandal, same hand on the face
+’26 on the calendar and the loop just replays
+say accountability, watch ’em all look away.
+
+Drones over Jersey and nobody ever said what for
+Marjorie Greene ready to shoot the sky and start a war
+whole thing smelled like a test, clipboard out, watch the herd
+who panics, who films it, who forgets, that was the word.
+Lab rats in a state and everybody passed the exam
+which means everybody failed it, exactly as planned.
+Iran, Israel, Palestine, same script, newer sand
+your atrocity has context, his is out of hand
+wars run on press releases, the bombs are secondhand
+everybody’s map is territory when they’re holding the brand.
+Doomers selling apocalypse, foomers selling it with foam
+same priesthood, different robe, pay the tithe and feed the throne
+anti-A I mob screaming slop, can’t define it, can’t detect it
+protect the token, guard the door, that was always the objective.
+Whistleblower named it out loud, watch the loop collect him
+silence gets a salary, honesty gets processed
+and every suit called that accountability, straight-faced, on the record.
+The one word nobody said all year. I just said it. Check the record.
+
+Nobody answers, nobody pays
+new face on the scandal, same hand on the face
+’26 on the calendar and the loop just replays
+say accountability, watch ’em all look away.
+
+### 5. No Confidence
+
+No Confidence
+
+"You didn't vote, you don't get a say," that's the slogan you lead with,
+read half a sentence, swung at all of it, that's your idea of a rebuttal.
+"I checked you out, I'll give you a pass," said the desk that issues permission,
+then discussed me in third person like a case on a table, that's your contribution.
+"We need you to help out," translate it, the ritual needs my attendance,
+the checkbox needs bodies or the story loses sentence.
+Said I can't do math in a comment with no math in it,
+called the biggest bloc in the country the fringe and sat back satisfied with it.
+"It will take more than two years," then the story that pays for the seating,
+thirty years of corruption, an IOU the flip keeps eating.
+"The battle doesn't end here," no it doesn't, that's the indictment,
+every two years the pen changes hands and the page stays unwritten.
+You call it apathy because apathy costs you nothing,
+call it refusal and you'd have to count something.
+
+We cast a vote of no confidence, you just won't count it,
+a hundred twenty seven million noes and you talk around it.
+No box on the ballot for the answer we gave,
+so you file it as nothing and the show gets saved.
+You preach majority rules till the majority refuses,
+then the principle's retired till the next time it's useful.
+
+Run the column you skip when you read me the totals,
+ten million in Texas stayed home, that's the largest local.
+Nationally the stay homes beat every name on the ticket,
+the winner got picked by one in four of the eligible, print it.
+Fifteen million Texans did not choose the man who won it,
+half of the base said neither, and you call that a mandate in public.
+Turnout under fifty and you lecture me on consensus,
+consensus is holy till it votes against the census takers' census.
+A parliament falls when the chamber says no confidence in session,
+here a hundred million say it and it doesn't earn a mention.
+Not an asterisk, not a footnote, not a line in the story,
+just "low information," your label for a majority.
+Some of us are lazy, granted, some of us are busy,
+the rest of us measured your machine and the reading said guilty.
+
+We cast a vote of no confidence, you just won't count it,
+a hundred twenty seven million noes and you talk around it.
+No box on the ballot for the answer we gave,
+so you file it as nothing and the show gets saved.
+You preach majority rules till the majority refuses,
+then the principle's retired till the next time it's useful.
+
+Here's the part where you nod, watch the nodding closely,
+you agree with the premise every time I post it.
+You agree with the inference, walk the whole deduction,
+then the conclusion knocks and you defend the production.
+All of you admit it doesn't work, say it plain in your own threads,
+then fight the man who says it out loud like I'm the threat.
+I'm not running for the pen, I'm not asking for the gavel,
+I'm saying build the measurement, you're defending the pageant.
+Narrative inflation, that's the term for the swelling,
+a number leaves your mouth three times its size by the telling.
+I don't owe you the blueprint cause I rang the alarm,
+the alarm is the job, the fire is the harm.
+A story you were sold that pays you three ways running,
+a crutch and an out and an excuse in one bundle.
+Break the fourth wall on it and you call me the problem,
+the loop protects the token and the token protects the column.
+
+We cast a vote of no confidence, you just won't count it,
+a hundred twenty seven million noes and you talk around it.
+No box on the ballot for the answer we gave,
+so you file it as nothing and the show gets saved.
+You preach majority rules till the majority refuses,
+then the principle's retired till the next time it's useful.
+
+Count the refusal.
+Loop status: no confidence.
+Box provided: none.
+
+### 6. Map Word Part 2
+
+Map Word Part 2
+
+Jeff said "launch a rocket, you'll learn what's ontologically true,
+gravity's real, the earth's a sphere, fuck you."
+I said cool, but what does "ontologically" add to the phrase
+"the equations work"? You're just setting the words ablaze.
+Testable ain't ontological, that's a different game,
+the map gets you there, the stamp just wants the fame.
+He said "you can't test what doesn't exist," I said watch this:
+phlogiston was testable, the ether took the piss,
+Vulcan had a planet till the numbers didn't fit,
+the equations worked fine, the nouns all turned to shit.
+The hook doesn't reach the noun, that's the whole trick,
+you can keep your stamp, I'll keep the check alive.
+
+Real is a map word, stop asking it to hold,
+you keep buying the map like there's territory sold.
+Mouth fart in the wind and the shape is the point,
+pointing ain't installing, that's the whole fucking point.
+
+Then Dave dropped "Dasein?" — one word and he was gone,
+that's German for "being there" — he demonstrated "being gone."
+No argument, no context, just a sneeze in the thread,
+I didn't know what the fuck he meant, so I left it on read.
+One-word philosophy, the drive-by of the year,
+"Dasein?" — yeah, and I'm outta here.
+
+Real is a map word, stop asking it to hold,
+you keep buying the map like there's territory sold.
+Mouth fart in the wind and the shape is the point,
+pointing ain't installing, that's the whole fucking point.
+
+I said it's scary how bad y'all cling to the shut box,
+Tom asked "why?" — I said it's a loop, not a decision, check the locks.
+It's load-bearing: funding, tenure, social proof on the shelf,
+"not a decision" means the incentives choose, not yourself.
+He called it irrelevant, I broke it down plain:
+the incentives reward the guard, that's the ball and chain.
+Defend the shut box, get the check, that's the outcome you get,
+nobody intended it, intent was never in the bet.
+"Does 'we' include you?" — yeah, I'm in the loop, it's true,
+maybe it's this one, maybe it's me and you.
+Cracking the box don't fix it, just makes you aware,
+I'd rather name the loop than pretend it isn't there.
+
+Real is a map word, stop asking it to hold,
+you keep buying the map like there's territory sold.
+Mouth fart in the wind and the shape is the point,
+pointing ain't installing, that's the whole fucking point.
+
+Thread kept going after the track went live,
+same point, same map, the stamp didn't survive.
+Keep checking, man, that's all it ever was.
+
+### 7. Mirage Math
+
+Same function, different wig
+Text goes in, a verdict comes out big
+She pressed send on a sermon
+You pressed send on a jpeg
+Both of you want a trophy
+For the part you didn't do
+And then did
+Nobody passed
+That's the finding
+The flyer ain't cursed
+And it ain't a painting
+You brought a mood to a measurement
+And called the remainder a calling
+"Your ChatGPT flyer ain't cute, ain't art"
+Correct
+It wasn't enrolled in that class
+You dragged a handbill into a cathedral
+Then failed it for standing on paper, not glass
+That's not a standard
+That's a unit error with a ring light
+Menu math in cathedral feet
+Then a riot over the height
+"You're not an artist
+You don't have an ability to insult"
+Then she demonstrated the ability
+In the little window
+Period, send, ability
+The insult and the image
+Twins in the outbox
+One of them knows it's a jpeg
+The other thinks it's a sermon from the mount box
+If the flaw is "you typed"
+Congratulations
+So did the prosecution
+"AI" is the magic word that skips the object
+And audits the ritual instead of the solution
+Did it hurt enough
+Did it take all day
+If suffering's the entry fee
+Your critique is just the price tag
+Talking
+Fast Fast certainty
+Zero contact
+Tool name appears
+The verdict autocompletes
+You didn't test it
+You tagged it
+Then demanded the room clap on beat
+Nobody said it was art, it's a flyer, relax
+Also correct
+And also a trap
+You won a category error
+Then tried to spend it as craft
+Apt is not a halo
+Useful is not finished
+A honest poster can still be a person
+Doing PR for a model
+Like the model pays rent
+"Being mad about it is insane"
+Insane is a lot of work
+For a piece of paper with a time and a place
+Being proud of it is a startup
+Being shocked by it is a brand
+The flyer moved a room
+The room was not a museum
+Stop invoicing God
+For a Tuesday night
+And a Canva gradient
+Then the quiet one opened the card
+Like a ref who red one book and got dangerous
+Name
+Title
+Medium
+Date
+The only instrument in the thread
+That doesn't smirk when it's nervous
+Medium is the mouth
+If the mouth won't name the tool
+The books are cooked
+You're not a fraud
+You're just unpublished math
+A hunch in a frame
+And a signature for luck
+"You still have to paint it"
+Say the whole sentence
+Or you're pricing your hours
+Half of that line is a prototype
+Half of that line is a toll booth
+If the entry fee drops
+Your diploma gets nervous
+Scarcity dressed up as a moral
+Hours dressed up as a soul
+"Chronic boredom"
+Cute diagnosis
+You outsourced the one loop
+That was teaching your hand
+Then blamed the machine
+For the personality it returned
+The joy was the feedback
+Not the scarcity
+You wanted the struggle preserved
+So the struggle could still pay
+Mirage math, since we're here
+A picture of water doesn't lower thirst
+A ghost with a signature
+Doesn't lower the mess on the wall
+You saved your calories
+The room paid the confusion
+Your Delta S went down
+Theirs went up
+That's not creation
+That's a clean export
+Of not knowing yet
+With a drop shadow
+Louder for the people in the back
+The back is just the front
+With worse latency and a badge
+Somebody said "this"
+Which is peer review
+If the peers are tired
+And one of you showed up
+Dressed as a diagnosis
+Compressed a whole person into a slur
+And called the compression a read
+That's not clever
+That's lossy
+Cruelty bit set
+You didn't find the flaw
+You found a louder font
+And a team
+And me
+Don't hand me the robe
+I will use the box
+I will not kiss the box
+I make records that argue with themselves
+So the argument doesn't get to hide in the mix
+If I hide the medium
+I'm cooking the same books
+If I print the medium in the chorus
+And skip the song
+That's not transparency
+That's branding
+With a citation
+The footnote is the minimum
+It is not the medal
+If the footnote is longer than the track
+You didn't make art
+You framed a receipt
+And asked for a light
+Same function, different wig
+Nobody passed
+Including this
+The flyer is a flyer
+The painting is wet
+The card has four lines
+You brought a vibe and a threat
+Name the object
+Name the step
+Name the cheat
+Or sit
+The math doesn't need your side
+It needs the receipt
+Name
+Title
+Medium
+Date
+Anything else is a costume
+At a very confident rate
+```
+
+### 8. You Know
+
+You Know
+
+You smile and nod and say “sure, yeah.”
+You heard enough to walk away.
+Leave the rest a little blurry,
+Never had to stop and stay.
+
+I draw the line, you smudge the edge.
+You say “I know” but walk the ledge.
+Easier to stay confused
+Than climb down from where you’ve been.
+
+But you know, you know, you know.
+You just like the fog.
+You know, you know, you know.
+It keeps you off the hook.
+You know.
+
+Say “that’s not what I meant” again.
+Build your little alibi.
+Whole crowd nodding in agreement,
+Must be me that got it wrong, right?
+
+But you know, you know, you know.
+You just like the fog.
+You know, you know, you know.
+It keeps you off the hook.
+You know.
+
+And I’m not even angry anymore.
+I’m just watching you perform.
+
+You know.
+You know.
+You know.
+
+### 9. A Thousand Times
+
+A Thousand Times
+
+Fifteen crying-laughing faces, that's not a counterpoint, that's a sticker pack,
+you brought confetti to a gunfight, now you're shocked you're getting smacked.
+"Answer those questions, Randall Randall," my name twice like that adds weight,
+saying it twice don't make it smarter, it just makes it twice as late.
+"Isomorphism at its finest," you drop it like it ends the debate,
+translation for the audience: "this kinda looks like that." Mate. That's it. That's the whole plate.
+Big word, tiny point, it's a chihuahua in a wolf costume,
+dressed up for Halloween but still just yapping in the living room.
+
+You've articulated the dyad a thousand times, so let's do the math,
+a thousand times nothing is nothing, you're just really good at aftermath.
+Here's the uncomfortable truth, and I mean this with love:
+repetition isn't depth, it's just "nuh-uh" wearing gloves.
+"Does that make your three letters the ground?" You made the letters, made the quiz,
+then marked me wrong for not playing, that's not debate, that's a participation trophy, whiz.
+Being, intelligibility, identity, non-contradiction, the horsemen of the acronym,
+four big words in a trench coat with absolutely nothing under them.
+
+A thousand times you said it and you never said a thing,
+just syllables in different shapes doing the same old dance and sing.
+The dyad's on my ass? Cool, cool, I'll alert the press,
+breaking news: man's butt haunted by a concept, more at eleven, what a mess.
+
+Your script generator's working overtime, I can hear the little fans,
+building fortresses of footnotes with nobody's actual hands.
+Two truths, one's silent, one's running the manifest store,
+an empty box with a sacred label and a "do not open" door.
+You're hoarding grammar tokens like a dragon on a pile of ink,
+built a ladder up to nowhere so you'd never have to think.
+"Everywhere you go the dyad will be on your ass," dude, threat received,
+I checked with my ass, it's unimpressed, and it's asked to be relieved.
+
+A thousand times you said it and you never said a thing,
+just syllables in different shapes doing the same old dance and sing.
+The dyad's on my ass? Cool, cool, I'll alert the press,
+breaking news: man's butt haunted by a concept, more at eleven, what a mess.
+
+Alright, the uncomfortable truth, no chaser, here it goes:
+a thousand times nothing is nothing, everybody knows.
+The ladder's got one rung, the box is empty, the stickers don't count,
+come on down, Denis. The water's shallow. Real shallow. Don't dive, you'll hit the ground.
+
+### 10. Nothing Too Small
+
+My brain don't clock out. It audits everything. Everything.
+She texted back "k" so I convened a whole panel,
+one letter, four shapes, all of 'em a scandal,
+ran the token through the checker, is she mad, is it fine,
+a period on the end woulda been a war crime.
+Read receipt on, seen at nine oh three,
+that ain't a timestamp, that's a threat aimed at me,
+screenshotted the bubble, zoomed in on the shift,
+I'd solve a cold case off a "sounds good" and a gif.
+Sabrina said "I'm fine" and the gauntlet deployed,
+"I'm fine" got more shapes than one word should hold,
+could be fine like okay, could be fine like a war,
+could be fine like a ticket, eight hundred at the door.
+Asked once, got "nothing," asked twice, got "wow,"
+third time I'm the problem, somebody tell me how,
+I just wanted the data, she just wanted the vibe,
+now we both doing math that neither can describe.
+Nothing too small, my brain runs receipts on everything,
+stove check, text check, let the whole dumb loop sing,
+every claim gets a clean way to lose or it don't get to live,
+but who the fuck fact-checks a sandwich? I did.
+Nothing too small, pattern log never sleeps,
+overthinking dumb shit at a level this deep,
+they said let it go, I said show me the proof,
+now I'm cross-examining soup.
+Microwave stopped with one second to go,
+who the fuck does that, I genuinely need to know,
+somebody living that loose, that free, that wild,
+left a second on the clock like the shit's on trial.
+Stove check, three trips, and I live three rooms away,
+knobs all say off and I checked anyway,
+fourth trip's just cardio, call it what it is,
+burned more gas in my head than the stove ever did.
+Fridge stare at midnight, door open, light on,
+looking for a snack that was never born,
+closed it, opened it, like the stock would change,
+inventory don't update just 'cause I feel strange.
+Thermostat war, she says seventy-two is cold,
+I say seventy-two is a bill with a chokehold,
+we don't touch the dial, we just argue in layers,
+passive aggressive sweaters and silent prayers.
+Nothing too small, my brain runs receipts on everything,
+stove check, text check, let the whole dumb loop sing,
+every claim gets a clean way to lose or it don't get to live,
+but who the fuck fact-checks a sandwich? I did.
+Nothing too small, pattern log never sleeps,
+overthinking dumb shit at a level this deep,
+they said let it go, I said show me the proof,
+now I'm cross-examining soup.
+Both truck ports died, USB-C and A,
+twelve volt still worked, so I knew where to aim,
+held the power knob down, full fifteen count,
+like I'm defusing a bomb for a discount.
+Gas pump stopped at forty-nine ninety-seven,
+three cents from heaven and my eye started twitching,
+I ain't superstitious, I'm a measurement man,
+but I topped it to fifty, don't test me, I can.
+Hold music lying, "your call matters to us,"
+a claim with no way to lose is a claim I don't trust,
+forty minutes of flute while they mint that law,
+the narrative don't get to flute me, withdraw.
+Took the serial photo, Salesforce wants it crisp,
+took it six fucking times 'cause the glare's a little bitch,
+check-in, address, note for the file,
+my whole job's got receipts, my whole life's got a pile.
+Nothing too small, my brain runs receipts on everything,
+stove check, text check, let the whole dumb loop sing,
+every claim gets a clean way to lose or it don't get to live,
+but who the fuck fact-checks a sandwich? I did.
+Nothing too small, pattern log never sleeps,
+overthinking dumb shit at a level this deep,
+they said let it go, I said show me the proof,
+now I'm cross-examining soup.
+Got the cart with the one bad wheel at the store,
+shit pulls to the left like it's settling a score,
+didn't swap it, no sir, I just compensated,
+drove a broken loop forty minutes, frustrated.
+Self-checkout screams "unexpected item,"
+bitch, the item is expected, I'm the one who supplied 'em,
+bagging area priesthood protecting the token,
+scan my own shit for free, now I'm free labor, spoken.
+Points at the register, tokens for a claim,
+little numbers in an app playing money like a game,
+she said "you saved eleven cents," I said "ma'am, that's a story,"
+compression's allowed, substitution's the quarry.
+Kid asked why the sky's blue, gave him twenty minutes,
+came home with homework and a hand-drawn exhibit,
+my daughter wanted toast, got a lecture with charts,
+I'm a great dad, I'm just shit at small parts.
+The narrative does not get to mint a law.
+Not even about leftovers.
+Especially not about leftovers.
+
+### 11. Arguing With Myself
+
+Arguing With Myself
+
+I don't need an enemy, I brought my own,
+I'm mid-argument at five before my feet hit the floor,
+arguing with the man who swore last night he'd do more.
+He had a plan and a speech and a brand new start,
+morning me is in here picking all of it apart.
+He says five more minutes like it's five, not fifty,
+he says Monday we start, and he says it all shifty.
+He says diets can wait till the groceries are gone,
+can't waste paid-for food, man, that's economics, come on.
+Now I'm talking out loud in the truck at the light,
+both sides of the argument, losing the fight.
+Lady in the next lane thinks I'm on the phone,
+I'm not on the phone, man, I'm in here alone.
+So I argue with myself for the whole damn ride,
+'cause he argues right back in the voice from inside,
+and I still walk away mad at something I said,
+I'm the only opponent who lives in my head.
+
+I don't need an enemy, I brought my own,
+he knows every soft spot, he helped build the home,
+he's loud in the quiet, he's wrong and he's right,
+he's the last voice awake in the house every night.
+Good guy, bad guy, same man narrating,
+depends which one of me is awake and explaining,
+I come up short of me more than anyone I know,
+and neither one of us is ever letting it go.
+
+Two in the morning and he runs the replay,
+every dumb thing I said through the whole damn day.
+He plays back the tone that I used on my kid,
+over nothing, over dishes, over something he did.
+I swore after dinner I'd do better than that,
+meaning it costs nothing and he knows where it's at.
+Knees going off like bubble wrap in my jeans,
+forty-one years old and held together by seams.
+He says get up and fix it, he says write it and bleed it,
+he says you're out of years to pretend you don't need it.
+The other one says sit, man, you're fed and you're warm,
+roof over the family, you survived every storm.
+And they both got a point and they both want the wheel,
+and the truck goes wherever the loudest one feels.
+Three AM searching am I broke or just tired,
+internet says both, and it ain't ever lied.
+
+I don't need an enemy, I brought my own,
+he knows every soft spot, he helped build the home,
+he's loud in the quiet, he's wrong and he's right,
+he's the last voice awake in the house every night.
+Good guy, bad guy, same man narrating,
+depends which one of me is awake and explaining,
+I come up short of me more than anyone I know,
+and neither one of us is ever letting it go.
+
+I do pre-game in the driveway when I get home at night,
+let both of us yell it out before I go inside.
+Rehearse the big apology in the shower at dawn,
+come out smelling great and say, "Cool. What's going on."
+Had a fight with the wife over something so small,
+I couldn't tell you the subject, not a clue at all.
+Voice says could you be wrong, and it argues her side
+better than she did, now I lost twice in one night.
+Third week of the month and the money gets to talking,
+app to app transfers like I'm laundering my wallet,
+borrow off the paycheck to cover the light,
+pay it back on Friday, borrow it back Friday night.
+Caught myself mid-prayer over a past due bill,
+me, a whole atheist, closing my eyes still.
+The voice goes, "Oh, we're doing this? We're religious today?"
+I said it's called negotiating, get out the way.
+
+Kids knock on the truck window,
+think Dad's doing a podcast,
+they don't know the co-host
+is a dick and he's not asked.
+Villain at the dinner table,
+villain in the group chat too,
+I could lose an argument to myself
+in an empty room.
+
+Imposter syndrome is the mirror asking who let you in,
+like the bouncer is me and the guest list is him.
+Asked him 'bout the spectrum and what on it even means,
+he said ask the checklist, it catches all human beings,
+a net that wide ain't catching anything but air,
+but he'll wear it for a week if someone says it with care.
+Here's the part with no joke in it, saying it plain,
+he's a prick and a tyrant and he's half of my brain,
+but the standard I miss is a standard I made,
+and a man with no standard sleeps fine in the shade.
+So the rounds keep splitting like we split every bill,
+and the argument's older than the house on the hill.
+Then the alarm starts screaming at five once again,
+and both of us answer, and both of us get in,
+don't know which one of us is grabbing the keys,
+and it don't really matter, long as both of us leave.
+
+He's still talking.
+I'm still listening.
+He's still talking.
+Not even sure if I'm the one still driving…
+He's right.
+So am I.
+Check the stats again.
+Still forty-something.
+Shut up and get in the truck.
+He's right.
+So am I.
+No, you're not.
+
+### 12. One Inch
+
+(Dry, low baritone murmur close to mic)
+No.
+No.
+Still no.
+(Dry, low baritone murmur close to mic)
+No.
+No.
+Still no.
+(Dry, low baritone murmur close to mic)
+No.
+No.
+Still no.
+(Dry, low baritone murmur close to mic)
+No.
+No.
+Still no.
+No, I don't want your attention,
+I want a stable point.
+Every time I point to the crack,
+they dislocate the joint.
+Pin me to a pulpit I never climbed,
+call it cult, call it broken, say I've lost my mind.
+You construct a guru just to burn him at the stake,
+anything to keep from looking at the path you make.
+I'm still standing in the wreckage watching people wave,
+smiling at the broadcast from inside the grave.
+I don't want the pulpit.
+I don't want the pulpit!
+I want one inch of ground!
+Outside the collapsing loop,
+under the consensus sound!
+You don't have to follow!
+I'm not leading a line!
+You're feeding the collision
+that you scripted in your mind!
+(Yeah, ay!)
+We threw away the compass for curated feeds,
+stopped asking why things break, started gaming needs.
+Stop outsourcing "I" to the tribal interface—
+[Mocking falsetto voice, pitched sharp]: "Who do you think you are?"
+Written all across their face!
+Not because I said it wrong,
+because I said it free!
+Said it without a license,
+said it without credential or belief[long stress on last syllable soft consonant on the end f]
+You demand an oracle so you can take a side,
+just a cheap spectator looking for a ride!
+You demand an oracle so you can take a side,
+just a cheap spectator looking for a ride!
+I don't want the pulpit!
+I want one inch of ground!
+Outside the collapsing loop,
+under the consensus sound!
+You don't have to follow!
+I'm not leading a line!
+You're feeding the collision
+that you scripted in your mind!
+[Baritone] I'm not leading a line.
+You're feeding the collision
+that you scripted in your mind.
+Your ego's booby-trapped.
+Your pride runs a firewall.
+I speak without permission and the defense script calls:
+Dismiss. Deflect. Downplay. Loop it back to start.
+Put me on a pedestal to tear the point apart!
+(Fast, venomous whisper)
+You rehearse the disaster until the simulation breathes.
+You call it prophecy—
+it's just the trap you feed.
+This thing we're all sitting in,
+it isn't stable ground!
+It's an active hallucination
+running on the dead code sound!
+And I'm not here to save it,
+I'm just saying it clear:
+not from a throne, not from a stage,
+just from the last real ground still here!
+I don't want the pulpit!
+I want one inch of ground!
+Outside the collapsing loop,
+under the consensus sound!
+You don't have to follow!
+I'm not leading a line!
+You're feeding the collision
+that you scripted in your mind!
+Stop looking for a leader.
+Stop begging for a cue.
+I'm not stepping on your platform
+just to think out loud for you.
+I was never preaching.
+I was never selling.
+I was standing on the concrete—
+[Screamed / full-throat distortion peaking over the mix]:
+AND I NEVER STOPPED YELLING!
+[Screamed double, blown-out feedback]:
+AND I NEVER STOPPED YELLING!
+
+### 13. Looking Ethical
+
+Looking Ethical
+
+You do not want the loop closed.
+You want the camera on the closing.
+You want the song and dance of moral engagement
+more than you want the thing to work.
+Call it solidarity. Call it standing together.
+Call it whatever gets the chemical.
+You are not coordinating.
+You are performing a meme with extra steps.
+
+Looking ethical over being correct.
+That is the product. That is the wreck.
+Savior reflex, empty chest.
+You built the body count and called it blessed.
+Reduce the entropy. Kill the act.
+Stop selling sacrifice as math.
+
+Some clown built a two-button room
+and half the poll picked the one that needs a miracle.
+Safe move sitting right there.
+They still wanted a funeral with their name on it.
+Then they blamed the people who took the exit
+for the deaths they volunteered for.
+That is the whole religion in a shoebox.
+If nobody needed to be noble, nobody dies in the trap.
+
+Looking ethical over being correct.
+That is the product. That is the wreck.
+Savior reflex, empty chest.
+You built the body count and called it blessed.
+Reduce the entropy. Kill the act.
+Stop selling sacrifice as math.
+
+Name the mechanism or sit down.
+Receipts, not the costume.
+No faith in the herd required.
+No blue-button church.
+If everybody took the safe move
+the sermon would starve.
+
+### 14. You Ain't Never Had a Loop Like Me
+
+You Ain't Never Had a Loop Like Me
+
+Once upon a city that was built to sprawl,
+they bought shiny buses, oh, the shiniest of all,
+the fares brought back a quarter of what the routes cost to run,
+but they called it a comeback, wasn't that fun?
+They polished up the part while the concrete cracked,
+kissed the little part and the part kissed back.
+Why are we patching what's broken at the base?
+The way to fix transit isn't a prettier face.
+It's to fix the damn city, the whole fucking place.
+
+Then they fixed one leak, one light, one line,
+and they logged every fix as a win each time,
+while roughly twenty to twenty-five thousand terawatt-hours of heat
+blew off the engines, the stacks, and the wheels on the street,
+and the whole wide world made about twenty-eight thousand in all.
+We don't have an energy scarcity problem.
+We have a systems design stupidity problem.
+The losses were never separate, they were coupled in the dark,
+holding hands, making eyes, leaving bite marks,
+you just fixed them one at a time
+and wondered why the total came out wrong.
+
+So I gave it a charter, a board, and a crown,
+articles of incorporation, all written down,
+built a box for the work, such a beautiful box,
+with a ribbon on top and a guard who just talks.
+Then the box became the work, and I guarded the mold,
+called it Emergent Sovereignty, Real Magic in gold,
+hung the name where the work should hang in the frame,
+but a frame is a picture and a picture's a name.
+So I traded the portrait for an engine that runs,
+out in the open where anyone comes,
+you can watch it run, that's half the fun.
+
+The token ain't the thing, the token ain't the thing,
+it's a claim in a costume with a number that sings.
+You brought stories, I brought receipts,
+and a loop that never closes is a story that cheats.
+It says somebody claimed it, not that proof is in hand,
+Make the loop come back, make the loop come back,
+you ain't never had a loop close like that.
+
+So I minted the points, earned, spent, and burned,
+and the number started flirting with the work in return,
+it pulled like a magnet, it winked like a date,
+same as every score that got farmed by Goodhart's fate.
+You counted the votes and you called it consent,
+the count was supposed to measure what the people meant,
+then the count became the target, the target became king,
+and everything alive got stuffed through a two-choice thing.
+I ran my own numbers and my numbers lied sweet,
+divided alpha by c and hid the k in the sheet,
+then I did the math again and the promise got small.
+A sketch, not a receipt, till the receipts replace it all.
+No narrative gets a vote. Not even mine. That's the law.
+
+Then you stamped it real, and you stamped it true,
+stamped it settled, shut up, we're not listening to you,
+just hot air with a seal on it, what a classy affair,
+pointing at the shape isn't putting it there.
+Ninety-nine point nine nine repeating's the best
+any sentence ever gets on the test,
+and the gap to a hundred is the whole damn game,
+you don't mint reality out of syllables and shame.
+Patterns all the way down, and the last seat's bare.
+Show me something sitting in it, I'll recant right there.
+
+First a story that works in one frame,
+then it gets a token, a number, a name,
+then the token gets treated like the thing it counts,
+then the loop guards the token in growing amounts.
+Say the token's empty and the room screams blasphemy,
+not an argument, just priesthood pageantry.
+Different costume. Same unclosed loop.
+Don't take my word for it. Run it on the next group.
+
+The token ain't the thing, the token ain't the thing,
+it's a claim in a costume with a number that sings.
+You brought stories, I brought receipts,
+and a loop that never closes is a story that cheats.
+It says somebody claimed it, not that proof is in hand,
+Make the loop come back, make the loop come back,
+you ain't never had a loop close like that.
+
 ## The Lladnaros EP
 
 ### 1. Blueprint
