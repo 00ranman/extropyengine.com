@@ -478,65 +478,55 @@ export function ProofStrip() {
   );
 }
 
-const ALBUM_BANNER_KEY = "aws-album-banner-dismissed";
+const UNSTOPPABLE_VOTE_URL = "https://unstoppable-project.org/2026/randall-997d";
 
 /**
- * Slim in-flow strip above the landing hero for the Arguing with Strangers
- * release. It sits in the page flow, never overlays content, and the close
- * button puts it away for the rest of the session.
+ * Big Unstoppable Project vote banner at the very top of the landing page.
+ * It replaced the Arguing with Strangers album strip on Dec 16, 2026.
+ * The standing is a snapshot read live off Randall's Unstoppable page the
+ * day the banner was built: currently 2nd in his group. The whole banner
+ * is the link, and the button and the QR code go to the same ballot.
  */
-export function AlbumBanner() {
-  const [dismissed, setDismissed] = useState(false);
-
-  useEffect(() => {
-    try {
-      if (window.sessionStorage.getItem(ALBUM_BANNER_KEY) === "1") setDismissed(true);
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  if (dismissed) return null;
-
-  const close = () => {
-    setDismissed(true);
-    try {
-      window.sessionStorage.setItem(ALBUM_BANNER_KEY, "1");
-    } catch {
-      /* ignore */
-    }
-  };
-
+export function UnstoppableBanner() {
   return (
-    <div className="border-b border-primary/25 bg-primary/10 px-[8vw] py-3 max-md:px-[6vw]">
-      <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
-        <p className="text-center font-mono text-[12px] leading-relaxed text-fg">
-          <span className="font-bold text-primary">Arguing with Strangers</span>, the new
-          Lladnaros album, officially releases Dec 15. Stream the whole thing free right
-          now.
-        </p>
-        <span className="flex items-center gap-4 font-mono text-[11px] font-bold tracking-[0.18em] uppercase">
-          <Link to="/music" className="text-accent hover:underline">
-            Listen here
-          </Link>
-          <a
-            href="https://suno.com/album/e561d1ea-d775-4123-9b80-f1313c241128"
-            target="_blank"
-            rel="noreferrer"
-            className="text-accent hover:underline"
-          >
-            On Suno
-          </a>
+    <section className="border-b-2 border-primary bg-surface px-[8vw] py-10 max-md:px-[6vw]">
+      <a
+        href={UNSTOPPABLE_VOTE_URL}
+        target="_blank"
+        rel="noreferrer"
+        className="group mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-6"
+      >
+        <span className="block min-w-64 flex-1 text-center md:text-left">
+          <span className="block font-mono text-[11px] font-bold tracking-[0.3em] text-accent uppercase">
+            Unstoppable Project · Currently 2nd in his group
+          </span>
+          <span className="font-display mt-3 block text-5xl leading-none font-bold text-fg max-md:text-4xl">
+            VOTE FOR <span className="text-primary">RANDALL</span>
+          </span>
+          <span className="mt-4 block text-[15px] leading-relaxed text-muted">
+            Legend… wait for it… ary takes ten seconds and costs zero dollars, which
+            is exactly his price point. Suit up, scan the code or smash the button,
+            and put the man in Rolling Stone.
+          </span>
+          <span className="mt-3 block font-mono text-[12px] leading-relaxed text-dim">
+            Voting is free. One vote per person per day. Top 20 voting ends
+            December 23, 2026.
+          </span>
+          <span className="mt-5 inline-block border border-primary bg-primary px-6 py-3 font-mono text-[13px] font-bold tracking-[0.2em] text-ink uppercase transition-colors group-hover:bg-transparent group-hover:text-primary">
+            Vote now, it is free →
+          </span>
         </span>
-        <button
-          type="button"
-          onClick={close}
-          aria-label="Dismiss album announcement"
-          className="flex size-6 shrink-0 items-center justify-center border border-primary/30 text-sm leading-none text-dim transition-colors hover:border-primary hover:text-fg"
-        >
-          ×
-        </button>
-      </div>
-    </div>
+        <span className="block shrink-0 border border-primary/40 bg-fg p-3">
+          <img
+            src="/unstoppable-qr.png"
+            alt="QR code linking to Randall Gossett's Unstoppable Project voting page"
+            className="block size-36 max-md:size-28"
+          />
+          <span className="mt-2 block text-center font-mono text-[10px] font-bold tracking-[0.18em] text-ink uppercase">
+            Scan to vote
+          </span>
+        </span>
+      </a>
+    </section>
   );
 }
