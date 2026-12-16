@@ -518,7 +518,7 @@ export function UnstoppableBanner() {
         </span>
         <span className="block shrink-0 border border-primary/40 bg-fg p-3">
           <img
-            src="/unstoppable-qr.png"
+            src="/unstoppable-vote-qr.svg"
             alt="QR code linking to Randall Gossett's Unstoppable Project voting page"
             className="block size-36 max-md:size-28"
           />
