@@ -59,7 +59,7 @@ export const pocketListEmpty = {
 export const pocketStart: PocketSection = {
   heading: "Start yours",
   paragraphs: [
-    "The Start a Pocket sheet is the whole on-ramp on one page: get three to five people in a room, pick one problem that keeps coming back, write down what fixed looks like before anybody lifts a finger, fix it, and have somebody who did not do the work check it against what you wrote down. That is one closed loop. Then pick the next one.",
+    "Start with the thing that makes you go, “Why the hell do we still do it this way?” If two trucks keep getting sent for the same part, the two drivers and the person sending them are already your pocket. Change one thing. Agree up front on how you’ll tell if it helped, have somebody else check the next ten orders and keep the result even if you just invented a more complicated way to waste gas.",
     "When your first loop is closed, say so through the Connect links and your pocket goes on this page. Getting listed is not approval. It is just the record that it happened, which is the entire idea.",
     "If you want to fund the work of writing and maintaining the spec, supporters put in a dollar a month on The Dollar page. Start the pocket either way.",
   ],

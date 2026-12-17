@@ -225,11 +225,11 @@ function DollarPage() {
           </nav>
           <p>
             <img
-              src="/founder.jpg"
+              src="/founder.jpg?v=purple"
               alt="Randall Gossett"
-              width={72}
-              height={72}
-              className="float-left mt-1 mr-4 mb-1 size-[72px] rounded-full border border-primary/40 object-cover"
+              width={782}
+              height={818}
+              className="float-left mt-1 mr-4 mb-1 h-auto w-24 rounded-lg border border-accent/30 sm:w-28"
             />
             {page.who}
           </p>
@@ -252,6 +252,8 @@ function DollarPage() {
         <Section id="pocket" title={page.pocket.heading}>
           <p className="font-bold text-accent">{page.pocket.lead}</p>
           <p>{page.pocket.steps}</p>
+          <p className="font-bold text-fg">{page.pocket.group}</p>
+          <p>{page.pocket.tryIt}</p>
           <Btn href="/start-a-pocket.html" className={buttonStyle}>
             Get the one-page instructions
           </Btn>

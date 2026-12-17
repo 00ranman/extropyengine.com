@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { FrontDoor } from "@/components/doors";
 import {
   artistLinks,
   book,
@@ -71,14 +70,13 @@ export function EnterStrip() {
       <div className="mx-auto max-w-xl text-center">
         <p className="text-[11px] tracking-[0.28em] text-primary uppercase">Extropy Engine</p>
         <h2 className="font-display mt-2 text-[clamp(22px,3.4vw,34px)] tracking-[0.03em] text-fg">
-          Start with the problem that is already yours
+          Would you sign off on this?
         </h2>
         <p className="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-muted">
-          Why pay systems fail. Why AI alignment fails. Why institutions drift. What we are
-          actually counting. One door. Four paths behind it.
+          I say I fixed your gate. You get to decide whether you’d let the dog out.
         </p>
         <div className="mt-8">
-          <FrontDoor />
+          <Btn href="/start" primary>Try it on the map</Btn>
         </div>
       </div>
     </section>

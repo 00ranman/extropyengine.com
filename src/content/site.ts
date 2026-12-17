@@ -958,7 +958,7 @@ export const earlierDocs = [
 
 export const docsPages = [
   { title: "Build", href: "/build", note: "The git is the network. Clone it. Close a loop." },
-  { title: "Start", href: "/start", note: "Four doors in." },
+  { title: "Start", href: "/start", note: "Try four examples on the map. You check the work." },
   { title: "Tokenomics", href: "/tokenomics", note: "The five meters." },
   { title: "Smart contracts", href: "/smart-contracts", note: "Named cases. Not crypto." },
   { title: "Carbon, debt, coordination", href: "/instead", note: "This does those jobs better." },

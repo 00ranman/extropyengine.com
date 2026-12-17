@@ -11,7 +11,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const fundingPage = /^\/(dollar|supporters)\/?$/.test(pathname);
+  const focusedPage = /^\/(start|dollar|supporters)\/?$/.test(pathname);
   const hash = useRouterState({ select: (s) => s.location.hash });
 
   useEffect(() => {
@@ -38,17 +38,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </a>
       <div className="bg-veil pointer-events-none fixed inset-0 z-0 no-print" />
       <header className="no-print sticky top-0 z-50 border-b border-primary/12 bg-bg/92 backdrop-blur-md">
-        <div className={cn("relative flex flex-col items-center justify-center px-6 md:px-10", fundingPage ? "min-h-14 py-2" : "py-4 md:py-5")}>
+        <div className={cn("relative flex flex-col items-center justify-center px-6 md:px-10", focusedPage ? "min-h-14 py-2" : "py-4 md:py-5")}>
           <Link
             to="/"
-            className={cn("brand-lockup", fundingPage ? "text-xl md:text-2xl" : "text-[clamp(22px,4.4vw,42px)] max-md:text-[clamp(20px,7vw,28px)]")}
+            className={cn("brand-lockup", focusedPage ? "text-xl md:text-2xl" : "text-[clamp(22px,4.4vw,42px)] max-md:text-[clamp(20px,7vw,28px)]")}
             aria-label="Extropy Engine"
             onClick={() => setOpen(false)}
           >
             <span className="extropy">{site.wordmarkLeft}</span>
             <span className="engine">{site.wordmarkRight}</span>
           </Link>
-          {!fundingPage && <p className="mt-2 text-center text-[11px] tracking-[0.22em] text-accent uppercase [text-shadow:0_0_14px_rgb(34_211_238_/_0.35)] max-md:text-[9px] max-md:tracking-[0.14em]">
+          {!focusedPage && <p className="mt-2 text-center text-[11px] tracking-[0.22em] text-accent uppercase [text-shadow:0_0_14px_rgb(34_211_238_/_0.35)] max-md:text-[9px] max-md:tracking-[0.14em]">
             {site.tagline}
           </p>}
           <button
@@ -151,7 +151,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <Link to="/how-it-runs" className="uppercase hover:text-primary">
             How it runs
           </Link>
-          {!fundingPage && <Link to="/unstoppable" className="uppercase hover:text-primary">
+          {!focusedPage && <Link to="/unstoppable" className="uppercase hover:text-primary">
             Unstoppable
           </Link>}
           <Link to="/about" className="uppercase hover:text-primary">

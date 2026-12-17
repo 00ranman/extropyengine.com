@@ -55,10 +55,10 @@ export function LandingHero() {
           work where they live.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Btn href="#loop" primary>
-            How it works
+          <Btn href="/start" primary>
+            Try it on the map
           </Btn>
-          <Btn href="/start">Start a pocket</Btn>
+          <Btn href="/start-a-pocket.html">Start a pocket</Btn>
           <Btn href="/dollar">Fund the test</Btn>
           <Btn href={skipBusinessUrl} external>
             Talk to an AI about the Engine

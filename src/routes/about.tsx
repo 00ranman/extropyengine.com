@@ -30,11 +30,11 @@ function AboutPage() {
           Randall Gossett
         </h1>
         <img
-          src="/founder.jpg"
+          src="/founder.jpg?v=purple"
           alt="Randall Gossett"
-          width={150}
-          height={150}
-          className="mb-8 w-40 border border-primary/18"
+          width={782}
+          height={818}
+          className="mb-8 h-auto w-48 rounded-lg border border-accent/30 sm:w-60"
         />
         <div className="space-y-5 text-[15px] leading-[1.8] text-muted">
           <p>

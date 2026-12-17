@@ -30,9 +30,13 @@ export const dollarPage = {
     heading: "Start your own pocket of sanity",
     lead: "If it’s between sending me a dollar and running your own pocket, keep the dollar. The pocket’s worth more to me.",
     steps:
-      "Get three to five people together. Pick something you’re sick of fixing. Write down what “fixed” means before anybody touches it. One of you does it, somebody else checks it, you keep the record.",
-    node: "That’s a pocket. You’re a node. Take the public protocol and run your own project. If you need my permission, I’ve built a franchise and apparently I’m still in the fence business.",
-    test: "I can’t afford to run every test. Beat me to it. If that gate sticks again, reopen the job and see if the record saves you a trip, an argument or a Saturday.",
+      "Say I drive forty minutes to pick up a part and the guy at the counter goes, “Oh, your other guy already picked it up.” I’ve got a satellite telling me which fucking lane to be in and I just waved at the part on my way here.",
+    group:
+      "Me, the other guy and whoever sent us. There’s your pocket.",
+    tryIt:
+      "Pick the dumbest way something gets handled where you work or live and grab the people it keeps happening to. For us, whoever’s going puts “I’ve got it” next to the order before they leave. Next ten orders, somebody else checks the trip log. Did we get all ten parts without sending two trucks for one? Write down who changed what and how it went. Especially if it went to shit.",
+    node: "You’re a node. Take the public protocol and run your own project. If you need my permission, I’ve built a franchise and apparently I’m still in the fence business.",
+    test: "I can’t afford to run every test. Beat me to it. If we send two trucks again on Tuesday, reopen it. Now we know exactly where to start looking.",
   },
   money: {
     heading: "Where the dollar goes",
@@ -90,6 +94,7 @@ export const dollarLinks = {
   ],
   pocket: [
     ["Get the public spec", "https://extropyengine.com"],
+    ["Try the two-truck example", "/start/#money"],
     ["See the pockets", "https://extropyengine.com/pockets"],
   ],
   papers: [
