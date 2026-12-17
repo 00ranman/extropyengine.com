@@ -111,6 +111,7 @@ export const primaryNav: readonly NavItem[] = [
         title: "Listen",
         links: [
           { label: "Podcast", href: "/podcast" },
+          { label: "Blog", href: "/blog" },
           { label: "Research Pod", href: "/research-pod" },
           { label: "Redacted", href: "/redacted" },
         ],
