@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { primaryNav, site, type NavItem } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const focusedPage = /^\/(start|dollar|supporters)\/?$/.test(pathname);
+  const compact = focusedPage || pathname === "/";
+  const header = useRef<HTMLElement>(null);
   const hash = useRouterState({ select: (s) => s.location.hash });
 
   useEffect(() => {
@@ -20,16 +22,39 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }, [pathname, hash]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open && !openMenu) return;
+    function dismiss() {
+      setOpen(false);
+      setOpenMenu(null);
+    }
+    function outside(e: Event) {
+      if (!header.current?.contains(e.target as Node)) dismiss();
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      const expanded = header.current?.querySelectorAll<HTMLButtonElement>('button[aria-expanded="true"]');
+      const trigger = Array.from(expanded ?? [])
+        .reverse()
+        .find((button) => button.offsetWidth);
+      if (openMenu) setOpenMenu(null);
+      else setOpen(false);
+      trigger?.focus();
+    }
+    const query = window.matchMedia?.("(min-width: 768px)");
+    query?.addEventListener("change", dismiss);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
     return () => {
-      document.body.style.overflow = "";
+      query?.removeEventListener("change", dismiss);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
     };
-  }, [open]);
-
-  const active = primaryNav.find((n) => n.label === openMenu);
+  }, [open, openMenu]);
 
   return (
-    <div className="relative min-h-dvh bg-bg text-fg">
+    <div className="site-frame relative min-h-dvh bg-bg text-fg">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-60 focus:bg-primary focus:px-3 focus:py-2 focus:text-ink"
@@ -37,26 +62,45 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <div className="bg-veil pointer-events-none fixed inset-0 z-0 no-print" />
-      <header className="no-print sticky top-0 z-50 border-b border-primary/12 bg-bg/92 backdrop-blur-md">
-        <div className={cn("relative flex flex-col items-center justify-center px-6 md:px-10", focusedPage ? "min-h-14 py-2" : "py-4 md:py-5")}>
+      <header
+        ref={header}
+        className="no-print sticky top-0 z-50 border-b border-primary/12 bg-bg/92 backdrop-blur-md"
+      >
+        <div
+          className={cn(
+            "relative flex flex-col items-center justify-center px-6 md:px-10",
+            compact ? "min-h-14 py-2" : "py-4 md:py-5",
+          )}
+        >
           <Link
             to="/"
-            className={cn("brand-lockup", focusedPage ? "text-xl md:text-2xl" : "text-[clamp(22px,4.4vw,42px)] max-md:text-[clamp(20px,7vw,28px)]")}
+            className={cn(
+              "brand-lockup",
+              compact
+                ? "text-xl md:text-2xl"
+                : "text-[clamp(22px,4.4vw,42px)] max-md:text-[clamp(20px,7vw,28px)]",
+            )}
             aria-label="Extropy Engine"
             onClick={() => setOpen(false)}
           >
             <span className="extropy">{site.wordmarkLeft}</span>
             <span className="engine">{site.wordmarkRight}</span>
           </Link>
-          {!focusedPage && <p className="mt-2 text-center text-[11px] tracking-[0.22em] text-accent uppercase [text-shadow:0_0_14px_rgb(34_211_238_/_0.35)] max-md:text-[9px] max-md:tracking-[0.14em]">
-            {site.tagline}
-          </p>}
+          {!compact && (
+            <p className="mt-2 text-center text-[11px] tracking-[0.22em] text-accent uppercase [text-shadow:0_0_14px_rgb(34_211_238_/_0.35)] max-md:text-[9px] max-md:tracking-[0.14em]">
+              {site.tagline}
+            </p>
+          )}
           <button
             type="button"
             className="absolute top-1/2 right-3 z-10 flex size-11 -translate-y-1/2 items-center justify-center text-[26px] leading-none text-fg md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+            aria-controls="mobile-nav"
+            onClick={() => {
+              setOpenMenu(null);
+              setOpen((v) => !v);
+            }}
           >
             {open ? "×" : "☰"}
           </button>
@@ -68,13 +112,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         >
           {primaryNav.map((item) =>
             item.children ? (
-              <DropTrigger
-                key={item.label}
-                label={item.label}
-                open={openMenu === item.label}
-                desktop
-                onToggle={() => setOpenMenu((cur) => (cur === item.label ? null : item.label))}
-              />
+              <Fragment key={item.label}>
+                <DropTrigger
+                  label={item.label}
+                  open={openMenu === item.label}
+                  desktop
+                  onToggle={() => setOpenMenu((cur) => (cur === item.label ? null : item.label))}
+                />
+                {openMenu === item.label && (
+                  <div className="ee-drop border-t border-primary/20 bg-bg">
+                    <DropPanel item={item} onPick={() => setOpenMenu(null)} />
+                  </div>
+                )}
+              </Fragment>
             ) : (
               <NavItem key={item.href} href={item.href} className="px-3 py-1.5 text-dim hover:text-primary">
                 {item.label}
@@ -83,13 +133,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           )}
         </nav>
 
-        {active?.children ? (
-          <div className="hidden border-t border-primary/10 bg-bg/98 md:block">
-            <DropPanel item={active} onPick={() => setOpenMenu(null)} />
-          </div>
-        ) : null}
-
         <nav
+          id="mobile-nav"
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a")) {
+              setOpen(false);
+              setOpenMenu(null);
+            }
+          }}
           aria-label="Site"
           className={
             open
@@ -139,7 +190,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </nav>
       </header>
 
-      <div id="main" className="relative z-10">
+      <div tabIndex={-1} id="main" className="relative z-10">
         {children}
       </div>
 
@@ -151,9 +202,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <Link to="/how-it-runs" className="uppercase hover:text-primary">
             How it runs
           </Link>
-          {!focusedPage && <Link to="/unstoppable" className="uppercase hover:text-primary">
-            Unstoppable
-          </Link>}
+          {!focusedPage && (
+            <Link to="/unstoppable" className="uppercase hover:text-primary">
+              Unstoppable
+            </Link>
+          )}
           <Link to="/about" className="uppercase hover:text-primary">
             About
           </Link>
@@ -183,7 +236,6 @@ function DropTrigger({
         open ? "text-primary" : "text-dim hover:text-primary",
       )}
       aria-expanded={open}
-      aria-haspopup="true"
       onClick={onToggle}
     >
       {label}
@@ -284,6 +336,12 @@ function NavItem({
       </Link>
     );
   }
+  if (href.endsWith(".pdf"))
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
   if (/^https?:\/\//i.test(href)) {
     return (
       <a href={href} target="_blank" rel="noreferrer" className={cn(className)}>
