@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { usePublicTotal } from "@/lib/use-public-total";
 import { Link } from "@tanstack/react-router";
 import { Btn } from "@/components/ui-bits";
 import { dollarCheckout, skipBusinessUrl } from "@/content/dollar";
@@ -65,7 +65,7 @@ export function LandingHero() {
           </Btn>
         </div>
         <p className="mt-6 font-mono text-[11px] tracking-[0.08em] text-dim">
-          The first 100 supporters sit on the founding wall.
+          Everything here is free. Paying me earns you no standing.
         </p>
         <p className="mx-auto mt-4 max-w-md border border-primary/18 px-4 py-3 font-mono text-[11px] leading-relaxed text-dim">
           SPECIMEN RECEIPT · Need: fence line cleared · Written by the one who did the
@@ -183,49 +183,25 @@ export function WinningBeat() {
 }
 
 export function WallBeat() {
-  // D2.5/D3.1: the initial value mirrors public/supporter-count.json
-  // (count 1, verified against Stripe 2026-12-02) so the number is baked
-  // into the served HTML instead of appearing only after the fetch. The
-  // effect below still refreshes it live.
-  const [count, setCount] = useState<number>(1);
-  useEffect(() => {
-    let live = true;
-    fetch("/supporter-count.json", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (live && d && typeof d.count === "number") setCount(d.count);
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
+  const supporters = usePublicTotal("supporters");
   return (
     <section className={sectionShell}>
       <div className="mx-auto max-w-2xl text-center">
         <Kicker>Already running</Kicker>
         <h2 className="font-display mt-2 text-[clamp(22px,3.4vw,34px)] tracking-[0.03em] text-fg">
-          The wall is public, like everything else here
+          The supporter wall
         </h2>
-        <div className="mt-6">
-          <RoleTag>The urgency</RoleTag>
-        </div>
-        {/* Randall, Dec 11, 2026: the counter stays hidden while the count
-            is small. It returns on its own at 10 supporters. */}
-        {count >= 10 && (
+        {supporters && (
           <div className="mx-auto mt-3 flex max-w-md flex-wrap items-baseline justify-center gap-x-3 gap-y-1 border border-primary/18 px-5 py-4">
-            <span className="font-display text-3xl tracking-[0.03em] text-fg">{count}</span>
+            <span className="font-display text-3xl tracking-[0.03em] text-fg">{supporters.value.toLocaleString("en-US")}</span>
             <span className="text-[15px] text-muted">
-              {count === 1
-                ? "supporter funds the test right now."
-                : "supporters fund the test right now."}{" "}
-              The first 100 sit on the founding wall.
+              supporters on the wall.
             </span>
           </div>
         )}
         <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-          Every supporter sits on the wall as a number, in the order they showed up. The ladder
-          runs ten, a hundred, ten thousand, a million, and it does not top out. No names sold, no tiers, no locked door behind the number.
+          The public count starts at ten. Each number records one supporter, in the order
+          they showed up. Your number buys you nothing.
         </p>
         <div className="mt-7">
           <Btn href="/supporters">See the wall</Btn>
@@ -251,29 +227,13 @@ export function DollarBeat() {
           <RoleTag>The funding mechanism</RoleTag>
         </div>
         <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
-          What the dollar buys is the test itself: whether a public record of finished work can
-          hold real weight, out in the open, with real people. Tests are not free to run. A
-          dollar a month is the smallest way to fund one.
+          You can think I’m full of shit and still go, “Fuck it, it’s a dollar.” I want to see if a group
+          uses the record a second time without me standing there reminding them it exists.
         </p>
-        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
-          This page was built to talk you into that dollar, and the method is on the table,
-          because there is only the one move: everything free, the test funded a dollar at a
-          time, cancel anytime.
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted">
+          Extropy Engine LLC is a for-profit company. This voluntary contribution buys
+          nothing and earns no standing. The monthly U.S. bank debit renews until you cancel.
         </p>
-        <div className="mx-auto mt-8 max-w-xl space-y-2 border border-primary/18 px-5 py-4 text-left text-[15px] leading-relaxed">
-          <p>
-            <span className="text-fg">Not for paid work.</span>{" "}
-            <span className="text-muted">This is for the unpaid work that already happens.</span>
-          </p>
-          <p>
-            <span className="text-fg">Not a marketplace.</span>{" "}
-            <span className="text-muted">You cannot hire anyone here.</span>
-          </p>
-          <p>
-            <span className="text-fg">Not a charity.</span>{" "}
-            <span className="text-muted">The dollar funds a test. It is not a donation.</span>
-          </p>
-        </div>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Btn href={dollarCheckout.monthlyAchUrl} primary external>
             Fund the test: $1 a month
@@ -282,22 +242,9 @@ export function DollarBeat() {
           <Btn href="/pockets">Start a pocket</Btn>
         </div>
         <p className="mt-5 font-mono text-[11px] tracking-[0.08em] text-dim">
-          Bank account sign-up, about a minute. Prefer once a year? The $12 door is on the
-          pitch page.
+          Prefer a card or a one-time contribution?{" "}
+          <a href="/dollar/#set-the-dollar" className="text-accent underline">See all three options</a>.
         </p>
-        <div className="mx-auto mt-6 max-w-xl space-y-1 text-left text-[14px] leading-relaxed text-muted">
-          <p>
-            <span className="text-fg">What happens next:</span> you get a receipt and a number
-            on the wall.
-          </p>
-          <p>
-            <span className="text-fg">When:</span> immediately. No waiting, no approval step.
-          </p>
-          <p>
-            <span className="text-fg">What success looks like:</span> the first 100 supporters
-            fund the test, and the wall shows every one of them.
-          </p>
-        </div>
       </div>
     </section>
   );

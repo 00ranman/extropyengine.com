@@ -1,114 +1,129 @@
-/**
- * The Dollar: the $1/month supporter page at /dollar.
- *
- * Live Stripe Payment Links are in the constants below (swapped in
- * Nov 18, 2026). The checkout buttons on /dollar go live automatically
- * when a URL is present and render in a disabled "checkout opens soon"
- * state while it is empty.
- */
+// Live Stripe Payment Links. The Side Door uses $1 units with adjustable quantity.
 export const dollarCheckout = {
-  /** $1/month plan, paid by bank account (ACH). Main door. */
   monthlyAchUrl: "https://buy.stripe.com/00w6oHbgGgBN7PE4Xb5J600",
-  /** $12/year plan, paid by card. */
   yearlyCardUrl: "https://buy.stripe.com/00w7sLckKfxJfi6dtH5J601",
-  /** The Side Door: one-time, $1 per unit, buyer picks the quantity (Dec 12, 2026). */
   sideDoorUrl: "https://buy.stripe.com/dRm8wP5WmfxJ3zocpD5J603",
 } as const;
 
-export const dollarPage = {
-  kicker: "The ask",
-  title: "Unfuck the World for a Dollar",
-  leadBefore:
-    "You're already on the ask, so I'll skip the warmup. Fuck it, it's only a dollar. It buys you nothing. If you pay me $1 a month, I can build this full-time. It's that simple, and that dumb. It either works, or it doesn't. If it doesn't, you are out a dollar a month. The math is the real dare. Go ",
-  leadLinkText: "break the math",
-  leadAfter:
-    ". It's public, and it is not hiding behind this paragraph. If it survives you, then ten thousand people doing the same thing funds the test full-time, and the ladder does not stop there.",
-  spotifyArtist: "https://open.spotify.com/artist/0A1tRZXeo8dFeEWFycvjUV",
-} as const;
-
-export type DollarSection = {
-  heading: string;
-  paragraphs: readonly string[];
-};
-
-export const dollarWho: DollarSection = {
-  heading: "Who is asking",
-  paragraphs: [
-    "By day I bury wire and train dogs for a living. Field work, twelve hour days. The name on the papers is Randall Gossett. The name on the songs is Lladnaros. Same person, same work, different door. I am not a founder with a pitch deck. I am a guy with a shovel, a dog, and a system that will not leave me alone.",
-    "The Engine is the record of work that currently evaporates. You help your neighbor, you fix something, you teach somebody's kid, and there is nothing to show for it when the day is over. No pay, no record, no standing. Then the next day you do it again, and the system that counts everything misses it again. I am building the record that catches it. That is the whole job.",
-  ],
-};
-
-export const dollarMoney: DollarSection = {
-  heading: "Where the dollar goes",
-  paragraphs: [
-    "First it buys time, because right now the Engine gets whatever is left of me after the twelve hour day, and leftovers are a slow way to build anything. A few thousand dollars a month replaces the paycheck, and yes, a paycheck is bills, rent and lights and the unglamorous machinery that keeps a person fed and working. I am saying that at full volume because hiding it would be the scam. You were going to assume the dollar buys groceries. This way you don't have to. What you are buying is not the rent. It is the hours, every one of them pointed at this instead of at a fence line.",
-    "Everything past the paycheck is research and nodes. Standing set up in the places the current system writes off, run by the people who live there, starting with homeless communities, because their work evaporates hardest. The nonprofits already doing the work get access donated and set up as their own operations in the mesh. Not underneath me. Nobody is underneath anybody in a mesh, that is the whole point of building it this way.",
-  ],
-};
-
-export const dollarMath: DollarSection = {
-  heading: "Ten thousand is a rounding error",
-  paragraphs: [
-    "Ten thousand people sounds like a crowd until you put it against the country. It is three thousandths of one percent of America. One person in every thirty-four thousand. I do not need a movement, I need one person in every thirty-four thousand to look at this and say, sure, a dollar.",
-    "You spend more than a dollar on a gas station drink you forget in the truck. This dollar has an address. It goes to the hours, and the hours go to the test. Ten thousand of them, and the test is funded. That is the whole math. It is not a metaphor. It is a headcount.",
-  ],
-};
-
-export const dollarFinePrint: DollarSection = {
-  heading: "The fine print, said out loud",
-  paragraphs: [
-    "This is the part a lawyer would have written if I had one. I don't. So. This is a for-profit operation, not a charity and not an investment. Your dollar is buying my time to build a system that, if it works, makes the current one unnecessary. If it doesn't work, you paid a dollar to find out.",
-    "And here is the whole bet, priced honest. If I am wrong, if the Engine never works and it is all a delusion, then I have wasted a year of my life and you have wasted twelve dollars. That is the worst case. It is not a retirement plan. It is not a grift. It is a dollar.",
-  ],
-};
-
-export const dollarCheckoutCopy = {
-  heading: "Set the dollar",
-  lead: "Three doors, same dollar. Two of them subscribe, one of them doesn't. Pick the rail, the rest is automatic, cancel anytime.",
-  monthly: {
-    name: "$1 a month",
-    rail: "Bank account (ACH)",
-    body: "The main door. A bank debit costs less than a cent in fees, so nearly the whole dollar lands on the project. Every card rail in the country charges a thirty cent toll per transaction before the percentage even starts, and that toll is the entire reason everyone else's floor is five bucks. The bank rail is how a dollar stays a dollar.",
-    button: "Subscribe: $1/month",
-  },
-  yearly: {
-    name: "$12 a year",
-    rail: "Card",
-    body: "For people who would rather not link a bank account. One card charge a year, twelve dollars at a time, the toll paid once instead of twelve times. Same project, same standing offer: if I am wrong, you lost twelve bucks that year.",
-    button: "Subscribe: $12/year",
-  },
-  sideDoor: {
-    name: "The Side Door",
-    rail: "One time",
-    body: "No subscription, no renewal, no blank amount box. One unit is one dollar and you pick how many units: five units is five dollars, fifty is fifty, the quantity is the amount. Pay by bank account and the toll is under a cent, so the dollars land whole. Pay by card and Stripe takes its toll out of my side of it, the same thirty cents plus a slice the $12 door pays once a year. For people who want to fund the test once and walk away, or put in more than the monthly without signing up for anything. It buys the same nothing the other two doors buy.",
-    button: "Give once: you pick the dollars",
-  },
-  pending:
-    "Checkout is not open yet: the payment account is still being connected. When it finishes, these two buttons go live on this page and the ask starts.",
-} as const;
-
-export const dollarDoors: DollarSection = {
-  heading: "Every door counts",
-  paragraphs: [
-    "No dollar to spare? Stream the music. It is on Spotify, YouTube, everywhere, under Lladnaros. Every stream puts a few cents toward the same rent. Every share puts the offer in front of a person who does have a dollar. The music is not a side project. It is the other door into the same room.",
-    "And yes, this is the part where I tell you to follow the name. I'm not going to pretend it isn't. The name is Lladnaros, the work is the Engine, and the dollar is the ask. Follow the music, fund the test, or break the math. Pick one. All three count.",
-  ],
-};
-
-/**
- * Randall's Skip (Hello Skip) business page, carrying his referral code.
- * The AI agent on that page answers questions about the Engine, and a
- * signup through the link earns the LLC referral credit and, since
- * Dec 13, 2026, an affiliate commission. One URL serves both jobs.
- */
+// Used by the homepage AI link only. Keep referrals separate from the funding page.
 export const skipBusinessUrl = "https://helloskip.com/b/extropy-engine-llc?ref=RANDALL623";
 
-export const dollarAffiliate = {
-  heading: "Ways to help that cost you nothing",
-  paragraphs: [
-    "The listings, the grants, the back office: Extropy Engine LLC runs that side of the operation on Skip (Hello Skip). Sign up for Skip through the link below and the LLC earns a referral credit, plus a cash commission now that Randall is an approved Skip affiliate. Same Skip, same price. The cut comes out of Skip's side, not yours.",
-    "Disclosure, said out loud like everything else on this page: that is an affiliate link. Extropy Engine LLC gets paid when you sign up through it, and it costs you nothing extra.",
+export const dollarPage = {
+  title: "Unfuck the world for a dollar a month",
+  description:
+    "I’ve got a receipt for the hinge. Where’s the one for your Saturday? Put in a dollar a month to find out if the Extropy Engine works, or run it yourself for free.",
+  opener: "You can think I’m completely full of shit and still go, “Fuck it, it’s a dollar.”",
+  lead: "You spend Saturday fixing my gate for free. I’ve got a receipt for the hinge, a receipt for the screws and absolutely nothing with your name on it. According to the paperwork, the fucking hinge installed itself.",
+  who: "I’m Randall Gossett. I bury wire and train dogs for Invisible Fence, and after twelve hours of that I come home and work on this. I want to quit the fence job and build it full time.",
+  ask: "I’m building the Extropy Engine, a public record of the part you did. A dollar a month helps me find out if it works.",
+  gateUrl: "https://extropyengine.com/dollar/#gate",
+  gate: {
+    heading: "Who says you fixed my gate?",
+    claim: "You do. That’s a claim.",
+    measure:
+      "Say we agreed up front the gate has to latch ten times out of ten without me lifting it with my foot. You fix it Saturday. I check it Sunday.",
+    result: "I like you. I watched you work your ass off. It’s still nine.",
+    fix: "Both entries stay on the record. The job stays open. You adjust the hinge, I try again, ten out of ten. Now you’ve got a verified fix. That’s how you earn standing.",
+    standing: "You could’ve sent me a thousand dollars at nine. You’d still be at nine.",
+  },
+  pocket: {
+    heading: "Start your own pocket of sanity",
+    lead: "If it’s between sending me a dollar and running your own pocket, keep the dollar. The pocket’s worth more to me.",
+    steps:
+      "Get three to five people together. Pick something you’re sick of fixing. Write down what “fixed” means before anybody touches it. One of you does it, somebody else checks it, you keep the record.",
+    node: "That’s a pocket. You’re a node. Take the public protocol and run your own project. If you need my permission, I’ve built a franchise and apparently I’m still in the fence business.",
+    test: "I can’t afford to run every test. Beat me to it. If that gate sticks again, reopen the job and see if the record saves you a trip, an argument or a Saturday.",
+  },
+  money: {
+    heading: "Where the dollar goes",
+    bills: "Rent. Lights. Groceries. Same suspicious shit I’ve been doing with my paycheck.",
+    time: "Right now the Engine gets whatever is left of me after the twelve-hour day, and leftovers are a slow way to build anything. When recurring support covers my paycheck and the company bills, I can quit. The test is whether a pocket uses this twice without me standing there explaining it.",
+    goal: "10,000 people × $1 a month = $10,000 a month before fees and expenses.",
+    next: "Past the paycheck and bills, I want to fund research and equipment and set up nodes for free, starting with homeless communities and the nonprofits already there. They run their own damn nodes.",
+  },
+  challenge:
+    "I’ll take one skeptic who actually tries this over a hundred silent followers. Can we write up the same repair twice, verify both entries and get credit twice for one hinge?",
+  check:
+    "If it counts twice, I’ve got work to do. If it holds, it passed one test. Either way you just did quality control for a guy you disagree with.",
+  music: {
+    intro:
+      "The name on the papers is Randall Gossett. The name on the songs is Lladnaros. Same person, same work, different door.",
+    listen:
+      "Start with “Map Word” off Arguing with Strangers. See how far into your next argument you get before you catch both of you using the same word for two different things. Whatever I get in royalties goes toward the same rent.",
+  },
+  share:
+    "I could pay for an ad and hope it finds the guy who’s going to ask what stops two assholes from signing off on each other’s bullshit. Or you could send him the gate. You knew exactly who I meant halfway through that sentence.",
+  follow:
+    "Follow me, like it, leave a comment, share it wherever you already waste time. That’s my ad budget.",
+  terms: "Extropy Engine LLC is a for-profit company. This is a voluntary contribution.",
+  disclosure:
+    "Everything’s already free. Paying me gets you no ownership, no return, no extra say and no standing. Both subscriptions renew until you cancel.",
+  monthly:
+    "Stripe lets you enter your bank details manually. That can take one or two business days. I use bank debit because the fixed card fee eats a stupid amount of a dollar.",
+  yearly: "Twelve bucks billed once a year. That way I pay the fixed card fee once.",
+  once: "Set the quantity in Stripe. Five means five bucks. No renewal. It buys the same nothing the other two doors buy.",
+} as const;
+
+// Prepend a dated snapshot each week. Never carry a figure forward under a new date.
+// Revenue is lifetime. Expenses cover only the calendar year through the given date.
+export type DollarReport = {
+  date: string;
+  lifetimeRevenue: number;
+  yearExpenses: number;
+  note?: string;
+  receiptsUrl?: string;
+};
+export const dollarReports: readonly DollarReport[] = [
+  { date: "2026-12-16", lifetimeRevenue: 21.8, yearExpenses: 3592.88 },
+];
+
+export const dollarLinks = {
+  quick: [
+    ["Check my numbers", "#numbers"],
+    ["Try to break it", "#break-it"],
+    ["Play the music", "#listen"],
+    ["Find me", "#follow"],
   ],
-  button: "Sign up for Skip",
+  proof: [
+    ["Here’s the actual code", "https://github.com/00ranman/extropy-engine"],
+    ["What’s still missing", "https://extropyengine.com/build"],
+  ],
+  pocket: [
+    ["Get the public spec", "https://extropyengine.com"],
+    ["See the pockets", "https://extropyengine.com/pockets"],
+  ],
+  papers: [
+    ["Read the papers", "https://independent.academia.edu/RGossett1"],
+    ["Full spec", "https://extropyengine.com"],
+    ["Signed Codex PDF", "https://extropyengine.com/docs/Extropy_Codex_v2.1_Comprehensive.pdf"],
+    ["Break the math", "https://extropyengine.com/math"],
+  ],
+  listen: [
+    ["Play the whole catalog free, no account", "https://extropyengine.com/music"],
+    ["Play the album on Spotify", "https://open.spotify.com/album/559KWKWoLIGtu1CvND67Mm"],
+  ],
+  platforms: [
+    ["Apple Music", "https://music.apple.com/us/album/arguing-with-strangers/6843847007"],
+    ["YouTube Music", "https://music.youtube.com/playlist?list=OLAK5uy_moh4J6FQauAQVLT1L0MCL9FHyz3h4y4eA"],
+    ["Tidal", "https://tidal.com/album/585623898/u"],
+    ["Lladnaros on Spotify", "https://open.spotify.com/artist/0A1tRZXeo8dFeEWFycvjUV"],
+    ["YouTube channel", "https://www.youtube.com/@Lladnaros"],
+    ["Spotify podcast", "https://open.spotify.com/show/7G9pK1dHFCam95qQlFAMNE"],
+  ],
+  social: {
+    Facebook: [
+      ["Randall", "https://www.facebook.com/ranman42"],
+      ["Extropy Engine", "https://www.facebook.com/61594612580921"],
+      ["Lladnaros", "https://www.facebook.com/61579256259226"],
+    ],
+    Instagram: [
+      ["@decentframework", "https://www.instagram.com/decentframework"],
+      ["@gossettrandall", "https://www.instagram.com/gossettrandall"],
+    ],
+    "Other accounts": [
+      ["Threads", "https://www.threads.com/@decentframework"],
+      ["X", "https://x.com/lladnaros"],
+      ["TikTok", "https://www.tiktok.com/@lladnaros"],
+    ],
+  },
 } as const;

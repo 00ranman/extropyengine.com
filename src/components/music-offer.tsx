@@ -17,7 +17,7 @@ const DISMISS_KEY = "music-offer-dismissed";
  *
  * The player and ticker render only after a yes. The offer itself appears
  * once, at the moment a visitor navigates away from the landing page to
- * anywhere else on the site, and only while the answer is still unknown.
+ * another page outside the funding flow, and only while the answer is unknown.
  * Closing the offer without answering puts it away for the session; the
  * recorded yes or no sticks across visits.
  */
@@ -28,6 +28,7 @@ export function SiteAudio() {
     () => "unknown",
   );
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const fundingPage = /^\/(dollar|supporters)\/?$/.test(pathname);
   const prevPath = useRef<string | null>(null);
   const [offerOpen, setOfferOpen] = useState(false);
 
@@ -45,15 +46,19 @@ export function SiteAudio() {
   useEffect(() => {
     const was = prevPath.current;
     prevPath.current = pathname;
+    if (fundingPage) {
+      setOfferOpen(false);
+      return;
+    }
     if (was !== "/" || pathname === "/") return;
     if (offerAllowed()) setOfferOpen(true);
-  }, [pathname]);
+  }, [pathname, fundingPage]);
 
   // Full page load onto another page, arrived from the landing page
   // (plain anchor links, like the homepage buttons, reload the page,
   // so the navigation watcher above never sees that exit).
   useEffect(() => {
-    if (pathname === "/") return;
+    if (pathname === "/" || fundingPage) return;
     if (!offerAllowed()) return;
     try {
       const ref = document.referrer ? new URL(document.referrer) : null;
@@ -90,7 +95,7 @@ export function SiteAudio() {
           <NowPlayingTicker />
         </>
       ) : null}
-      {offerOpen ? (
+      {offerOpen && !fundingPage ? (
         <div
           className="no-print fixed inset-0 z-[60] flex items-center justify-center bg-black/70 px-6"
           role="dialog"
