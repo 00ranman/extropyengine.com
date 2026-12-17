@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
@@ -30,13 +30,6 @@ export const Route = createFileRoute("/start/")({
   }),
 });
 
-// Keep the printed /start/<topic> links and ordinary Back/Forward working.
-// The static host has no fragment at render time.
-function onHashChange(notify: () => void) {
-  window.addEventListener("hashchange", notify);
-  return () => window.removeEventListener("hashchange", notify);
-}
-
 type Pick = 0 | 1;
 type Answers = [] | [Pick] | [Pick, Pick];
 type Progress = Record<string, Answers>;
@@ -44,9 +37,12 @@ const phases = ["Claim", "Check", "Record"];
 const tint = (stop: Stop) => ({ "--spot": stop.color }) as CSSProperties;
 
 function StartHere() {
+  // Router links can change the hash without dispatching a native hashchange.
+  // The static host has no fragment during the initial server render.
+  const { history } = useRouter();
   const hash = useSyncExternalStore(
-    onHashChange,
-    () => location.hash.slice(1),
+    history.subscribe,
+    () => history.location.hash.slice(1),
     () => "",
   );
   const active = stops.find((s) => s.id === hash);
