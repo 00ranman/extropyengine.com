@@ -40,10 +40,13 @@ export const dollarPage = {
   },
   money: {
     heading: "Where the dollar goes",
-    bills: "Rent. Lights. Groceries. Same suspicious shit I’ve been doing with my paycheck.",
-    time: "Right now the Engine gets whatever is left of me after the twelve-hour day, and leftovers are a slow way to build anything. When recurring support covers my paycheck and the company bills, I can quit. The test is whether a pocket uses this twice without me standing there explaining it.",
+    bills: "Right now I install Invisible Fence. That paycheck covers my rent, keeps the lights on and, in what I consider a spectacular oversight on the part of the fence industry, funds my exit from the fence industry.",
+    tests: "For now, the money that comes in here goes straight into building the Engine and setting up small field tests. Take the two trucks. I want to hand a crew the spec, get the hell out of their way and see if they still send two guys for the same part.",
+    results: "How many people tried it? How many orders? How many trips before and after? Did every part get there? Did anybody use it a second time without me standing there? I’ll publish the numbers right next to the version of the spec they used.",
+    miss: "If it takes them eleven trips instead of ten, congratulations, we’ve invented traffic. That goes up too.",
+    time: "Once recurring support covers my paycheck and the company bills, I quit the fence job. Then yes, some of your dollars pay my rent. The Engine gets me first thing in the morning with coffee instead of twelve hours later with whatever brain cells made it home in the truck.",
     goal: "10,000 people × $1 a month = $10,000 a month before fees and expenses.",
-    next: "Past the paycheck and bills, I want to fund research and equipment and set up nodes for free, starting with homeless communities and the nonprofits already there. They run their own damn nodes.",
+    next: "Beyond those bills, the money goes toward research, equipment and setting up nodes for free, starting with homeless communities and the nonprofits already working there. They run their own damn nodes.",
   },
   challenge:
     "I’ll take one skeptic who actually tries this over a hundred silent followers. Can we write up the same repair twice, verify both entries and get credit twice for one hinge?",
@@ -53,7 +56,7 @@ export const dollarPage = {
     intro:
       "The name on the papers is Randall Gossett. The name on the songs is Lladnaros. Same person, same work, different door.",
     listen:
-      "Start with “Map Word” off Arguing with Strangers. See how far into your next argument you get before you catch both of you using the same word for two different things. Whatever I get in royalties goes toward the same rent.",
+      "Start with “Map Word” off Arguing with Strangers. See how far into your next argument you get before you catch both of you using the same word for two different things. I get royalties when you stream it on the music platforms.",
   },
   share:
     "I could pay for an ad and hope it finds the guy who’s going to ask what stops two assholes from signing off on each other’s bullshit. Or you could send him the gate. You knew exactly who I meant halfway through that sentence.",

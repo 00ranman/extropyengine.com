@@ -287,6 +287,9 @@ function DollarPage() {
         </Section>
         <Section id="money" title={page.money.heading}>
           <p>{page.money.bills}</p>
+          <p>{page.money.tests}</p>
+          <p>{page.money.results}</p>
+          <p className="font-bold text-fg">{page.money.miss}</p>
           <p>{page.money.time}</p>
           <p>
             The bigger target is <strong className="text-fg">{page.money.goal}</strong> {page.money.next}
