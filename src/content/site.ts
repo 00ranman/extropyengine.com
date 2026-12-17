@@ -11,77 +11,121 @@ export const site = {
 } as const;
 
 export type NavLink = { label: string; href: string };
-export type NavItem = NavLink & { children?: readonly NavLink[] };
+export type NavItem = NavLink | { label: string; groups: readonly { title: string; links: readonly NavLink[] }[] };
 
-/** Top bar: poke around. Engine = run it. Library = writing. Media = sound/video. */
 export const primaryNav: readonly NavItem[] = [
+  { label: "Start here", href: "/start" },
+  { label: "Start a pocket", href: "/pockets" },
   {
-    label: "Engine",
-    href: "/how-it-runs",
-    children: [
-      { label: "How it runs", href: "/how-it-runs" },
-      { label: "Start here", href: "/start" },
-      { label: "About", href: "/about" },
-      { label: "What's needed", href: "/build" },
-      { label: "Clone a node", href: "/web3/node" },
-      { label: "The loop", href: "/web3/loop" },
-      { label: "Try it", href: "/mvt" },
-      { label: "Open problems", href: "/open-problems" },
-      { label: "FAQ", href: "/faq" },
-      { label: "Glossary", href: "/glossary" },
-      { label: "Web3", href: "/web3" },
-      { label: "HOA", href: "/hoa" },
-      { label: "Connect", href: "/#follow" },
+    label: "How it works",
+    groups: [
+      {
+        title: "The basics",
+        links: [
+          { label: "How it runs", href: "/how-it-runs" },
+          { label: "The loop", href: "/web3/loop" },
+          { label: "FAQ", href: "/faq" },
+          { label: "Glossary", href: "/glossary" },
+        ],
+      },
+      {
+        title: "Try it yourself",
+        links: [
+          { label: "Try the demo", href: "/mvt" },
+          { label: "Homeowners associations", href: "/hoa" },
+          { label: "Clone a node", href: "/web3/node" },
+          { label: "Web3", href: "/web3" },
+        ],
+      },
+      {
+        title: "Behind the project",
+        links: [
+          { label: "Build status", href: "/build" },
+          { label: "Open problems", href: "/open-problems" },
+          { label: "About Randall", href: "/about" },
+          { label: "Follow Randall", href: "/#follow" },
+          { label: "Supporters", href: "/supporters" },
+        ],
+      },
     ],
   },
-  { label: "Start here", href: "/start" },
-  { label: "Book", href: "/book" },
-  { label: "The Dollar", href: "/dollar" },
-  { label: "Supporters", href: "/supporters" },
-  { label: "Pockets", href: "/pockets" },
   {
     label: "Library",
-    href: "/papers",
-    children: [
-      { label: "Browse writing", href: "/papers" },
-      { label: "Full index", href: "/docs" },
-      { label: "Tech Spec v3.5", href: "/docs/extropy-engine-technical-docs-v3.5.pdf" },
-      { label: "Codex v2.1", href: "/docs/Extropy_Codex_v2.1_Comprehensive.pdf" },
-      { label: "Distributed Charter", href: "/charter" },
-      { label: "Universal Times v4.2", href: "/docs/Universal_Times_v4.2.pdf" },
-      { label: "Meter Math", href: "/docs/Meter_Math.pdf" },
-      { label: "Defaults", href: "/defaults" },
-      { label: "Working Formula Sheet", href: "/docs/Extropy_Engine_Formula_Sheet.pdf" },
-      { label: "Meters, not bags", href: "/tokenomics" },
-      { label: "Letter key", href: "/key" },
-      { label: "Math", href: "/math" },
-      { label: "When the Signal Eats the Source", href: "/docs/When_the_Signal_Eats_the_Source.pdf" },
-      { label: "God as Emergent Entropy Reduction", href: "/docs/God_as_Emergent_Entropy_Reduction.pdf" },
-      { label: "DAG Architecture", href: "/docs/DAG_Architecture_Breakdown.pdf" },
-      { label: "Emergence-First GUT", href: "/docs/An_Emergence_First_Grand_Unified_Theory_v2_referenced.pdf" },
-      { label: "What an Order Book Does to a Claim", href: "/papers/what-an-order-book-does" },
-      { label: "Order book paper (PDF)", href: "/docs/What_an_Order_Book_Does_to_a_Claim.pdf" },
-      { label: "Liquidity Corrupts Verification", href: "/papers/liquidity-and-decay" },
-      { label: "Closing the Loop", href: "/papers/closing-the-loop" },
+    groups: [
+      {
+        title: "Read first",
+        links: [
+          { label: "Read the book", href: "/book" },
+          { label: "Research papers", href: "/papers" },
+          { label: "All documents", href: "/docs" },
+          { label: "Distributed Charter", href: "/charter" },
+          { label: "Tech Spec v3.5", href: "/docs/extropy-engine-technical-docs-v3.5.pdf" },
+          { label: "Codex v2.1", href: "/docs/Extropy_Codex_v2.1_Comprehensive.pdf" },
+        ],
+      },
+      {
+        title: "Check the math",
+        links: [
+          { label: "Math", href: "/math" },
+          { label: "Letter key", href: "/key" },
+          { label: "Working Formula Sheet", href: "/docs/Extropy_Engine_Formula_Sheet.pdf" },
+          { label: "Meter Math", href: "/docs/Meter_Math.pdf" },
+          { label: "Defaults", href: "/defaults" },
+          { label: "Meters, not bags", href: "/tokenomics" },
+        ],
+      },
+      {
+        title: "Verification",
+        links: [
+          { label: "Closing the Loop", href: "/papers/closing-the-loop" },
+          { label: "What an Order Book Does to a Claim", href: "/papers/what-an-order-book-does" },
+          { label: "Order book paper (PDF)", href: "/docs/What_an_Order_Book_Does_to_a_Claim.pdf" },
+          { label: "Liquidity Corrupts Verification", href: "/papers/liquidity-and-decay" },
+          { label: "DAG Architecture", href: "/docs/DAG_Architecture_Breakdown.pdf" },
+        ],
+      },
+      {
+        title: "Theory",
+        links: [
+          { label: "Universal Times v4.2", href: "/docs/Universal_Times_v4.2.pdf" },
+          { label: "When the Signal Eats the Source", href: "/docs/When_the_Signal_Eats_the_Source.pdf" },
+          { label: "God as Emergent Entropy Reduction", href: "/docs/God_as_Emergent_Entropy_Reduction.pdf" },
+          { label: "Emergence-First GUT", href: "/docs/An_Emergence_First_Grand_Unified_Theory_v2_referenced.pdf" },
+        ],
+      },
     ],
   },
   {
-    label: "Media",
-    href: "/music",
-    children: [
-      { label: "Music", href: "/music" },
-      { label: "Lyrics", href: "/lyrics" },
-      { label: "Videos", href: "https://www.youtube.com/@Lladnaros" },
-      { label: "Music videos", href: "https://www.youtube.com/playlist?list=PLDvyw8u2wal2a-d9dfjih8ewRqg5qbbMk" },
-      { label: "Lyric videos", href: "https://www.youtube.com/playlist?list=PLDvyw8u2wal23xqocgvMXxevRFFq8S1Kw" },
-      { label: "XPlainers", href: "https://www.youtube.com/playlist?list=PLDvyw8u2wal1AnvXoTCL8StWzLdKzR8d_" },
-      { label: "Podcast", href: "/podcast" },
-      { label: "Research Pod", href: "/research-pod" },
-      { label: "Redacted", href: "/redacted" },
+    label: "Music & video",
+    groups: [
+      {
+        title: "Music",
+        links: [
+          { label: "Play Lladnaros", href: "/music" },
+          { label: "Lyrics", href: "/lyrics" },
+          { label: "Music videos", href: "https://www.youtube.com/playlist?list=PLDvyw8u2wal2a-d9dfjih8ewRqg5qbbMk" },
+          { label: "Lyric videos", href: "https://www.youtube.com/playlist?list=PLDvyw8u2wal23xqocgvMXxevRFFq8S1Kw" },
+        ],
+      },
+      {
+        title: "Listen",
+        links: [
+          { label: "Podcast", href: "/podcast" },
+          { label: "Research Pod", href: "/research-pod" },
+          { label: "Redacted", href: "/redacted" },
+        ],
+      },
+      {
+        title: "Watch",
+        links: [
+          { label: "Explainer videos", href: "https://www.youtube.com/playlist?list=PLDvyw8u2wal1AnvXoTCL8StWzLdKzR8d_" },
+          { label: "YouTube channel", href: "https://www.youtube.com/@Lladnaros" },
+        ],
+      },
     ],
   },
-] as const;
-
+  { label: "$1 a month", href: "/dollar" },
+];
 
 export const book = {
   title: "Unf*ck the World for a Dollar",

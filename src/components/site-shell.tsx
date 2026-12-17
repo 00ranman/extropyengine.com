@@ -62,6 +62,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <div className="bg-veil pointer-events-none fixed inset-0 z-0 no-print" />
+      {pathname === "/" && <VoteBanner />}
       <header
         ref={header}
         className="no-print sticky top-0 z-50 border-b border-primary/12 bg-bg/92 backdrop-blur-md"
@@ -108,10 +109,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
         <nav
           aria-label="Site"
-          className="hidden items-center justify-center gap-1 border-t border-primary/12 px-6 py-2 text-[11px] tracking-[0.18em] uppercase md:flex"
+          className="ee-menu hidden items-center justify-center gap-1 border-t border-primary/12 px-6 py-2 text-[11px] tracking-[0.18em] uppercase md:flex"
         >
           {primaryNav.map((item) =>
-            item.children ? (
+            "groups" in item ? (
               <Fragment key={item.label}>
                 <DropTrigger
                   label={item.label}
@@ -126,7 +127,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 )}
               </Fragment>
             ) : (
-              <NavItem key={item.href} href={item.href} className="px-3 py-1.5 text-dim hover:text-primary">
+              <NavItem
+                key={item.href}
+                href={item.href}
+                className={item.href === "/dollar" ? "ee-month" : "px-3 py-1.5 text-dim hover:text-primary"}
+              >
                 {item.label}
               </NavItem>
             ),
@@ -150,37 +155,30 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         >
           <div className="mx-auto flex max-w-md flex-col">
             {primaryNav.map((item) =>
-              item.children ? (
+              "groups" in item ? (
                 <div key={item.label} className="border-b border-primary/10 pb-2">
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between py-3 text-left text-[14px] tracking-[0.14em] text-primary uppercase"
+                    className="flex w-full items-center justify-between py-3 text-left text-[14px] text-primary"
                     aria-expanded={openMenu === item.label}
                     onClick={() => setOpenMenu((cur) => (cur === item.label ? null : item.label))}
                   >
                     <span>{item.label}</span>
-                    <span className="text-dim">{openMenu === item.label ? "–" : "+"}</span>
+                    <span aria-hidden className="text-dim">
+                      {openMenu === item.label ? "–" : "+"}
+                    </span>
                   </button>
-                  {openMenu === item.label ? (
-                    <ul className="m-0 mb-2 list-none p-0">
-                      {item.children.map((child) => (
-                        <li key={child.href} className="m-0">
-                          <NavItem
-                            href={child.href}
-                            className="block py-2.5 pl-3 text-[13px] tracking-[0.12em] text-fg uppercase hover:text-primary"
-                          >
-                            {child.label}
-                          </NavItem>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
+                  {openMenu === item.label ? <DropPanel item={item} onPick={() => setOpen(false)} /> : null}
                 </div>
               ) : (
                 <NavItem
                   key={item.href}
                   href={item.href}
-                  className="block border-b border-primary/10 py-3 text-[14px] tracking-[0.14em] text-fg uppercase hover:text-primary"
+                  className={
+                    item.href === "/dollar"
+                      ? "ee-month"
+                      : "block border-b border-primary/10 py-3 text-[14px] text-fg hover:text-primary"
+                  }
                 >
                   {item.label}
                 </NavItem>
@@ -239,83 +237,68 @@ function DropTrigger({
       onClick={onToggle}
     >
       {label}
-      {desktop ? <span className="ml-1 text-[9px]">{open ? "▴" : "▾"}</span> : null}
+      {desktop ? (
+        <span aria-hidden className="ml-1 text-[9px]">
+          {open ? "▴" : "▾"}
+        </span>
+      ) : null}
     </button>
   );
 }
 
-function DropPanel({ item, onPick }: { item: NavItem; onPick: () => void }) {
-  const kids = item.children ?? [];
-  if (item.label === "Engine") {
-    const runHref = new Set(["/how-it-runs", "/start", "/mvt", "/build", "/web3/node", "/web3/loop"]);
-    const run = kids.filter((k) => runHref.has(k.href));
-    const more = kids.filter((k) => !runHref.has(k.href));
-    return (
-      <div className="mx-auto grid max-w-3xl grid-cols-2 gap-8 px-8 py-5 text-[11px] tracking-[0.14em] uppercase">
-        <EngineCol heading="Run" items={run} onPick={onPick} />
-        <EngineCol heading="More" items={more} onPick={onPick} />
-      </div>
-    );
-  }
-  if (item.label === "Library") {
-    const keys = new Set(["/key", "/math", "/defaults", "/tokenomics", "/docs"]);
-    const writing = kids.filter((k) => !keys.has(k.href));
-    const tools = kids.filter((k) => keys.has(k.href));
-    return (
-      <div className="mx-auto grid max-w-3xl grid-cols-2 gap-8 px-8 py-5 text-[11px] tracking-[0.14em] uppercase">
-        <EngineCol heading="Writing" items={writing} onPick={onPick} />
-        <EngineCol heading="Keys" items={tools} onPick={onPick} />
-      </div>
-    );
-  }
-  if (item.label === "Media") {
-    const sound = new Set(["/music", "/lyrics", "/podcast", "/research-pod", "/redacted"]);
-    const left = kids.filter((k) => sound.has(k.href));
-    const right = kids.filter((k) => !sound.has(k.href));
-    return (
-      <div className="mx-auto grid max-w-3xl grid-cols-2 gap-8 px-8 py-5 text-[11px] tracking-[0.14em] uppercase">
-        <EngineCol heading="Listen" items={left} onPick={onPick} />
-        <EngineCol heading="Watch" items={right} onPick={onPick} />
-      </div>
-    );
-  }
+function DropPanel({ item, onPick }: { item: Extract<NavItem, { groups: unknown }>; onPick: () => void }) {
   return (
-    <div className="mx-auto flex max-w-3xl flex-wrap justify-center gap-x-8 gap-y-1 px-8 py-4 text-[11px] tracking-[0.14em] uppercase">
-      {kids.map((child) => (
-        <span key={child.href} onClick={onPick}>
-          <NavItem href={child.href} className="block py-1.5 text-dim hover:text-primary">
-            {child.label}
-          </NavItem>
-        </span>
+    <div
+      className="ee-columns"
+      onClick={(event) => {
+        if ((event.target as HTMLElement).closest("a")) onPick();
+      }}
+    >
+      {item.groups.map((group) => (
+        <div key={group.title}>
+          <p>{group.title}</p>
+          <ul aria-label={group.title}>
+            {group.links.map(({ href, label }) => (
+              <li key={href}>
+                <NavItem href={href} className="ee-destination">
+                  {label}
+                  {href.endsWith(".pdf") && !label.includes("(PDF)") && <small>PDF</small>}
+                </NavItem>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
     </div>
   );
 }
 
-function EngineCol({
-  heading,
-  items,
-  onPick,
-}: {
-  heading: string;
-  items: readonly { label: string; href: string }[];
-  onPick: () => void;
-}) {
+// End of Dec 23 in Chicago. The organizer lists the round date without an hour.
+const hideVoteAt = Date.parse("2026-12-24T00:00:00-06:00");
+function VoteBanner() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    function sync() {
+      setVisible(Date.now() < hideVoteAt);
+    }
+    sync();
+    const remaining = hideVoteAt - Date.now();
+    if (remaining <= 0) return;
+    const timer = window.setTimeout(sync, remaining);
+    window.addEventListener("pageshow", sync);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pageshow", sync);
+    };
+  }, []);
+  if (!visible) return null;
   return (
-    <div>
-      <p className="mb-2 text-[10px] tracking-[0.22em] text-primary">{heading}</p>
-      <ul className="m-0 list-none p-0">
-        {items.map((item) => (
-          <li key={item.href} className="m-0">
-            <span onClick={onPick}>
-              <NavItem href={item.href} className="block py-1.5 text-dim hover:text-primary">
-                {item.label}
-              </NavItem>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <a className="ee-sidequest no-print" href="https://unstoppable-project.org/2026/randall-997d">
+      <span>
+        <b>Side quest</b> Unstoppable Project · Top 20 round ends Dec 23
+      </span>
+      <strong>Cast a free vote for Randall</strong>
+    </a>
   );
 }
 

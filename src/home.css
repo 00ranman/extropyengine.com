@@ -487,3 +487,125 @@
     animation: none !important;
   }
 }
+.ee-sidequest {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 8px 12px;
+  min-height: 50px;
+  background: #68e4f9;
+  color: #07171c;
+  font: 600 1rem/1.35 system-ui;
+  text-align: center;
+}
+.ee-sidequest b {
+  display: inline-block;
+  margin-right: 12px;
+  font:
+    700 0.8rem "Space Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ee-sidequest strong {
+  background: #09161c;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.ee-sidequest:hover strong {
+  text-decoration: underline;
+}
+.site-frame .ee-sidequest:focus-visible {
+  outline: 3px solid #09161c;
+  outline-offset: -5px;
+}
+.site-frame header .ee-menu > :is(a, button),
+.site-frame #mobile-nav :is(button, a) {
+  font: 600 0.98rem/1.35 system-ui;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.site-frame header .ee-month {
+  border: 1px solid #fd8451;
+  color: #ff9768;
+  padding: 7px 14px;
+  border-radius: 6px;
+  justify-content: center;
+}
+.site-frame header .ee-month:hover {
+  background: #ff9768;
+  color: #110d09;
+}
+.site-frame #mobile-nav .ee-month {
+  margin-top: 14px;
+}
+.ee-columns {
+  max-width: 1110px;
+  margin: auto;
+  padding: 24px 4vw;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2rem;
+}
+.ee-columns p {
+  font:
+    700 0.8rem "Space Mono",
+    monospace;
+  color: #65edff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+.ee-columns ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ee-columns li {
+  border-top: 1px solid #ffffff21;
+}
+.site-frame header nav .ee-columns .ee-destination {
+  font: 500 0.98rem/1.4 system-ui;
+  letter-spacing: normal;
+  color: #eee9e5;
+  gap: 6px;
+  padding: 9px 4px;
+}
+.ee-columns small {
+  font:
+    normal 0.7rem "Space Mono",
+    monospace;
+  color: #c2c8ce;
+}
+.site-frame header nav .ee-columns a:hover {
+  color: #ff986b;
+  background: #ffffff09;
+}
+@media (max-width: 940px) {
+  .site-frame header .ee-menu > :is(a, button) {
+    font-size: 0.9rem;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 767px) {
+  .ee-columns {
+    display: block;
+    padding: 0 8px;
+  }
+  .ee-columns p {
+    margin: 14px 0 8px;
+  }
+  .ee-sidequest {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.85rem;
+  }
+  .ee-sidequest b {
+    display: none;
+  }
+}
