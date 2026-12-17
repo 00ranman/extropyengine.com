@@ -174,6 +174,7 @@ export default defineConfig(({ command, mode }) => {
               { path: "/papers/closing-the-loop" },
               { path: "/podcast" },
               { path: "/podcast/log" },
+              { path: "/blog" },
               { path: "/research-pod" },
               { path: "/lyrics" },
               { path: "/faq" },
