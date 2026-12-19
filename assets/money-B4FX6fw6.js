@@ -1,0 +1,1 @@
+import{r as e}from"./useRouter-80ermfqe.js";import{$ as t}from"./index-B8jfv8eB.js";var n=e(),r=()=>(0,n.jsx)(t,{to:`/start`,hash:`money`});export{r as component};
