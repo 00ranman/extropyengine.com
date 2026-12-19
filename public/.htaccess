@@ -40,6 +40,10 @@ ErrorDocument 404 /404.html
   RewriteRule ^start/ai/?$ /start#ai [R=301,L,NE]
   RewriteRule ^start/governance/?$ /start#governance [R=301,L,NE]
   RewriteRule ^start/physics/?$ /start#physics [R=301,L,NE]
+  # Same client-side redirect stubs, nested: /podcast/log and
+  # /tokenomics/it only throw redirects in the app, so mirror them here.
+  RewriteRule ^podcast/log/?$ /research-pod [R=301,L]
+  RewriteRule ^tokenomics/it/?$ /key#it [R=301,L,NE]
   # HeyCatch short links: source-tagged paths printed in the social bios.
   # They land on the homepage; the letter tags which profile the click
   # came from (i Instagram, h Threads, f Facebook, y YouTube, t TikTok,

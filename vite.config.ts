@@ -209,6 +209,10 @@ export default defineConfig(({ command, mode }) => {
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: hostinger ? false : "./server",
+            // Nitro's crawler only prerenders routes linked from prerendered
+            // HTML. Blog lives in a dropdown, so it is never linked that
+            // way; list it explicitly or it 404s on Hostinger.
+            ...(hostinger ? { prerender: { routes: ["/blog"] } } : {}),
           }),
         ]
       : []),
