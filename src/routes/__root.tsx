@@ -60,7 +60,10 @@ export const Route = createRootRoute({
       { rel: "alternate", type: "application/rss+xml", title: "Extropy Engine", href: "/podcast/feed.xml" },
       { rel: "alternate", type: "application/rss+xml", title: "Extropy Engine Research Pod", href: "/podcast-log/feed.xml" },
     ],
-    scripts: [{ src: "/a.js", defer: true }],
+    scripts: [
+      { src: "/a.js", defer: true },
+      { src: "/fbpixel.js", defer: true },
+    ],
   }),
   component: () => (
     <html lang="en" className="antialiased" suppressHydrationWarning>
