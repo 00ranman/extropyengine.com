@@ -209,6 +209,11 @@ function DollarPage() {
           <p>
             {page.ask} <strong className="text-fg">It buys you nothing.</strong>
           </p>
+          <p>
+            Extropy Engine LLC is the for-profit research institute behind this page, the Lladnaros catalog, and
+            everything else carrying the ring. The dollar funds the institute, and the institute publishes everything
+            it builds.
+          </p>
           <nav aria-label="Ways to help" className="grid gap-3 sm:grid-cols-2">
             <Btn
               href="#pocket"
