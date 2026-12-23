@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>A backyard, supply house, repair shop and park on one block at night</title>
+  <defs>
+    <pattern id="grid" width="60" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0 60 32M60 0 0 32" stroke="#8395b0" stroke-opacity=".16" stroke-width=".7"/>
+      <circle cx="30" cy="16" r="1.3" fill="#a8c6ee" opacity=".42"/>
+    </pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="edge"><ellipse cx="360" cy="265" rx="435" ry="280" fill="url(#fade)"/></mask>
+    <radialGradient id="glow"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffcf80" stop-opacity=".62"/><stop offset="1" stop-color="#ff8c26" stop-opacity="0"/></radialGradient>
+    <linearGradient id="road" x2=".1" y2="1"><stop stop-color="#313643"/><stop offset="1" stop-color="#141724"/></linearGradient>
+    <linearGradient id="tree"><stop stop-color="#20465b"/><stop offset=".45" stop-color="#34808b"/><stop offset=".46" stop-color="#20565e"/><stop offset="1" stop-color="#10232f"/></linearGradient>
+    <linearGradient id="roof" x2=".4" y2="1"><stop stop-color="#7e3d2e"/><stop offset="1" stop-color="#e26c34"/></linearGradient>
+    <linearGradient id="windows" x2="0" y2="1"><stop stop-color="#fff2b5"/><stop offset="1" stop-color="#fa8846"/></linearGradient>
+    <linearGradient id="bay" x2="0" y2="1"><stop stop-color="#7144b8"/><stop offset="1" stop-color="#1e143a"/></linearGradient>
+    <g id="lot">
+      <path d="M-145 77V88L0 165 145 88V77" fill="#273042" stroke="#46536b"/>
+      <path d="M0 154V165L145 88V77" fill="#111827"/>
+      <path d="M0 0 145 77 0 154-145 77Z" fill="#343b47" stroke="#a6b9ca" stroke-width="1.6"/>
+      <path d="M0 8 131 77 0 146-131 77Z" fill="currentColor" stroke="currentColor"/>
+      <path d="M-120 99-10 157M12 156 60 131" stroke="currentColor" stroke-width="2.5"/>
+    </g>
+    <g id="pine">
+      <ellipse rx="19" ry="8" fill="#050b17" opacity=".65"/>
+      <path d="M0 0V-28" stroke="#ab805e" stroke-width="4"/>
+      <path d="M0-67 18-17 0-8-18-17Z" fill="url(#tree)" stroke="#427579"/>
+      <path d="M0-67 0-8-18-17Z" fill="#52d4ab" opacity=".18"/>
+      <path d="M-18-17 0-67 7-47" stroke="#8fdacc" opacity=".6"/>
+    </g>
+    <g id="oak">
+      <ellipse rx="31" ry="12" fill="#0b1722"/>
+      <path d="M0 0V-46M0-14-15-33M0-22 16-41" stroke="#936146" stroke-width="5"/>
+      <path d="M-34-37-30-67-7-84 18-78 34-58 31-29 8-21-15-23Z" fill="#173d3d" stroke="#5a9b79"/>
+      <path d="M-34-37-30-67-10-53-15-23Z" fill="#287267"/>
+      <path d="M-10-53-30-67-7-84 18-78 22-58Z" fill="#499775"/>
+      <path d="M-30-67-7-84 18-78" stroke="#a8eaa8" stroke-width="2"/>
+      <path d="M-10-53 22-58 8-21Z" fill="#285447"/>
+    </g>
+    <g id="lamp">
+      <ellipse rx="31" ry="15" fill="url(#glow)" opacity=".42"/>
+      <path d="M0 0V-52L-9-57H-15" stroke="#8491a1" stroke-width="3"/>
+      <circle cx="-15" cy="-56" r="29" fill="url(#glow)"/>
+      <path d="M-10-56H-20" stroke="#fffcd9" stroke-width="4"/>
+    </g>
+    <g id="fence">
+      <path d="M0-18H86M0-6H86" stroke="#ab7045" stroke-width="4"/>
+      <path d="M1 0V-23M13 0V-23M25 0V-23M37 0V-23M49 0V-23M61 0V-23M73 0V-23M85 0V-23" stroke="#ffc58a" stroke-width="4"/>
+    </g>
+    <g id="window">
+      <path d="M0 0H19V24H0Z" fill="url(#windows)" stroke="#edc495"/>
+      <path d="M9 0V24M0 11H19" stroke="#472338" stroke-width="2"/>
+    </g>
+    <g id="lorry">
+      <path d="M-50 0 14 34 46 17-19-16Z" fill="#070b15" opacity=".82"/>
+      <ellipse cx="2" cy="19" rx="6" ry="8" fill="#101223" stroke="#8995a4"/>
+      <ellipse cx="-31" cy="2" rx="6" ry="8" fill="#101223" stroke="#8995a4"/>
+      <path d="M-44-22-17-36 38-7 12 8Z" fill="#929ebe"/>
+      <path d="M-44-22-16-7-16 6-44-8Z" fill="#657188"/>
+      <path d="M-16-8-15-21 0-13 9 3 12 6V19L-16 5Z" fill="#9bacbe"/>
+      <path d="M-12-15-3-11 3 0-12-7Z" fill="#182b44"/>
+      <path d="M-15-21 11-35 26-27 0-13Z" fill="#eee6cf"/>
+      <path d="M0-13 26-27 34-12 8 2Z" fill="#1c3547" stroke="#8ad4ea"/>
+      <path d="M12 6 38-8V5L12 19Z" fill="#61687c"/>
+      <path d="M14 10 20 7M31 1 36-2" stroke="#fff4ce" stroke-width="4"/>
+    </g>
+    <g id="crosswalk">
+      <path d="M0 0V15M7 0V15M14 0V15M21 0V15M28 0V15M35 0V15" stroke="#bbc6ce" opacity=".54" stroke-width="3"/>
+    </g>
+    <g id="garage">
+      <path d="M0 0H40V34H0Z" fill="url(#bay)" stroke="#c19dff"/>
+      <path d="M0 5H40M0 10H40M0 15H40M0 20H40M0 25H40M0 30H40" stroke="#bc99eb" opacity=".46"/>
+    </g>
+  </defs>
+  <g mask="url(#edge)">
+    <rect width="720" height="480" fill="#161d30"/>
+    <rect width="720" height="480" fill="url(#grid)"/>
+  </g>
+  <!-- Two streets meet in the middle of the four lots. -->
+  <path d="M12 261 360 77 708 261V275L360 459 12 275Z" fill="#0f1423" stroke="#38455f"/>
+  <path d="M12 261 360 77 708 261 360 445Z" fill="url(#road)" stroke="#576477"/>
+  <path d="M191 171 530 351M191 351 530 171" stroke="#a3b2ce" stroke-width="2" stroke-dasharray="9 9" opacity=".6"/>
+  <use href="#crosswalk" transform="matrix(1 .53 -1 .53 291 221)"/>
+  <use href="#crosswalk" transform="matrix(-1 .53 1 .53 429 221)"/>
+  <use href="#crosswalk" transform="matrix(1 .53 -1 .53 409 281)"/>
+  <use href="#crosswalk" transform="matrix(-1 .53 1 .53 311 281)"/>
+  <!-- The backyard -->
+  <g transform="translate(360 87)">
+    <use href="#lot" color="#433729"/>
+    <use href="#pine" x="-78" y="72"/>
+    <use href="#pine" x="80" y="64"/>
+    <path d="M-64 65V11L12 51V106Z" fill="#703a32" stroke="#f98a52"/>
+    <path d="M12 51 44-1 77 17V71L12 106Z" fill="#432c30" stroke="#d4774a"/>
+    <path d="M-72 10-34-42 47-1 10 54Z" fill="url(#roof)" stroke="#ffa15a" stroke-width="2"/>
+    <path d="M-60 16-23-36M-46 23-9-29M-32 30 5-22M-18 37 19-15M-4 45 33-8" stroke="#512a29" opacity=".66"/>
+    <path d="M-33-42 47-7 83 15 76 22 45 2 10 55 5 51 43-2Z" fill="#ffab64"/>
+    <path d="M-45-18V-46L-35-51-25-46V-20L-35-11Z" fill="#8e4b3d" stroke="#ed965e"/>
+    <use href="#window" transform="translate(-51 32) skewY(28) scale(.87)"/>
+    <use href="#window" transform="translate(-19 49) skewY(28) scale(.87)"/>
+    <use href="#window" transform="translate(54 39) skewY(-28) scale(.8)"/>
+    <path d="M23 99V60L41 50V90Z" fill="#291f27" stroke="#f8a776"/>
+    <path d="M32 95 64 113" stroke="#6c5b50" stroke-width="19" stroke-linecap="butt"/>
+    <use href="#fence" transform="translate(-107 97) skewY(28)"/>
+    <use href="#fence" transform="translate(27 140) skewY(-28)"/>
+    <path d="M-20 141V117L17 103V128Z" fill="#6a3d2d" stroke="#ffd092" stroke-width="2"/>
+    <path d="M-19 139 16 104" stroke="#ffd092" stroke-width="2"/>
+    <use href="#oak" transform="translate(-82 101) scale(.65)"/>
+  </g>
+  <!-- Park, lit path and the tree in the way -->
+  <g transform="translate(181 182)">
+    <use href="#lot" color="#143733"/>
+    <path d="M-112 67Q-79 116-25 77T49 119" stroke="#548171" stroke-width="15" stroke-linecap="butt"/>
+    <path d="M-112 67Q-79 116-25 77T49 119" stroke="#99daba" stroke-dasharray="2 7"/>
+    <use href="#pine" x="-39" y="47"/>
+    <use href="#pine" transform="translate(-64 58) scale(.72)"/>
+    <use href="#oak" x="8" y="55"/>
+    <use href="#lamp" x="-75" y="78"/>
+    <use href="#lamp" x="68" y="78"/>
+    <use href="#pine" x="96" y="82"/>
+    <path d="M-42 110-14 125-1 118-29 103Z" fill="#b37650" stroke="#ffc48a"/>
+    <path d="M-41 109V96L-13 111V123Z" fill="#815338" stroke="#ffc48a"/>
+    <path d="M-38 113V120M-13 125V132" stroke="#adaf9c" stroke-width="3"/>
+    <use href="#oak" transform="translate(10 99) scale(.8)"/>
+  </g>
+  <!-- Parts counter and pickup truck -->
+  <g transform="translate(539 182)">
+    <use href="#lot" color="#183343"/>
+    <path d="M-96 58V-4L0-54 82-11V53L-13 104Z" fill="#194361" stroke="#57ceec"/>
+    <path d="M-13 104V41L82-11V53Z" fill="#142735" stroke="#78d8e6"/>
+    <path d="M-96-4 0-54 82-11-13 41Z" fill="#355570" stroke="#8feffe" stroke-width="2"/>
+    <path d="M-77-4 0-44 64-11-13 31Z" fill="#1e3244" stroke="#618ba8"/>
+    <path d="M-42-13V1L-15 15 11 1V-13L-15-26Z" fill="#587287" stroke="#91b9c8"/>
+    <ellipse cx="-15" cy="-13" rx="14" ry="6" fill="#162437"/>
+    <g transform="translate(-88 28) skewY(28)">
+      <path d="M0 0H65V25H0Z" fill="#76d9ef"/>
+      <path d="M11 0V25M22 0V25M33 0V25M44 0V25M55 0V25" stroke="#183849" stroke-width="3"/>
+    </g>
+    <g transform="translate(-6 56) skewY(-28)">
+      <path d="M0 0H22V38H0Z" fill="#24667f" stroke="#80f1ff"/>
+      <path d="M29 0H78V27H29Z" fill="url(#windows)"/>
+      <path d="M45 0V27M61 0V27" stroke="#194361" stroke-width="3"/>
+      <path d="M-6-10H86L99 6H5Z" fill="#1b84a7" stroke="#6fddff"/>
+      <path d="M5-8 16 4M25-8 36 4M45-8 56 4M65-8 76 4" stroke="#c9eef0" stroke-linecap="butt" stroke-width="9"/>
+    </g>
+    <path d="M-88 5-21 41" stroke="#73edff" stroke-width="4"/>
+    <use href="#lorry" transform="translate(-58 99) scale(.95)"/>
+    <use href="#lamp" x="73" y="109"/>
+  </g>
+  <!-- Garage with sawtooth roof, skylights and a service bay -->
+  <g transform="translate(360 277)">
+    <use href="#lot" color="#2d263e"/>
+    <path d="M-101 73V21L-15-25 81 26V76L-4 122Z" fill="#34244a" stroke="#b99be3"/>
+    <path d="M-101 21-4 72V122L-101 73Z" fill="#543d78" stroke="#ae85eb"/>
+    <path d="M-101 21-15-25 81 26-4 72Z" fill="#48305f" stroke="#e5beff" stroke-width="2"/>
+    <path d="M-82 20-16-14 63 26-4 61Z" fill="#201d32" stroke="#c792fa"/>
+    <path d="M-48 22 0-4M-33 30 15 4M-18 38 30 12" stroke="#8766a8" stroke-width="8" stroke-linecap="butt"/>
+    <path d="M-48 19 0-7M-33 27 15 1M-18 35 30 9" stroke="#dcc7ff"/>
+    <use href="#garage" transform="translate(-95 42) skewY(28) scale(.96)"/>
+    <use href="#garage" transform="translate(-51 66) skewY(28) scale(.96)"/>
+    <path d="M-95 32-11 77" stroke="#dfb5ff" stroke-width="4"/>
+    <use href="#window" transform="translate(6 78) skewY(-28)"/>
+    <use href="#window" transform="translate(32 64) skewY(-28)"/>
+    <use href="#window" transform="translate(58 50) skewY(-28)"/>
+    <use href="#lorry" transform="translate(28 123) scale(-.81 .81)"/>
+    <use href="#pine" transform="translate(95 76) scale(.75)"/>
+    <use href="#lamp" x="-69" y="111"/>
+  </g>
+  <ellipse cx="360" cy="259" rx="27" ry="15" fill="#161b28" stroke="#b0c9db" stroke-width="2"/>
+  <ellipse cx="360" cy="259" rx="16" ry="8" stroke="#f8f3db" stroke-width="3"/>
+  <circle cx="360" cy="259" r="4" fill="#fff5d4"/>
+</svg>
