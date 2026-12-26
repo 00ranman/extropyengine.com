@@ -609,3 +609,20 @@
     display: none;
   }
 }
+
+.ee-paper .ee-alternate {
+  margin-top: .55rem;
+  background: transparent;
+  border: 1.5px solid #095848;
+  color: #095848;
+}
+.ee-paper .ee-alternate:hover { background: #d2e8dc; }
+.ee-paper summary { display: flex; align-items: center; text-decoration: underline; }
+.ee-paper summary::before { content: "+ "; margin-right: .4rem; }
+.ee-paper details[open] summary::before { content: "− "; }
+.ee-paper details[open] { max-height: 10.5rem; overflow-y: auto; }
+.ee-paper details strong { white-space: nowrap; }
+.ee-receipt-links { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: .45rem; }
+.ee-receipt-links a { font: 700 .94rem system-ui,sans-serif; color: #095848; text-decoration: underline; }
+.ee-receipt-links button { color: #44392f; background: transparent; width: auto; padding: .4em; font-size: .9rem; }
+.ee-receipt-links button:hover { background: #e4dccb; }

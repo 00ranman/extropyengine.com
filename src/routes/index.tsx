@@ -6,7 +6,7 @@ import { EntryPoints, GuideLinks } from "@/components/field-guides";
 
 const title = "Extropy Engine: Work, Written Down in Public";
 const description =
-  "Fix a gate, save a trip, cover a shift. See how the Extropy Engine records who did the work, who checked it and what changed. Try it free.";
+  "Fix a gate. Test it today and again next week. See how a repair and a fresh inspection can each earn standing in the Extropy Engine.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

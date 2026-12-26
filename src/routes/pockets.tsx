@@ -81,6 +81,8 @@ function PocketsPage() {
       <Section section={pocketWhat} />
       <PocketList />
       <Section section={pocketStart} />
+      <p>When your first loop closes, use the Connect links to tell us about it for the public list.</p>
+      <p><a href="/demo/run-a-pocket/" className="text-primary underline">Try a repair and a follow-up inspection with six neighbors →</a></p>
       <div className="flex flex-wrap gap-3 pt-6">
         <a
           href={pocketSheetHref}

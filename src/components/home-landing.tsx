@@ -17,30 +17,40 @@ import { stops } from "@/content/block";
 import { pocketSheetHref } from "@/content/pockets";
 import { socials } from "@/content/site";
 
-const readings = [
-  {
-    label: "Claim",
-    status: "Awaiting check",
-    note: "You replaced the hinge. I’ve got a dog who’d like a second opinion.",
-    action: "Test the gate 10 times",
-  },
-  {
-    label: "Check",
-    status: "Open",
-    note: "On the tenth swing I had to lift it with my foot. The dog, on the other hand, knows exactly what to do with an open gate.",
-    action: "Adjust the latch and retest",
-  },
-  {
-    label: "Retest",
-    status: "Verified",
-    note: "You adjusted the latch. I checked it again. Ten clicks. You get credit and the first test stays on file.",
-    action: "Run the example again",
-  },
-];
+type GateReading = {
+  event: "First check" | "After adjustment" | "Routine check" | "After a storm";
+  day: number;
+  clicks: 9 | 10;
+};
 
 function Receipt() {
-  const [step, setStep] = useState(0);
-  const current = readings[step];
+  const [history, setHistory] = useState<GateReading[]>([]);
+  const last = history[history.length - 1];
+  const holds = last?.clicks === 10;
+  const next = !last ? "Test the gate 10 times" : holds ? "Check again next week" : "Adjust the latch and retest";
+
+  function inspect(storm = false) {
+    // A timed sample is a record of this run. It never replaces the previous one.
+    const sample: GateReading = !last
+      ? { day: 1, event: "First check", clicks: 9 }
+      : !holds
+        ? { day: last.day + 1, event: "After adjustment", clicks: 10 }
+        : storm
+          ? { day: last.day + 1, event: "After a storm", clicks: 9 }
+          : { day: last.day + 7, event: "Routine check", clicks: 10 };
+    setHistory([...history, sample]);
+  }
+
+  const note = !last
+    ? "You replaced the hinge. I’ve got a dog who’d like a second opinion."
+    : last.event === "First check"
+      ? "I had to lift it on the tenth swing. Your repair is still open. My inspection found the miss. That check can earn XP for work we can verify."
+      : last.event === "After adjustment"
+        ? "Ten clicks. You get credit for the fix. My dog would like to know if it’ll still latch next week."
+        : holds
+          ? "Still ten. Nobody fixed it twice. We learned it still works. A fresh inspection can earn its own XP if it measurably reduces uncertainty."
+          : "Nine today. It passed last time. Both things are true. Keep both readings and reopen the repair. Catching the change is work, too.";
+
   return (
     <section className="ee-paper" aria-label="Interactive example of a work receipt">
       <div className="ee-line">
@@ -48,35 +58,41 @@ function Receipt() {
         <ClipboardCheck aria-hidden />
       </div>
       <h2>Backyard gate</h2>
-      <p>Agreed test · Latches 10 times in a row without anyone lifting it.</p>
+      <p>Agreed test · 10 straight latches without help. The first swing is a test. The next nine are retests.</p>
       <div className="ee-logs">
-        {readings.map(({ label }, i) => (
-          <div key={label}>
-            <span>{label}</span>
-            <strong>
-              {i === 0 ? "Hinge replaced" : i > step ? "Pending" : i === 1 ? "9 of 10" : "10 of 10"}
-            </strong>
-          </div>
-        ))}
+        <div><span>Claim</span><strong>Hinge replaced</strong></div>
+        <div><span>First check</span><strong>{history[0] ? "9 of 10" : "Pending"}</strong></div>
+        <div><span>After adjustment</span><strong>{history[1] ? "10 of 10" : "Pending"}</strong></div>
+        {history.length > 2 && (
+          <details>
+            <summary>Later inspections ({history.length - 2})</summary>
+            {history.slice(2).map((r) => (
+              <div key={r.day}><span>Day {r.day} · {r.event}</span><strong>{r.clicks}/10</strong></div>
+            ))}
+          </details>
+        )}
       </div>
       <div className="ee-ticks" aria-hidden>
         {Array.from({ length: 10 }, (_, i) => (
-          <span key={i} className={step === 0 ? "" : step === 1 && i === 9 ? "miss" : "pass"}>
-            {step === 0 ? i + 1 : step === 1 && i === 9 ? <X /> : <Check />}
+          <span key={i} className={!last ? "" : i >= last.clicks ? "miss" : "pass"}>
+            {!last ? i + 1 : i >= last.clicks ? <X /> : <Check />}
           </span>
         ))}
       </div>
       <div role="status" aria-atomic="true" className="ee-result">
         <strong>
-          {current.status}
-          {step === 1 ? " · 9/10" : step === 2 ? " · 10/10" : ""}
+          {last ? <>Day {last.day} · {holds ? "Verified" : last.event === "First check" ? "Open" : "Reopened"} · {last.clicks}/10</> : "Awaiting check"}
         </strong>
-        <p>{current.note}</p>
+        <p>{note}</p>
       </div>
-      <button type="button" onClick={() => setStep((step + 1) % readings.length)}>
-        {current.action}
-        {step === 2 ? <RotateCcw aria-hidden /> : <ArrowRight aria-hidden />}
-      </button>
+      <button type="button" onClick={() => inspect()}>{next} <ArrowRight aria-hidden /></button>
+      {holds && <button type="button" className="ee-alternate" onClick={() => inspect(true)}>Try it after a storm</button>}
+      {last && (
+        <div className="ee-receipt-links">
+          <a href="/demo/run-a-claim/#inspection">Who earns XP?</a>
+          <button type="button" onClick={() => setHistory([])}><RotateCcw aria-hidden /> Reset</button>
+        </div>
+      )}
     </section>
   );
 }
@@ -95,8 +111,9 @@ export function LandingHero() {
             it and which cashier rang me up. According to the paperwork, the damn thing installed itself.
           </p>
           <p>
-            I’m building a public record of the part <strong>you</strong> did. You write down the work,
-            somebody else checks it, and that’s how you earn standing.
+            I’m building a public record of the part <strong>you</strong> did. You fix the gate.
+            I test it. We write down what happened. Each job can earn standing for what it proves.
+            And tomorrow the dog’s going to test it again.
           </p>
           <div className="ee-actions">
             <a className="ee-hot" href="#loop">
@@ -180,7 +197,7 @@ export function FieldGuide() {
             </li>
             <li>
               <h3>Check the trip log.</h3>Have somebody else count the trips and deliveries. Keep both sets of
-              numbers, especially if you made it worse.
+              numbers, especially if you made it worse. Check the next ten even if it worked.
             </li>
           </ol>
         </div>

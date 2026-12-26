@@ -88,3 +88,31 @@ test("all four definition and demo routes are preserved",()=>{
   assert.ok(definitions[1][4].some(x=>x["@type"]==="DefinedTerm"));
   assert.ok(definitions[3][4].some(x=>x["@type"]==="Person"));
 });
+
+import {inspectGate} from "../../public/fieldwork/model.mjs";
+
+const visit = {day:1,clicks:9,worker:people[0],inspector:people[1],checker:people[2]};
+test("a failed gate and a passing gate can both yield completed inspections",()=>{
+  const failed=inspectGate([],visit),pass=inspectGate([],{...visit,clicks:10});
+  assert.equal(failed.held,false);assert.equal(pass.held,true);
+  near(failed.xp,.004);near(pass.xp,failed.xp);
+  assert.equal(inspectGate([], {...visit,clicks:0}).held,false);
+});
+test("inspect again after a pass, keep the earlier evidence and reject a replay",()=>{
+  const log=[inspectGate([],{...visit,clicks:10})];
+  assert.match(inspectGate(log,visit).error,/0 XP/);
+  log.push(inspectGate(log,{...visit,day:8,clicks:10}));
+  log.push(inspectGate(log,{...visit,day:15}));
+  assert.deepEqual(log.map(r=>r.held),[true,true,false]);
+  assert.deepEqual(log.map(r=>r.frequency),[1,.75,.25]);
+  near(log[1].xp,.003);near(log[2].xp,.001);
+  const other=inspectGate(log,{...visit,day:16,inspector:people[3]});
+  near(other.xp,.004);
+});
+test("ten fresh observations and distinct roles are required in the example",()=>{
+  for(const bad of [{day:0},{clicks:11},{clicks:-1},{clicks:2.5},{recorded:9},
+    {inspector:visit.worker},{checker:visit.worker},{checker:visit.inspector},{checker:""}]){
+    const result=inspectGate([],{...visit,...bad});
+    assert.ok(result.error);assert.equal(result.xp,undefined);
+  }
+});

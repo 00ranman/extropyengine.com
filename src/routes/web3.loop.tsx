@@ -3,7 +3,7 @@ import { EssayLayout } from "@/components/essay-layout";
 
 export const Route = createFileRoute("/web3/loop")({
   head: () => ({
-    meta: [{ title: "The Loop: Work That Comes Back — Extropy Engine" }, { name: "description", content: "The loop is the unit: a claim goes out, the work happens, the receipt comes back signed by the other side. If the loop does not close, nothing mints." }],
+    meta: [{ title: "The Loop: Work That Comes Back — Extropy Engine" }, { name: "description", content: "The loop is the unit: a claim goes out, the work happens, the measured result comes back. Later checks add evidence. If the loop does not close, nothing mints." }],
   }),
   component: Page,
 });
@@ -13,7 +13,7 @@ function Page() {
     <EssayLayout backTo="/web3" backLabel="Web3" kicker="The tx" title="Not a mempool">
       <p>
         A tx here is a signed vertex: actor, loop id, parent hashes, evidence pointer, state. The
-        other edge countersigns. That pair is settlement. Cost is holding the claim while a later
+        other edge countersigns the reading. A pair of signatures alone cannot establish ΔS. Cost is holding the claim while a later
         vertex can still burn it. No gas.
       </p>
       <p>
@@ -21,13 +21,18 @@ function Page() {
         <br />
         <code>DONE</code> — someone did it.
         <br />
-        <code>CONFIRM</code> — the other edge, not you, signs it happened.
+        <code>CONFIRM</code> — the other edge signs the observed result. A failed test keeps the repair open.
         <br />
         <code>BURN</code> — new vertex. The old row stays. The graph does not edit.
       </p>
       <p>
         Instant self-confirm is worthless on purpose. Slam-shut mints zero in the kernel. The mesh
         package will not let the same box CONFIRM its own DONE.
+      </p>
+      <p>
+        The gate passes today. Test it again tomorrow. A new inspection can earn XP for reducing
+        uncertainty whether the gate holds or fails. Link each reading to the earlier work.
+        A later failure can reopen the repair without erasing yesterday’s pass.
       </p>
       <p>
         Meters sit on top of this wire. They do not become a coin because two boxes talked.{" "}

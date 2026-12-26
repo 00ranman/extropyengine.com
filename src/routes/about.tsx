@@ -46,10 +46,9 @@ function AboutPage() {
           </p>
           <p>
             The Extropy Engine is a free, open protocol that turns that everyday help into a
-            public record. Somebody posts what they need, somebody does it, both sides tap done,
-            and the confirmation sits in the open where anyone can check it. Standing comes from
-            those closed loops, counted in public, not from followers and not from who vouches
-            for you in private. Everything here is free: the record, the school, the book, the
+            public record. You fix my gate. I swing it ten times. Nine clicks. Your repair is still
+            open, and my inspection caught the miss. Both jobs can earn standing on their own
+            evidence. When it passes, we keep that result too. Next week we check again. Everything here is free: the record, the school, the book, the
             papers, the music. Supporters fund the test at a dollar a month. The dollar buys
             nothing and unlocks nothing. It pays to find out whether a public record of
             finished work can hold real weight.

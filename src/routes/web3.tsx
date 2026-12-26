@@ -48,7 +48,7 @@ function Web3Hub() {
           <Link to="/web3/loop" className="text-primary hover:underline">
             The loop
           </Link>
-          {" — "}OPEN, DONE, CONFIRM, BURN. That is the tx.
+          {" — "}Record the measured result, then link later checks or challenges.
         </li>
         <li>
           <Link to="/web3/identity" className="text-primary hover:underline">

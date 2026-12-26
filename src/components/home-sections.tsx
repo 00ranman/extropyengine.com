@@ -451,14 +451,15 @@ export function EngineSection() {
       <span id="suite" className="sr-only" />
       <SectionTitle className="mb-3 text-center">How it runs</SectionTitle>
       <p className="mx-auto mb-6 max-w-2xl text-center text-[15px] leading-relaxed text-muted">
-        Order has a price: you show up, both edges sign, the spark dies in the sale, standing does
-        not leave your hand as cash. People want the surplus without that. This is the machine that
-        refuses to pay them anyway.
+        The gate latched ten times on Sunday. Would you let the dog out after Wednesday’s storm?
+        Test it again. Write down who checked, when and what happened. The repair and the inspection
+        each have their own test.
       </p>
       <p className="mx-auto mb-12 max-w-2xl text-center text-[15px] leading-relaxed text-muted">
-        Not two apps. Not a server in the sky. Faces: errands, house, quests, shops. SignalFlow
-        packages the claim. The kernel mints. This domain is papers and a clock. The Engine runs
-        on spare-room laptops.
+        Finding a miss can earn XP for the inspector while the repair stays open. Finding ten more
+        clicks can also earn XP if the check resolves fresh uncertainty. A signature alone
+        earns nothing.{" "}
+        <a className="text-primary underline" href="/demo/run-a-claim/#inspection">Try both outcomes →</a>
       </p>
 
       <div id="film" className="scroll-mt-24 mx-auto mb-12 max-w-5xl border border-primary/22 bg-primary/4 px-5 py-6">
@@ -676,7 +677,7 @@ export function EngineSection() {
         <p className="font-mono text-[10px] tracking-[0.24em] text-accent uppercase">Under the floor</p>
         <h3 className="font-display mt-2 text-xl tracking-[0.04em]">Mint, then maybe burn</h3>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-dim">
-          Every confirm writes a vertex. Parents are causal, not a block. XP at close is
+          Each confirmation adds a record. A measured, verified reduction can earn XP at close. XP is
           standing. Leak starts. Burn anytime. The long-horizon mechanism that still has weight is late
           mint — a later huge ΔS, citation-gated, minted *now* — not clawing a lawn from thirty years ago. That
           lawn is already dust on the 0.99ⁿ curve. You do not spend XP.

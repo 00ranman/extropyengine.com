@@ -77,9 +77,9 @@ function SmartContractsPage() {
       </p>
       <p>
         <strong>Work.</strong> Someone mows, restocks, merges duplicates, buys Tuesday milk. A
-        claim gets packaged. Lookers attach — maybe now, maybe in pieces, maybe next season. Only then may world standing (XP) or
-        community standing (CT) move. That is a smart contract: both sides agreed, standing may
-        change.
+        claim needs an agreed measure and a verified result. Later checks add evidence, sometimes
+        next season. A useful inspection may earn its own XP when it reduces uncertainty.
+        Signing twice cannot count the original work twice.
       </p>
       <p>
         <strong>The register.</strong> Cash still rings. The till reads world standing, community

@@ -110,3 +110,21 @@ export function estimate(selected,allowance){
   const subtotal=lines.reduce((sum,p)=>sum+p[2],0);
   return {lines,subtotal,allowance,total:subtotal+allowance};
 }
+
+// Worked example only. The fixed observation plan is ten swings per visit.
+// The work measured here is resolving missing observations in a new test window.
+// The gate's reliability and any credit for a repair are separate questions.
+export function inspectGate(log,{day,clicks,inspector,checker,worker,recorded=10}) {
+  if(!Number.isSafeInteger(day)||day<1||!Number.isInteger(clicks)||clicks<0||clicks>10||recorded!==10)
+    return {error:"Record all ten swings. An incomplete check stays open."};
+  if(!people.includes(inspector)||!people.includes(checker)||!people.includes(worker)||
+     new Set([worker,inspector,checker]).size!==3)
+    return {error:"Use a different neighbor for each role in this example."};
+  if(log.some(r=>r.day>=day))return {error:"This visit is already on file. Reusing that reading adds 0 XP."};
+  const prior=log.filter(r=>r.inspector===inspector).length;
+  const r=claim({...defaults,who:inspector,witness:checker,work:"Inspect the gate",
+    domain:"Informational",repeat:prior===0?1:prior===1 ? .75 : .25,before:10,after:0,
+    unit:"Unknown swing outcomes in this visit",effort:1/6,minutes:10});
+  if(r.error)return r;
+  return {day,clicks,inspector,checker,held:clicks===10,xp:r.xp,frequency:r.F};
+}

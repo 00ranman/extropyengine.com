@@ -32,7 +32,7 @@ if(el("comic")){
   group("washer",i=>{
     el("traceEnd").setAttribute("d",i===1?"M300 86V114H530":"M300 86H350V19H415V114H530");
     msg("washResult",["Cycle verified","Open · power loss","Alert · wet puck","Open · no reading"][i],
-      ["The full curve and a dry reading meet the example test.","The plug went quiet before the final spin. Zero watts alone proves too little.","Log the water alert and check the washer before closing the job.","Silence from a disconnected sensor cannot count as dry."][i]);
+      ["The full curve and a dry reading meet the test for this load. Check the next load too. A previous pass can’t speak for the next cycle.","The plug went quiet before the final spin. Zero watts alone proves too little.","Log the water alert and check the washer before closing the job.","Silence from a disconnected sensor cannot count as dry."][i]);
   });
 }
 if(el("proof")){
@@ -91,7 +91,7 @@ if(el("growth")){
       return `<path d="M${x} ${y} L${u} ${v}" stroke="${down?'#ff876b':on?'#ffd052':'#84afcf'}" stroke-width="4" ${down?'stroke-dasharray="6 6"':""}/>`;
     }).join("")+xy.slice(0,n).map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path d="M-24 -4L0 -24L24 -4V21H-24Z" stroke="#09172b" stroke-width="3" fill="${i===0?'#ffd052':'#fff6dd'}"/><text y="12" text-anchor="middle" font-weight="900" font-size="21" fill="#07182e">${i+1}</text></g>`).join("");
     el("cut").disabled=n<2;el("ring").disabled=n<3;
-    msg("path",n===1?"One local node":path.length?"Path · "+path.map(i=>i+1).join(" → "):"Disconnected",n===1?"Add a neighbor to test the first crossing.":path.length?`${path.length-1} link(s) to the gateway. Each hop is a separate dependency.`:"The last home has no path to house 1. Add a return path with at least three houses or restore the cut.");
+    msg("path",n===1?"One local node":path.length?"Path · "+path.map(i=>i+1).join(" → "):"Disconnected",n===1?"Add a neighbor to test the first crossing.":path.length?`${path.length-1} ${path.length===2?"link":"links"} to the gateway. Each hop is a separate dependency.`:"The last home has no path to house 1. Add a return path with at least three houses or restore the cut.");
   }
   group("growth",i=>{n=[1,2,4,6,7][i];draw()},2);for(const id of ["cut","ring"])event(id,draw,"change");
   function quote(){
@@ -145,7 +145,7 @@ if(el("scaleMap")){
     const high=Math.max(...history,.1),last=history.at(-1);
     const trace=history.map((v,i)=>`${i?'L':'M'}${(14+510*i/days).toFixed(1)} ${(142-120*v/high).toFixed(1)}`).join("");
     el("curve").innerHTML=`<path d="M14 10V142H524" fill="none" stroke="white"/><path class="trace" d="${trace}"/>${stop<=days?`<path d="M${14+stop*510/days} 8v136" stroke="#ff856c" stroke-width="3" stroke-dasharray="4 4"/>`:""}`;
-    msg("stackStats",`${last.toFixed(3)} XP remaining · ${marks.length} daily marks`,`${[1,2,4,8][tier]} illustrative sealed jobs a day at 0.1 XP each until the stop. The plot covers days 0 through ${days}. Peak ${high===.1&&!marks.length?'0':high.toFixed(3)} XP.`);
+    msg("stackStats",`${last.toFixed(3)} XP remaining · ${marks.length} daily marks`,`${[1,2,4,8][tier]} illustrative sealed ${tier===0?"job":"jobs"} a day at 0.1 XP each until the stop. The plot covers days 0 through ${days}. Peak ${high===.1&&!marks.length?'0':high.toFixed(3)} XP.`);
     el("marks").textContent=marks.map(m=>`Day ${m.day} · ${m.xp.toFixed(1)} XP → ${leak(m.xp,days-m.day).toFixed(4)} XP remaining`).join("\n")||"No marks earned.";
   }
   const refreshDays=range("days",draw),refreshStop=range("stop",draw),choose=group("tier",i=>{tier=i;draw()});
@@ -160,7 +160,7 @@ if(el("layers")){
     current=i;
     const [before,after,witness]=checks("chainTests"),blocked=!before?0:!after?2:!witness?3:5;
     const why=["No baseline. The first reading is missing.","","The second reading is missing. A signed repair ticket cannot replace it.","This example requires a second check. It has not happened yet."];
-    const story=["The house-scale pattern begins at a local meter. The shop records 1.8 gal/min against a 0.0 closed-hours baseline.","Only the request for help crosses the link. A neighbor takes the job. No camera history travels with it.","After the repair, flow returns to 0.0 gal/min and stays there for five minutes.","A second neighbor checks the reading. The before and after records remain distinct and traceable.","The example meets its rule. A sealed claim could create an XP mark and a local CT mark. No sale occurred, so there is no EP."];
+    const story=["The house-scale pattern begins at a local meter. The shop records 1.8 gal/min against a 0.0 closed-hours baseline.","Only the request for help crosses the link. A neighbor takes the job. No camera history travels with it.","After the repair, flow returns to 0.0 gal/min and stays there for five minutes.","A second neighbor checks the reading. The before and after records remain distinct and traceable.","This repair passes for the observed interval. Check again after the next shift. A new inspection can earn its own XP, even if the reading stays at zero. No sale occurred, so there is no EP."];
     el("chainDiagram").innerHTML=titles.map((t,j)=>`<div class="${j===i?'now':''}">${j===blocked?'×':j<blocked&&j<=i?'✓':'·'} ${t}</div>`).join("");
     msg("layer",(i+1)+" / 5 · "+(i>=blocked?"Open at "+titles[blocked]:titles[i]),i>=blocked?why[blocked]:story[i]);
     el("prior").disabled=!i;el("advance").disabled=i===4;if(i===4)stop();

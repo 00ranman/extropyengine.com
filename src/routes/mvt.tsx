@@ -5,7 +5,7 @@ import { exercises } from "@/content/essays";
 export const Route = createFileRoute("/mvt")({ head: () => ({
     meta: [
       { title: "The Minimum Viable Test — Extropy Engine" },
-      { name: "description", content: "The smallest live test of the Extropy Engine: one need posted, one job done, one signed receipt both sides can check. The whole loop, smallest size." },
+      { name: "description", content: "Try a measured change, then check again. Find out what held and what the next inspection taught you." },
     ],
   }),
   component: Mvt });
@@ -22,6 +22,7 @@ function Mvt() {
         The goal is not to convince you. The goal is to give you a lens. If the lens works, you'll
         know. If it doesn't, discard it.
       </p>
+      <p>Write down the first result. Check again later, even when it passed. What did the next check tell you that the first one couldn’t?</p>
       {exercises.map((ex) => (
         <article key={ex.n} className="border border-primary/15 p-5">
           <div className="mb-2 text-[10px] tracking-[0.28em] text-primary uppercase">

@@ -67,6 +67,26 @@ function MathPage() {
         </li>
       </ul>
 
+      <section id="inspection" className="scroll-mt-24 space-y-3 border-l-2 border-primary pl-5">
+        <h2 className="font-display text-2xl text-fg">One gate, two kinds of work</h2>
+        <p>
+          The repair has to produce ten straight latches. Nine leaves it open. The inspection
+          asks how reliably the gate latched in that run. A documented 9/10 can answer that
+          question just as well as 10/10.
+        </p>
+        <p>
+          Each swing after the first retests the latch. Ten swings can support one inspection.
+          A new check next week can resolve fresh uncertainty even if the result stays 10/10.
+          The count is evidence. It takes a declared measure and a verified reduction to establish ΔS.
+        </p>
+        <p>
+          Each eligible contribution uses the same mint above. F discounts repeated work in the
+          same class. Copying a reading adds no new ΔS. Keep the earlier result and link the new one.
+          A later breakdown alone says nothing about whether the earlier test was honest.
+        </p>
+        <a href="/demo/run-a-claim/#inspection" className="text-primary underline">Try the inspection →</a>
+      </section>
+
       <h2 id="house" className="font-display scroll-mt-24 pt-4 text-2xl text-fg">
         This ticket
       </h2>

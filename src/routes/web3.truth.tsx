@@ -18,7 +18,7 @@ function Page() {
       <p>
         Here a claim is a vertex with parents and evidence. SignalFlow on your box proposes a
         proxy from prior closes of that class. You talk. You do not type the mint. Both edges can
-        refuse. A later mark is a new vertex. The lawn row stays. Physics constants were proxies
+        refuse. A later inspection adds a vertex. The old reading stays. Grass growing back is a reason to measure again. Evidence that the original photo was fake is a reason to contest the original claim. Physics constants were proxies
         too. They move when better data arrives. Same honesty.
       </p>
       <p>

@@ -16,6 +16,11 @@ function KeyPage() {
   return (
     <EssayLayout backTo="/" backLabel="Extropy Engine" kicker={symbolKey.kicker} title={symbolKey.title}>
       <SymbolKeyFull />
+      <p>
+        A new inspection can reduce uncertainty about a gate that still works. Count the
+        measured change in knowledge separately from the repair. F applies to repeat work.
+        {" "}<a href="/math#inspection" className="text-primary underline">See the gate example →</a>
+      </p>
     </EssayLayout>
   );
 }

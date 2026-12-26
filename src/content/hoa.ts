@@ -1,7 +1,7 @@
 export const hoaPage = {
   title: "Take the jobs. Keep the book.",
   kicker: "HOA takeover",
-  lead: "You're paying dues and still doing their jobs. That's the whole plot. So we run the jobs ourselves, on the Extropy Engine, on laptops in spare rooms. The site is the idea. The app is on GitHub. Clone it. Run it. Yard's not mowed — anybody wanna mow it? Mint XP. Write it on the neighborhood ledger. Reduce entropy. Everything gets done as a community. They become letterhead. Votes to dissolve come later if you want the stamp. Meantime we make them irrelevant.",
+  lead: "You're paying dues and still doing their jobs. That's the whole plot. So we run the jobs ourselves, on the Extropy Engine, on laptops in spare rooms. The site is the idea. The app is on GitHub. Clone it. Run it. Yard's not mowed — anybody wanna mow it? Measure the change and record it. Checking the yard again is work too. Reduce entropy. Everything gets done as a community. They become letterhead. Votes to dissolve come later if you want the stamp. Meantime we make them irrelevant.",
 } as const;
 
 export const hoaStory = [
@@ -15,11 +15,11 @@ export const hoaStory = [
   },
   {
     t: "Smart contracts instead of executives",
-    d: "You don't need a president with a mint key. If the common isn't mowed, post it. If someone mows it and neighbors sign it closed, it counts. If this, then that. A vending machine for a decision. No \"we'll look at it next quarter.\" No clerk losing the paper behind the copier. The gavel is an if-then.",
+    d: "You don't need a president with a mint key. If the common isn't mowed, post it. Measure the agreed cut and keep the result. Check it again even after a pass. If this, then that. A vending machine for a decision. No \"we'll look at it next quarter.\" No clerk losing the paper behind the copier. The gavel is an if-then.",
   },
   {
     t: "Community, not a fine mill",
-    d: "Hey — this yard's not mowed. Anybody wanna mow it? You mint XP. You contribute to the ledger. You reduce entropy. Garden MICRO. Lights MICRO. Mediation when two neighbors actually talk. Everything gets solved as a community building for the community.",
+    d: "Hey — this yard's not mowed. Anybody wanna mow it? Compare before and after. A verified improvement can earn XP. Garden MICRO. Lights MICRO. Mediation when two neighbors actually talk. Everything gets solved as a community building for the community.",
   },
   {
     t: "Make them irrelevant first",
@@ -28,12 +28,12 @@ export const hoaStory = [
 ] as const;
 
 export const hoaWrap = [
-  { hoa: "Common grass / landscape", engine: "Job. Somebody takes it. Neighbors sign it closed. XP." },
+  { hoa: "Common grass / landscape", engine: "Measure the cut. Check the grounds again next week." },
   { hoa: "Lights, gates, access", engine: "Dead bulb is a loop. Not a ticket from a Canyon." },
   { hoa: "Drainage / storm / freeze", engine: "Same loop. Evidence on the DAG." },
-  { hoa: "Trash / bulk / dumpster", engine: "Post it. Do it. Close it." },
+  { hoa: "Trash / bulk / dumpster", engine: "Check the pickup. Record what was left." },
   { hoa: "Community garden", engine: "A MICRO you can start this week without asking the truck." },
-  { hoa: "Neighbor dispute", engine: "Both sides sign off. Not a letter from management." },
+  { hoa: "Neighbor dispute", engine: "Keep the readings, both signatures and the next inspection." },
   { hoa: "Vendor / work order", engine: "A MICRO crew. If a neighbor can do it, the vendor theater dies of unemployment." },
   { hoa: "Board / executives", engine: "If-then rules the neighborhood votes in. No mint key." },
   { hoa: "Dues / liens / deed rules", engine: "Keep paying until the paper changes. Unpaid assessments can still lien the house." },
@@ -66,9 +66,9 @@ export const hoaFb = `You're paying dues and still doing their jobs. That's the 
 
 So we keep our own book.
 
-Yard's not mowed? Anybody wanna mow it? You do the work, neighbors sign it closed, it hits a ledger nobody in that office admins. That's XP. That's entropy going down. That's a community actually building for the community.
+Yard's not mowed? Anybody wanna mow it? Agree on the cut. Measure the grass before and after. Keep the readings and both signatures on a ledger nobody in that office admins. That's a community actually building for the community.
 
-The inspector is unemployed. The gavel is an if-then: if it got done and signed, it counts. No "next quarter." Smart contract. Not a person with a stamp.
+Check again next week. The grass grows back. Neighbors can earn XP for an inspection that resolves real uncertainty, even when the lawn still passes. A signature alone proves no change.
 
 The idea is here. The app is on GitHub — you clone it, you run it on a computer in the spare room. Not on a phone. Not on some company's server. A phone can connect to that computer. That is all the phone does.
 

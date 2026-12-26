@@ -25,7 +25,7 @@ function BuildPage() {
         Open source. Distributed ledger. You can already write a signed vertex. Two boxes,
         OPEN → DONE → CONFIRM, later BURN. That is a loop. The meters (XP, CT, the till spark)
         sit in the kernel. A grocery drawer is not ringing in the wild yet. The work of making
-        that drawer real is still work. Post it. Someone nearby does it. Both edges sign.
+        that drawer real is still work. Sign the measured result. Test again after a pass. Each new piece of work needs its own evidence.
       </p>
       <p>
         Clone:{" "}

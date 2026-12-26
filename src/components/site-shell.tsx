@@ -190,6 +190,22 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
       <div tabIndex={-1} id="main" className="relative z-10">
         {children}
+        {/^\/dollar\/?$/.test(pathname) && (
+          <aside aria-labelledby="next-inspection" className="mx-auto max-w-3xl border-t border-primary/20 px-6 py-10">
+            <h2 id="next-inspection" className="font-brand text-3xl font-bold text-fg">
+              Would you let the dog out next Sunday?
+            </h2>
+            <p className="my-4 leading-relaxed">
+              Last Sunday the gate latched ten times. Next Sunday I try it again. If it still
+              works, we know. If it misses, I just found the problem before the dog did.
+              Either way, that inspection can earn its own XP for what we learned.
+              You fixed one hinge. We keep every reading.
+            </p>
+            <a href="/demo/run-a-claim/#inspection" className="font-bold text-primary underline">
+              Try both outcomes
+            </a>
+          </aside>
+        )}
       </div>
 
       <footer className="no-print relative z-10 flex flex-wrap justify-between gap-3 border-t border-primary/12 px-[8vw] py-9 text-[11px] tracking-[0.12em] text-faint">

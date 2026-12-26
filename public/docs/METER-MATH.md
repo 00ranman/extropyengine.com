@@ -84,6 +84,10 @@ T_s = \exp(-\lambda \min(\Delta t, \Delta t_{\mathrm{cap}}))
 
 ---
 
+### Measuring the follow-up
+
+The gate passed yesterday. What happens today? Test again. On ten swings, nine clicks leave the ten-click repair open. A complete inspection can still resolve uncertainty about the gate today. A second 10/10 can do that too. Apply the mapper to what the inspection established for this interval. Count the physical fix once. A signature, another copy of the reading or the mere passage of time cannot create ΔS. F discounts repeated work in the same class. [Run the example](https://extropyengine.com/demo/run-a-claim/#inspection).
+
 ## 2. Mapper (constitution of ΔS)
 
 \[

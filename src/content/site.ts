@@ -591,8 +591,8 @@ export const engineViews = {
     lines: [
       "Need a ride, a grocery run, a thing done. Post it.",
       "Someone nearby takes it. They do the work. Maybe they brought the car you don’t have.",
-      "The return gets measured. A second reading lands on the same line, and the loop closes.",
-      "Uber, Lyft, DoorDash, Grubhub. One pile. Not the protocol. The second mark is the receipt.",
+      "Measure what came back against the agreed test. If a grocery bag is missing, record that. The delivery stays open.",
+      "Sign the reading. Finding the missing bag can be useful work in its own right. Check again when the driver comes back.",
     ],
   },
   house: {
@@ -600,8 +600,8 @@ export const engineViews = {
     kicker: "HomeFlow",
     lines: [
       "The household is a DFAO. Chores, IoT, the building. Thermodynamic measurement of the rooms you actually live in.",
-      "Same loop: post, do, confirm. Not a separate religion. Not “the errand app but indoor.”",
-      "Sensors can hang evidence. They do not mint. Mint still wants a closed loop.",
+      "Wipe the counter again. What had built up? What did the wipe remove? Checking whether it’s still clean is a separate question.",
+      "Sensors can supply evidence. The cleaning and the inspection each need a measurable result to earn XP.",
     ],
   },
   quests: {
@@ -610,7 +610,7 @@ export const engineViews = {
     lines: [
       "Default grain: two to five minutes. Decomposition at the edge, not a priesthood.",
       "Reward can escalate if it sits. Validation-neighborhoods take blind slices. Volunteer role, not a class of people.",
-      "Bigger work is a graph of small ones. Farming a 3-minute task is expensive because F exists.",
+      "A fresh inspection can be a quest. F discounts repeated work in the same class. Copying the last inspection adds no information.",
     ],
   },
   merchant: {
@@ -630,7 +630,7 @@ export const engineViews = {
 export const engineGame = {
   kicker: "The game",
   title: "It's just a UI for your life",
-  lead: "Picture what's on paper as a game that's going worldwide. You can log on through the internet you already have. That's not the only way, and it's not the correct way. Correct way: a cheap laptop, clone the repo, you're a node. Somebody else does the same thing. Nearby, you talk node to node — you don't even have to go through the internet. The internet is there so you can reach people who aren't next door. ZKPs talk to each other. That's the client. This website is not that network.",
+  lead: "Picture what's on paper as a game that's going worldwide. You can log on through the internet you already have. That's not the only way, and it's not the correct way. Correct way: a cheap laptop, clone the repo, you're a node. Somebody else does the same thing. Nearby, you talk node to node — you don't even have to go through the internet. The internet is there so you can reach people who aren't next door. The nodes exchange signatures today. Zero-knowledge proofs are part of the design. This website is not that network.",
   why: "This is a game. The world already runs on unintended consequences. No special risk here. You don't need the whole object. You need the part for your seat. Other people check it. Then more people talk. Then more people do it. Play it on the life you're already living.",
 } as const;
 
@@ -730,7 +730,7 @@ const P = "https://github.com/00ranman/extropy-engine/tree/main/packages";
 export const engineStack = {
   kicker: "The git",
   title: "One repo. That's the Engine.",
-  lead: "github.com/00ranman/extropy-engine. Faces on this page. SignalFlow packages the claim. The kernel mints. Same loop everywhere: post, do, confirm. Packages are skeletons. Contracts are the truth. Clone it.",
+  lead: "github.com/00ranman/extropy-engine. Faces on this page. SignalFlow packages the claim. The kernel mints. Agree on a test. Do the work. Measure it. Record the result. Check again. Packages are skeletons. Contracts are the truth. Clone it.",
   groups: [
     {
       heading: "Faces",
@@ -788,7 +788,7 @@ export const engineStack = {
 
 export const engineLoop = [
   { code: "OPEN", note: "Task posted. Vertex on the DAG with causal parents. Evidence can hang off it." },
-  { code: "CLOSED", note: "Agreement. XP mints. Leak starts. Burnable immediately." },
+  { code: "CLOSED", note: "The agreed test held for that interval. XP depends on verified ΔS and the mint rules. Later checks stay linked. A supported challenge can trigger a burn." },
   { code: "BURNED", note: "A later verdict on that vertex. Same machine as late mint, the other way. Ordinary remaining pile after a decade is dust. See the 0.99ⁿ note." },
 ] as const;
 
@@ -823,7 +823,7 @@ export const engineTokens = [
 export const engineMath = {
   kicker: "If you care about the math",
   title: "Most people never see this",
-  lead: "You post. Someone does it. You tap done. That is the product. The formula is for the people who want to know what the mint is claiming. Skip it if you came for a ride.",
+  lead: "A signature records who confirmed the reading. A claim needs a measured result. A later inspection can earn XP for reducing uncertainty, even when the answer stays the same. The original fix only counts once.",
   formula: "XP = R × F × ΔS × (w · E) × log(1/Tₛ)",
   floor:
     "Floor: XP ≥ ΔS / cₗ². Irreducible form — a compression of the mint above, same job as E = mc² next to the full energy-momentum relation. Not the theory. Not a new physics law. Glossary has the line.",
@@ -936,7 +936,7 @@ export const docsIndex = [
   {
     title: "Neighborhood MESO",
     href: "/hoa",
-    note: "HOA-shaped wrapper on the Engine. One command, you are a node. Jobs → confirm → XP.",
+    note: "HOA-shaped wrapper on the Engine. One command, you are a node. Jobs, measured outcomes and follow-up checks.",
   },
   {
     title: "Universal Times v4.2",

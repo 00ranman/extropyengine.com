@@ -445,6 +445,18 @@ export const faqSections: FaqSection[] = [
         ],
       },
       {
+        id: "inspection",
+        q: "Can the gate fail while the person testing it earns XP?",
+        a: "Yes. We agreed on ten straight latches. Nine means the repair stays open. If the inspector measures and documents a real gap in what we knew, that inspection can close and earn XP on its own evidence. The same applies when a fresh test confirms the gate still works. The first swing tests it. Each following swing tests it again. Ten readings can support one inspection.",
+        also: [{ label: "Worked example", href: "/math", hash: "inspection" }],
+      },
+      {
+        id: "maintenance",
+        q: "Do I get XP for wiping a clean counter again?",
+        a: "What changed? Cleaning can remove fresh buildup. Checking after a shift can settle whether the surface still meets the agreed standard. Each job needs its own measured reduction. Replaying yesterday’s reading adds nothing. Frequency of Decay (F) discounts repeats in the same action class. You can keep checking as long as the question matters.",
+        also: [{ label: "Inspection", href: "/glossary", hash: "inspection" }],
+      },
+      {
         id: "lookers",
         q: "So my neighbor says yeah and it prints? One validator?",
         a: "No. There is no validator class and no one-stamp close. A claim mints at close. Looking is a vertex. Different lookers can sign different parts — front strip, height, before/after, duration — three times, ten times, a year later. Weight stacks. A cartel of three houses puffing each other is a later burn, not a feature. SignalFlow proposes ΔS. You never type the number. Late lookers are the machine. One buddy on the porch is evidence, not a gavel.",

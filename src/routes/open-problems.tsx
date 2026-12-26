@@ -34,8 +34,9 @@ function OpenProblems() {
         <div className="text-[10px] tracking-[0.28em] text-primary uppercase">Current answer</div>
         <h2 className="font-display text-2xl tracking-[0.04em] text-fg">LocalFlow is the errand face</h2>
         <p>
-          Post it. Someone nearby does it. You confirm. That closes a loop. You do not type how
-          much a lawn is worth.
+          Agree on what counts. Measure the result and record it. A signature alone cannot close the
+          job. Check again after a pass. The hard question is how much new uncertainty that check
+          resolved, especially when the answer stayed the same.
         </p>
       </section>
       <section className="space-y-3 border border-primary/20 bg-primary/4 p-5">

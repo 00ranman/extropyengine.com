@@ -13,7 +13,7 @@ await page.route('**/*',async r=>{
 const requested=new URL(r.request().url());
 const file=path.resolve(root,"."+requested.pathname+(requested.pathname.endsWith("/")?"index.html":""));
 if(requested.origin!="http://localhost"||!file.startsWith(root+"/")||!fs.existsSync(file)){await r.abort();return}
-await r.fulfill({path:file,contentType:({mjs:"text/javascript",css:"text/css",html:"text/html",webp:"image/webp"})[file.split(".").pop()]})
+await r.fulfill({path:file,contentType:({js:"text/javascript",mjs:"text/javascript",css:"text/css",html:"text/html",webp:"image/webp"})[file.split(".").pop()]})
 });
 const visit=p=>page.goto("http://localhost/"+p+"/"),click=s=>page.locator(s).first().click(),expect=async(s,r)=>assert.match(await page.locator(s).first().innerText(),r,s);
 const routes=fs.readdirSync(root,{recursive:true}).filter(f=>f.endsWith("/index.html")&&/^(house|demo|extropy|coordination-protocol|entropy-reduction|randall-gossett)\//.test(f)).map(f=>f.slice(0,-11));
@@ -56,6 +56,52 @@ await visit("demo/sealed-reading");for(let i=0;i<6;i++)await click("#nightNext")
 await visit("demo/run-a-claim");await click("button[type=submit]");await expect("#verdict",/0.0945 XP/);await click("[name=sale]");await expect("#verdict",/held: 0/);
 for(const id of ["empty","flat","self"]){await click("#"+id);await expect("#verdict",/Refused/)}
 await visit("demo/run-a-pocket");await click("[data-action=assign]");await click("[data-action=done]");assert.equal(await page.locator('[data-action=pass]').count(),5);await click("[data-action=pass]");await click("#end");await expect("#dayCount",/90 of 90 · 1 sealed/);
+// Gate history is cumulative. A clean run always permits another inspection.
+await visit("demo/run-a-claim");
+await click("#nine");await expect("#inspectionResult",/Needs repair/);await expect("#visits",/0\.004 inspection XP/);
+await click("#ten");await click("#ten");await expect("#inspectionResult",/Still passes/);
+await click("#copyReading");await expect("#inspectionResult",/adds 0 XP/);
+assert.equal(await page.locator("#visits li").count(),3);
+await click("#nine");await expect("#inspectionResult",/Reopen/);
+await click("#resetVisits");assert.equal(await page.locator("#visits li").count(),0);
+
+await visit("demo/run-a-pocket");
+await click("[data-action=assign]");await click("[data-action=done]");
+assert.equal(await page.locator("#inspector option").count(),5);
+assert.equal(await page.locator("#checker option").count(),4);
+await click("#nine");await expect("#dayCount",/0 sealed/);await expect("#stacks",/Gate inspection · 9\/10/);
+assert.ok(await page.locator("#ten").isDisabled());
+await click("#visitDay");await click("[data-action=done]");await click("#ten");
+await expect("#dayCount",/1 sealed/);
+await click("#visitDay");await click("#ten");await expect("#inspectionResult",/Still passes/);
+await click("#visitDay");await click("#nine");await expect("#board",/needs attention/);
+await expect("#dayCount",/1 sealed .*4 separate inspection marks/);
+await click("#copyReading");assert.equal(await page.locator("#visits li").count(),4);
+await click("#reset");assert.equal(await page.locator("#visits li").count(),0);
+console.log("Verified separate inspection credit, a later pass, reopening, replay rejection and reset");
+
+for (const route of ["","about/","how-it-runs/","dollar/","pockets/","faq/","math/","key/","glossary/","open-problems/","start/"]){
+  const html=fs.readFileSync(path.join(root,route,"index.html"),"utf8");
+  assert.doesNotMatch(html,/both sides tap done|you tap done|You confirm\. That closes a loop|Confirmation closes the loop/i,route);
+}
+await page.goto("http://localhost/");
+const gate=page.locator(".ee-paper");
+for(const [action,result] of [
+  ["Test the gate 10 times",/Open · 9\/10/i],
+  ["Adjust the latch and retest",/Verified · 10\/10/i],
+  ["Check again next week",/Still ten/],
+  ["Try it after a storm",/Reopened · 9\/10/i],
+  ["Adjust the latch and retest",/Verified · 10\/10/i]
+]){
+  await gate.getByRole("button",{name:action,exact:true}).click();
+  await gate.locator("[role=status]").filter({hasText:result}).waitFor({state:"visible"});
+}
+await gate.locator("summary").click();
+await expect(".ee-paper details",/After a storm/);
+await gate.getByRole("button",{name:"Reset",exact:true}).click();
+await expect(".ee-paper",/Awaiting check/i);
+console.log("Verified the homepage gate after pass, storm, recovery and reset");
+
 console.log("Rendered",routes.length,"pages at 3 sizes, tested all 9 panels, parts/CSV, guides and demos",errors);assert.deepEqual(errors,[]);
 }finally{await browser.close()}
 })().catch(e=>{console.error(e.stack);process.exitCode=1})

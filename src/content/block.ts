@@ -39,7 +39,7 @@ export const stops: readonly Stop[] = [
       "Now we’re measuring the thing the dog’s going to test the second a squirrel shows up.",
     ],
     evidence:
-      "You try it ten times. Nine clicks. On the tenth you have to lift the gate half an inch with your foot.",
+      "Swing one tests it. The next nine test it again. Nine clicks total. On the tenth swing you have to lift the gate half an inch with your foot.",
     check: "What goes in the record?",
     calls: ["Closed. I replaced the hinge.", "Open. Nine out of ten."],
     result: [
@@ -49,8 +49,8 @@ export const stops: readonly Stop[] = [
     status: "Open · 9/10",
     record: "I replaced the hinge. You checked it. The tenth swing needed a foot.",
     lesson:
-      "I adjust the latch. You get ten straight clicks. Now we can close it, and the nine stays in the record so the next guy knows what we already tried. That’s what I mean by measurement.",
-    more: ["See how the math handles a bad estimate", "/math"],
+      "You caught the miss. That inspection can earn XP while my repair stays open. I adjust the latch and you get ten clicks. The fix passes today. Try it next week. Keep all three readings.",
+    more: ["See how a check can earn XP", "/demo/run-a-claim/#inspection"],
   },
   {
     id: "money",
@@ -80,7 +80,7 @@ export const stops: readonly Stop[] = [
     record:
       "The dispatcher changed the pickup list. I checked two batches of ten. All twenty orders arrived.",
     lesson:
-      "I’ve got receipts for the gas we burned. Where’s hers for the four trips we didn’t make? That’s the missing record I’m building. Verified work earns standing. You can’t buy it.",
+      "I’ve got receipts for the gas we burned. Where’s hers for the four trips we didn’t make? Check the next ten orders, too. Give the dispatcher credit for the change and keep the new check on its own record.",
     more: ["See what standing could do at a register", "/till-spark"],
   },
   {
@@ -110,7 +110,7 @@ export const stops: readonly Stop[] = [
     status: "Reopened · Cold start failed",
     record: "Battery replaced. Warm start passed. I checked it cold the next morning. It failed.",
     lesson:
-      "An AI can write up a claim. If it gets to verify the job by rereading its own write-up, we’ve invented a very expensive way to agree with ourselves.",
+      "An AI can write up a claim. If it verifies the job by rereading its own write-up, we’ve invented a very expensive way to agree with ourselves. Try the next cold morning, even after a pass.",
     more: ["See who can sign a claim in the protocol", "/web3/loop"],
   },
   {
@@ -140,7 +140,7 @@ export const stops: readonly Stop[] = [
     status: "Open · Bend still dark",
     record: "Six fixtures installed. Two neighbors walked the route at night. The bend still needs light.",
     lesson:
-      "We can vote on where to spend the money. We can’t outvote a tree. That’s the line I draw between setting a rule and checking the result.",
+      "We can vote on where to spend the money. We can’t outvote a tree. Walk it again after the fix, then again when the tree leafs out.",
     more: ["Try the neighborhood association example", "/hoa"],
   },
 ];

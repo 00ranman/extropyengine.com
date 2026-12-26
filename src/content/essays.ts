@@ -346,7 +346,7 @@ export const glossarySections: { heading: string; entries: GlossaryEntry[] }[] =
       },
       {
         term: "LocalFlow",
-        def: "The errand face. Rides, food, groceries, the car you don’t have — Uber, Lyft, DoorDash, Grubhub in one pile. Confirmation is the receipt. Not the protocol. Not the Engine. Remaining constraint is subscriber density in a zone.",
+        def: "The errand face. Rides, food, groceries, the car you don’t have — Uber, Lyft, DoorDash, Grubhub in one pile. Confirmation records the reading. The job must meet its agreed test. A later check can be work in its own right. Remaining constraint is subscriber density in a zone.",
       },
       {
         term: "Own lawn",
@@ -437,7 +437,7 @@ export const glossarySections: { heading: string; entries: GlossaryEntry[] }[] =
       },
       {
         term: "DFAO",
-        def: "Decentralized Fractal Autonomous Organization. Not “feedback-aware.” A DFAO at one scale is made of DFAOs at the scale below. Same loop (post, do, confirm). Scale labels — NANO, MICRO, MESO, MACRO, PLANETARY — are suggested rule sets, not membership caps. Seven is not a law.",
+        def: "Decentralized Fractal Autonomous Organization. Not “feedback-aware.” A DFAO at one scale is made of DFAOs at the scale below. Agree, act, measure and check again at each scale. Scale labels — NANO, MICRO, MESO, MACRO, PLANETARY — are suggested rule sets, not membership caps. Seven is not a law.",
       },
     ],
   },
@@ -571,6 +571,11 @@ export const glossarySections: { heading: string; entries: GlossaryEntry[] }[] =
         def: "Diminishing returns for repeating this action class. 1.0 the first time. F is not falsifiability. Falsifiability is script-ℱ.",
       },
       {
+        term: "Inspection and reinspection",
+        id: "inspection",
+        def: "A repair changes a thing. A check can change what we know about it. Test again after a pass or a miss. Keep the time, conditions and evidence for each result. An inspection can earn its own XP for verified uncertainty reduction. Reusing the same reading earns nothing new.",
+      },
+      {
         term: "ℱ — Falsifiability",
         id: "script-f",
         def: "Script-F. A claim that can fail in the open. Lose-conditions. Never write Latin F for this — Latin F is Frequency of Decay in the mint.",
@@ -682,7 +687,7 @@ export const openProblems: Problem[] = [
     section: "Validation",
     hardness: "ACTIVE",
     title: "Adoption Density, Not Validator Priesthood",
-    body: "“Who validates the first validators?” overstates the problem. LocalFlow is the errand face: rides, food, the car you don’t have. Confirmation closes the loop. SignalFlow is how the ΔS gets proposed — assistant + PSLL + evidence, not a self-score. Remaining constraint is density: enough people in the same zone to pick the work up. Unsolved: how thin a local graph can get before neglected-work escalation is not enough.",
+    body: "“Who validates the first validators?” overstates the problem. LocalFlow is the errand face: rides, food, the car you don’t have. Confirmation signs the result. Closing the job requires evidence that it met the test. SignalFlow is how the ΔS gets proposed — assistant + PSLL + evidence, not a self-score. Remaining constraint is density: enough people in the same zone to pick the work up. Unsolved: how thin a local graph can get before neglected-work escalation is not enough.",
   },
   {
     section: "Validation",

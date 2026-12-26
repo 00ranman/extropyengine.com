@@ -11,13 +11,13 @@ export const Route = createFileRoute("/how-it-runs")({
       {
         name: "description",
         content:
-          "How the Extropy Engine runs: a need is posted, the work gets done, both sides sign, and the closed loop becomes a public record. Step by step.",
+          "Agree on a test, measure the result and check it again over time. See how repairs and inspections can each earn XP.",
       },
       { property: "og:title", content: "How It Runs — Extropy Engine" },
       {
         property: "og:description",
         content:
-          "Post a need, do the work, both sides tap done. The closed loop is the receipt, and standing is minted only on loops that came back.",
+          "A gate can fail its test and the inspection can still succeed. See how the Extropy Engine records both jobs and what happens at the next check.",
       },
     ],
   }),

@@ -23,7 +23,7 @@ export type PocketSection = {
 export const pocketWhat: PocketSection = {
   heading: "What a pocket is",
   paragraphs: [
-    "A pocket (the spec calls it a node) is a handful of people where you live who pick real problems, fix them, and keep a shared record that proves it: what the problem was, what fixed meant, who did it, who checked it. Fixed, verified, written down. The record is what makes the next fix easier to organize, because people can see who shows up and what got done.",
+    "The people who share the problem are your pocket. You might run several nodes inside it. Link up with other pockets and your whole group can act as a node in that larger network.",
     "A pocket runs itself. It sets its own rules, keeps its own record, and links up with other pockets when it feels like it. Nobody approves a pocket, nobody franchises it, nobody takes a cut of it. If this spreads, it spreads because people copied it, not because anybody got recruited.",
     "Everything a pocket needs is free: the spec, the record format, all of it, right here at extropyengine.com. Nobody pays a toll to start, and nobody ever has to. You do not need an account or the right politics. You need a problem and a few people.",
   ],
@@ -60,7 +60,7 @@ export const pocketStart: PocketSection = {
   heading: "Start yours",
   paragraphs: [
     "Start with the thing that makes you go, “Why the hell do we still do it this way?” If two trucks keep getting sent for the same part, the two drivers and the person sending them are already your pocket. Change one thing. Agree up front on how you’ll tell if it helped, have somebody else check the next ten orders and keep the result even if you just invented a more complicated way to waste gas.",
-    "When your first loop is closed, say so through the Connect links and your pocket goes on this page. Getting listed is not approval. It is just the record that it happened, which is the entire idea.",
+    "Set the next check while the first result is fresh. Another ten orders tell you whether the fix held. Write down who checked, when and what they learned. A useful inspection can earn its own XP even when it finds the problem came back.",
     "If you want to fund the work of writing and maintaining the spec, supporters put in a dollar a month on The Dollar page. Start the pocket either way.",
   ],
 };
