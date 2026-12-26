@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { GuideLinks } from "@/components/field-guides";
 import { EssayLayout } from "@/components/essay-layout";
 import {
   pocketListEmpty,
@@ -94,6 +95,7 @@ function PocketsPage() {
           The Dollar
         </Link>
       </div>
+      <GuideLinks />
     </EssayLayout>
   );
 }

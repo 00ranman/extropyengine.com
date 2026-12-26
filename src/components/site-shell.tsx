@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { primaryNav, site, type NavItem } from "@/content/site";
+import { primaryNav, site, socials, type NavItem } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 function isHashLink(href: string) {
@@ -210,6 +210,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
         <div className="lowercase">{site.tagline.toLowerCase()}</div>
+        <nav aria-label="Explore" className="flex w-full flex-wrap gap-x-6 gap-y-3 pt-3 text-sm tracking-normal text-primary">
+          <Link to="/dollar">The dollar</Link>
+          <Link to="/music">Music</Link>
+          <a href="/house/">Field guides</a>
+          <a href="/demo/">Demos</a>
+        </nav>
+        <nav aria-label="Profiles" className="flex w-full flex-wrap gap-x-5 gap-y-3 pt-2 text-sm tracking-normal text-dim">
+          {socials.map(({ href, label }) => (
+            <a href={href} key={href} className="hover:text-primary hover:underline">{label}</a>
+          ))}
+        </nav>
       </footer>
     </div>
   );
@@ -274,7 +285,7 @@ function DropPanel({ item, onPick }: { item: Extract<NavItem, { groups: unknown 
 }
 
 // End of Dec 23 in Chicago. The organizer lists the round date without an hour.
-const hideVoteAt = Date.parse("2026-12-24T00:00:00-06:00");
+const hideVoteAt = Date.parse("2026-12-31T00:00:00-06:00");
 function VoteBanner() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -295,9 +306,9 @@ function VoteBanner() {
   return (
     <a className="ee-sidequest no-print" href="https://unstoppable-project.org/2026/randall-997d">
       <span>
-        <b>Side quest</b> Unstoppable Project · Top 20 round ends Dec 23
+        <b>Side quest</b> Unstoppable Project · Currently 3rd in his group
       </span>
-      <strong>Cast a free vote for Randall</strong>
+      <strong>Top 15 voting ends December 30, 2026. Vote free →</strong>
     </a>
   );
 }
@@ -319,7 +330,7 @@ function NavItem({
       </Link>
     );
   }
-  if (href.endsWith(".pdf"))
+  if (href.endsWith(".pdf") || href === "/demo/" || href === "/house/")
     return (
       <a href={href} className={className}>
         {children}

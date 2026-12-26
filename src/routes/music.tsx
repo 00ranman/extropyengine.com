@@ -30,6 +30,9 @@ function MusicPage() {
       <h1 className="sr-only">Lladnaros: Systems Theory as Music</h1>
       <AlbumFeature />
       <MusicSection />
+      <p className="mx-auto max-w-2xl px-6 py-10 text-center text-lg">
+        <a href="/dollar" className="text-primary underline underline-offset-4">The music funds the work</a>
+      </p>
     </SiteShell>
   );
 }

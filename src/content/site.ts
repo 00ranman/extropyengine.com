@@ -31,7 +31,9 @@ export const primaryNav: readonly NavItem[] = [
       {
         title: "Try it yourself",
         links: [
-          { label: "Try the demo", href: "/mvt" },
+          { label: "Interactive demos", href: "/demo/" },
+          { label: "House and field guides", href: "/house/" },
+          { label: "Try the till", href: "/mvt" },
           { label: "Homeowners associations", href: "/hoa" },
           { label: "Clone a node", href: "/web3/node" },
           { label: "Web3", href: "/web3" },

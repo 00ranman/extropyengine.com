@@ -88,7 +88,7 @@ export function LandingHero() {
         <div>
           <p className="ee-eyebrow">Extropy Engine · Open protocol</p>
           <h1>
-            The hinge got a receipt. <span>You didn’t.</span>
+            Somebody did the work. <span>Nobody wrote it down.</span>
           </h1>
           <p>
             You spend Saturday fixing my gate for free. I can prove where I bought the hinge, what I paid for
@@ -99,10 +99,11 @@ export function LandingHero() {
             somebody else checks it, and that’s how you earn standing.
           </p>
           <div className="ee-actions">
-            <a className="ee-hot" href="/start">
-              Try the map <ArrowRight aria-hidden />
+            <a className="ee-hot" href="#loop">
+              How it works <ArrowRight aria-hidden />
             </a>
-            <a href="#pocket">Start a pocket</a>
+            <a href="/start">Start a pocket</a>
+            <a href="/dollar">Fund the test</a>
           </div>
           <small>Free to try. No account. No credit card.</small>
         </div>

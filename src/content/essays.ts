@@ -519,11 +519,11 @@ export const glossarySections: { heading: string; entries: GlossaryEntry[] }[] =
   {
     heading: "The Eight Canonical Domains",
     entries: [
-      { term: "Physical", def: "Thermodynamic ΔS. Measured in J/K and normalized." },
+      { term: "Thermodynamic", def: "Thermodynamic ΔS. Measured in J/K and normalized." },
       { term: "Informational", def: "Shannon entropy reduction. Measured in bits." },
       {
-        term: "Biological",
-        def: "Reduction in disorder within living systems (homeostasis, repair, niche construction).",
+        term: "Temporal",
+        def: "Measured reduction in delay or wasted time within the declared boundary.",
       },
       {
         term: "Cognitive",
@@ -538,7 +538,7 @@ export const glossarySections: { heading: string; entries: GlossaryEntry[] }[] =
         def: "Reduction of allocative waste. Measured by verifiable efficiency gains across exchanges.",
       },
       {
-        term: "Computational",
+        term: "Code",
         def: "Reduction in algorithmic disorder (compression, optimization, proof). Measured in normalized units.",
       },
       {

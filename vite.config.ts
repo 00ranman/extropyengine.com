@@ -153,6 +153,8 @@ export default defineConfig(({ command, mode }) => {
             prerender: {
               enabled: true,
               crawlLinks: true,
+              // These are standalone documents. The fieldwork generator writes them after prerendering.
+              filter: ({ path }) => !/^\/(house|demo|coordination-protocol|entropy-reduction|extropy|randall-gossett)(\/|$)/.test(path),
               autoStaticPathsDiscovery: true,
               failOnError: true,
             },

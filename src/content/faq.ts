@@ -378,8 +378,8 @@ export const faqSections: FaqSection[] = [
     items: [
       {
         id: "milk",
-        q: "If I don’t have enough EP, can I still buy milk with cash?",
-        a: "Yes. You are still spending dollars. EP = XP · L + λ · L. The rest rings in cash. The fridge does not lock.",
+        q: "If the discount is too small, can I still buy milk with cash?",
+        a: "Yes. You are still spending dollars. EP = XP · L + λ · L. EP is born and burned in the sale. The rest rings in cash. The fridge does not lock.",
         also: [{ label: "Emergent Product", href: "/glossary", hash: "emergent-product" }],
       },
       {

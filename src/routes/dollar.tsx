@@ -5,6 +5,7 @@ import { SiteShell } from "@/components/site-shell";
 import { Btn } from "@/components/ui-bits";
 import {
   dollarCheckout,
+  skipBusinessUrl,
   dollarLinks,
   dollarPage as page,
   dollarReports,
@@ -335,6 +336,12 @@ function DollarPage() {
               </div>
             ))}
           </details>
+        </Section>
+        <Section id="skip" title="Ways to help that cost you nothing">
+          <p>If you run a small business, take a look at Skip. This is my referral link. Eligible referrals can earn me credit or a cash commission.</p>
+          <a href={skipBusinessUrl} rel="sponsored" className="mt-4 inline-flex min-h-11 items-center bg-primary px-5 py-3 font-bold text-ink">
+            Sign up for Skip
+          </a>
         </Section>
         <Checkout />
       </article>
