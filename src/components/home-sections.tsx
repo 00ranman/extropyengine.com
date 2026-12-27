@@ -839,7 +839,8 @@ docker compose up --build -d
             Decentralized Fractal Autonomous Organization
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            Same loop at every size: post, do, confirm. NANO is one person. MICRO is a team. MESO a
+            At every size, run the agreed test. Record what happened. Check again after a pass.
+            NANO is one person. MICRO is a team. MESO a
             community. MACRO a city. PLANETARY the mesh. Those are labels for a suggested rule set,
             not a headcount cap. Eight people is still a team. Nest when you grow a second crew.
           </p>

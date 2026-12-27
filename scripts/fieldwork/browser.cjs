@@ -86,7 +86,7 @@ console.log("Verified separate inspection credit, a later pass, reopening, repla
 for (const route of ["","about/","how-it-runs/","dollar/","pockets/","faq/","math/","key/","glossary/","open-problems/","start/"]){
   const html=fs.readFileSync(path.join(root,route,"index.html"),"utf8");
   if(route==="dollar/")assert.match(html,/Would you let the dog out next Sunday/);
-  assert.doesNotMatch(html,/both sides tap done|you tap done|You confirm\. That closes a loop|Confirmation closes the loop/i,route);
+  assert.doesNotMatch(html,/post, do, confirm|both sides tap done|you tap done|You confirm\. That closes a loop|Confirmation closes the loop/i,route);
 }
 await page.goto("http://localhost/");
 await page.waitForLoadState("networkidle");

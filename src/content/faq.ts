@@ -362,7 +362,7 @@ export const faqSections: FaqSection[] = [
       {
         id: "seven",
         q: "DFAO means max seven people, right?",
-        a: "No. Decentralized Fractal Autonomous Organization. Scale labels (NANO → PLANETARY) are suggested rule sets, not membership caps. Seven was a shorthand that leaked as a law. It is not. Same loop at every scale: post, do, confirm. Votes rewrite the room they are cast in. Only PLANETARY hits everybody, and that is supposed to be hard.",
+        a: "No. Decentralized Fractal Autonomous Organization. Scale labels (NANO → PLANETARY) are suggested rule sets, not membership caps. Seven was a shorthand that leaked as a law. It is not. At every scale, do the work, measure the result and test it again. A check can earn its own XP for what it establishes. Votes rewrite the room they are cast in. Only PLANETARY hits everybody, and that is supposed to be hard.",
         also: [{ label: "DFAO", href: "/dfao" }],
       },
       {

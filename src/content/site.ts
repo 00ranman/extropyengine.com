@@ -586,13 +586,14 @@ export type AppStatus = "live" | "dev" | "concept";
 
 export const engineViews = {
   consumer: {
-    title: "What a person sees",
+    title: "How a delivery should work",
     kicker: "LocalFlow",
     lines: [
       "Need a ride, a grocery run, a thing done. Post it.",
       "Someone nearby takes it. They do the work. Maybe they brought the car you don’t have.",
       "Measure what came back against the agreed test. If a grocery bag is missing, record that. The delivery stays open.",
-      "Sign the reading. Finding the missing bag can be useful work in its own right. Check again when the driver comes back.",
+      "Sign the reading. Finding the missing bag can be useful work in its own right. Check again when the driver comes back. Count the next delivery too, even if this one came in right.",
+      "The prototype can still use an estimate when you confirm a delivery. That entry alone can’t tell you whether anyone counted the bags.",
     ],
   },
   house: {
@@ -735,7 +736,7 @@ export const engineStack = {
     {
       heading: "Faces",
       items: [
-        { name: "LocalFlow", d: "Errands. Rides, groceries, the car you don’t have. Matchmaking. Silent DAG emission.", href: `${P}/localflow` },
+        { name: "LocalFlow", d: "Rides and errands. The prototype can record a provisional estimate on confirmation. A verified delivery needs a measured result.", href: `${P}/localflow` },
         { name: "HomeFlow", d: "Household / building. IoT, chores, rooms. Neighborhood app is the MESO board.", href: `${P}/homeflow` },
         { name: "Quest market", d: "2–5 minute grain. Escalation if it sits.", href: `${P}/quest-market` },
         { name: "Merchant till", d: "Strip mall. Cash still rings. EP dies in the sale.", href: `${P}/two-till-demo` },
