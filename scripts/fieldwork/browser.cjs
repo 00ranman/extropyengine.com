@@ -69,7 +69,7 @@ await visit("demo/run-a-pocket");
 await click("[data-action=assign]");await click("[data-action=done]");
 assert.equal(await page.locator("#inspector option").count(),5);
 assert.equal(await page.locator("#checker option").count(),4);
-await click("#nine");await expect("#dayCount",/0 sealed/);await expect("#stacks",/Gate inspection · 9\/10/);
+await click("#nine");await expect("#dayCount",/0 sealed jobs on file .*1 separate inspection mark$/);await expect("#stacks",/Gate inspection · 9\/10/);
 assert.ok(await page.locator("#ten").isDisabled());
 await click("#visitDay");await click("[data-action=done]");await click("#ten");
 await expect("#dayCount",/1 sealed/);

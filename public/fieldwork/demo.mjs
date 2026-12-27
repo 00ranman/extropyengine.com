@@ -90,7 +90,7 @@ if(el("board")){
   });
   function paint(){
     const gate=board[0],done=board.filter(j=>j.done&&!j.sealed).length, sealed=board.filter(j=>j.sealed).length;
-    el("dayCount").textContent=`Day ${day} of 90 · ${sealed} sealed · ${done} done but unverified · ${inspectionsByDay.length} separate inspection marks`;
+    el("dayCount").textContent=`Day ${day} of 90 · ${sealed} sealed ${sealed===1?"job":"jobs"} on file · ${done} done but unverified · ${inspectionsByDay.length} separate inspection ${inspectionsByDay.length===1?"mark":"marks"}`;
     ["day","week","end"].forEach(id=>el(id).disabled=day===90);
     el("inspection").hidden=!gate.done&&!gate.sealed&&!gate.failed;
     if(!el("inspection").hidden){
