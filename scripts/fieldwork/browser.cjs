@@ -128,6 +128,23 @@ for(const [slug,label,title] of [
 }
 console.log("Verified five Web3 articles from the overview and by direct link");
 
+for (const width of [390,1440]) {
+  await page.setViewportSize({width,height:880});
+  for (const [slug,destination,heading] of [
+    ["loop","/demo/run-a-claim/#inspection","Did it latch this time?"],
+    ["truth","/math/#inspection","One gate, two kinds of work"]
+  ]) {
+    await visit("web3/"+slug);
+    await page.waitForLoadState("networkidle");
+    const action=page.locator('a[href="'+destination+'"]');
+    assert.ok(await action.evaluate(a=>a.getClientRects().length===1 && a.getBoundingClientRect().height>=44),slug+" target");
+    await action.click();
+    await page.locator("#inspection").getByRole("heading",{name:heading,exact:true}).waitFor({state:"visible"});
+    assert.equal(new URL(page.url()).hash,"#inspection");
+  }
+}
+console.log("Verified inspection links from Loop and Truth on phone and desktop");
+
 console.log("Rendered",routes.length,"pages at 3 sizes, tested all 9 panels, parts/CSV, guides and demos",errors);assert.deepEqual(errors,[]);
 }finally{await browser.close()}
 })().catch(e=>{console.error(e.stack);process.exitCode=1})

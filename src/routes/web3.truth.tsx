@@ -23,8 +23,10 @@ function Page() {
       <p>
         Grass grows back. Go measure it again. Finding that the lawn still meets the standard
         can be useful work too. A fresh inspection can earn XP for reducing uncertainty.
-        Evidence that the original photo was fake is a reason to contest the original claim.{" "}
-        <a href="/math#inspection" className="text-primary underline">See how the two jobs are measured.</a>
+        Evidence that the original photo was fake is a reason to contest the original claim.
+      </p>
+      <p>
+        <a href="/math/#inspection" className="inline-flex min-h-[44px] max-w-full items-center font-semibold text-primary underline underline-offset-4">See how the two jobs are measured.</a>
       </p>
       <p>
         Physics constants were proxies too. They move when better data arrives. Same honesty.

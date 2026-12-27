@@ -32,8 +32,10 @@ function Page() {
       <p>
         The gate passes today. Test it again tomorrow. A new inspection can earn XP for reducing
         uncertainty whether the gate holds or fails. Link each reading to the earlier work.
-        A later failure can reopen the repair without erasing yesterday’s pass.{" "}
-        <a href="/demo/run-a-claim/#inspection" className="text-primary underline">Run both checks.</a>
+        A later failure can reopen the repair without erasing yesterday’s pass.
+      </p>
+      <p>
+        <a href="/demo/run-a-claim/#inspection" className="inline-flex min-h-[44px] max-w-full items-center font-semibold text-primary underline underline-offset-4">Run both checks.</a>
       </p>
       <p>
         Meters sit on top of this wire. They do not become a coin because two boxes talked.{" "}
