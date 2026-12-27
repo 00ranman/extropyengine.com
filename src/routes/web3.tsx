@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { EssayLayout } from "@/components/essay-layout";
 
 export const Route = createFileRoute("/web3")({
@@ -16,6 +16,9 @@ export const Route = createFileRoute("/web3")({
 });
 
 function Web3Hub() {
+  // /web3 is both the overview and the parent of the five article routes.
+  const article = useRouterState({ select: (state) => /^\/web3\/[^/]/.test(state.location.pathname) });
+  if (article) return <Outlet />;
   return (
     <EssayLayout backTo="/" backLabel="Extropy Engine" kicker="Web3" title="The thing they advertised">
       <p>
@@ -26,8 +29,10 @@ function Web3Hub() {
         stupid. That is why it failed.
       </p>
       <p>
-        This is that sentence with a different atom. The unit is a signed loop. Two boxes.
-        Countersign. A later vertex can burn it. Standing does not leave your hand. No gas. Ethereum
+        The unit is a signed loop. Two boxes sign what the test showed. The reading tells you
+        what held then. Test it again to find out what still holds. An inspection can earn its
+        own XP for what it establishes. A signature alone earns nothing.
+        Standing does not leave your hand. No gas. Ethereum
         can stay a toy for people who want a bag. It does not get to be the measuring stick.
       </p>
       <p>

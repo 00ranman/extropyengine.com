@@ -107,6 +107,27 @@ await gate.getByRole("button",{name:"Reset",exact:true}).click();
 await expect(".ee-paper",/Awaiting check/i);
 console.log("Verified the homepage gate after pass, storm, recovery and reset");
 
+// A matching URL alone is insufficient. Each article has to replace the hub on screen.
+for(const [slug,label,title] of [
+  ["node","Clone a node","Two boxes today"],
+  ["loop","The loop","Not a mempool"],
+  ["identity","Identity","Key on the box"],
+  ["governance","Governance","Voice is not a wallet"],
+  ["truth","Truth engine","Append, don’t overwrite"]
+]){
+  const article=page.getByRole("heading",{level:1,name:title,exact:true});
+  const html=fs.readFileSync(path.join(root,"web3",slug,"index.html"),"utf8");
+  assert.ok(html.includes(title)&&!html.includes("The thing they advertised"),slug+" static HTML");
+  await visit("web3");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("link",{name:label,exact:true}).first().click();
+  await article.waitFor({state:"visible"});
+  assert.equal(new URL(page.url()).pathname.replace(/\/$/,""),"/web3/"+slug);
+  await visit("web3/"+slug);
+  await article.waitFor({state:"visible"});
+}
+console.log("Verified five Web3 articles from the overview and by direct link");
+
 console.log("Rendered",routes.length,"pages at 3 sizes, tested all 9 panels, parts/CSV, guides and demos",errors);assert.deepEqual(errors,[]);
 }finally{await browser.close()}
 })().catch(e=>{console.error(e.stack);process.exitCode=1})

@@ -18,8 +18,16 @@ function Page() {
       <p>
         Here a claim is a vertex with parents and evidence. SignalFlow on your box proposes a
         proxy from prior closes of that class. You talk. You do not type the mint. Both edges can
-        refuse. A later inspection adds a vertex. The old reading stays. Grass growing back is a reason to measure again. Evidence that the original photo was fake is a reason to contest the original claim. Physics constants were proxies
-        too. They move when better data arrives. Same honesty.
+        refuse. A later inspection adds a vertex. The old reading stays.
+      </p>
+      <p>
+        Grass grows back. Go measure it again. Finding that the lawn still meets the standard
+        can be useful work too. A fresh inspection can earn XP for reducing uncertainty.
+        Evidence that the original photo was fake is a reason to contest the original claim.{" "}
+        <a href="/math#inspection" className="text-primary underline">See how the two jobs are measured.</a>
+      </p>
+      <p>
+        Physics constants were proxies too. They move when better data arrives. Same honesty.
       </p>
       <p>
         The attack that the packager is “just a tribe” misses the unit. The mint does not score the
