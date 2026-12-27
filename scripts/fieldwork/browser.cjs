@@ -15,7 +15,7 @@ const file=path.resolve(root,"."+requested.pathname+(requested.pathname.endsWith
 if(requested.origin!="http://localhost"||!file.startsWith(root+"/")||!fs.existsSync(file)){await r.abort();return}
 await r.fulfill({path:file,contentType:({js:"text/javascript",mjs:"text/javascript",css:"text/css",html:"text/html",webp:"image/webp"})[file.split(".").pop()]})
 });
-const visit=p=>page.goto("http://localhost/"+p+"/"),click=s=>page.locator(s).first().click(),expect=async(s,r)=>assert.match(await page.locator(s).first().innerText(),r,s);
+const visit=p=>page.goto("http://localhost/"+p+"/"),click=s=>page.locator(s).first().click(),expect=async(s,r)=>assert.match(await page.locator(s).first().innerText(),r);
 const routes=fs.readdirSync(root,{recursive:true}).filter(f=>f.endsWith("/index.html")&&/^(house|demo|extropy|coordination-protocol|entropy-reduction|randall-gossett)\//.test(f)).map(f=>f.slice(0,-11));
 assert.equal(routes.length,14);
 for(const w of [1280,375,320]){
@@ -51,7 +51,7 @@ for(const p of ['house','house/blueprint']){
 await visit("house/mesh");await click("#cut");await expect("#path",/Disconnected/);await click("#ring");await expect("#path",/4 → 1/);await click("#presets button:last-child");await expect("#linkQuote",/Longer wireless/);await page.selectOption("#sight","no");await page.selectOption("#dig","no");await expect("#linkQuote",/Route blocked/);
 await visit("house/business");await click("#sizes button:last-child");await click("#sensors button:last-child");await expect("#reading",/Box/);await click("#autoNight");await expect("#autoNight",/Pause/);await click("#autoNight");
 await visit("house/stack");await click("#scale button:last-child");await expect("#scaleNote",/Town/);await click("#stopWork");await expect("#stackStats",/0.000/);await click("#steady");await expect("#stackStats",/180 daily/);
-await visit("house/together");await click("#layers button:last-child");await expect("#layer",/sealed claim/);await click("#chainTests input");await expect("#layer",/baseline/);
+await visit("house/together");await click("#layers button:last-child");await expect("#layer",/sealed claim.*Check again after the next shift/s);await click("#chainTests input");await expect("#layer",/baseline/);
 await visit("demo/sealed-reading");for(let i=0;i<6;i++)await click("#nightNext");await expect("#nightStep",/518.4/);
 await visit("demo/run-a-claim");await click("button[type=submit]");await expect("#verdict",/0.0945 XP/);await click("[name=sale]");await expect("#verdict",/held: 0/);
 for(const id of ["empty","flat","self"]){await click("#"+id);await expect("#verdict",/Refused/)}
@@ -77,14 +77,19 @@ await click("#visitDay");await click("#ten");await expect("#inspectionResult",/S
 await click("#visitDay");await click("#nine");await expect("#board",/needs attention/);
 await expect("#dayCount",/1 sealed .*4 separate inspection marks/);
 await click("#copyReading");assert.equal(await page.locator("#visits li").count(),4);
+await click("[data-action=adjust]");await expect("#board",/Latch adjusted/);
+await click("#visitDay");await click("#ten");await expect("#dayCount",/1 sealed .*5 separate inspection marks/);
+assert.doesNotMatch(await page.locator("#board").innerText(),/needs attention/);
 await click("#reset");assert.equal(await page.locator("#visits li").count(),0);
 console.log("Verified separate inspection credit, a later pass, reopening, replay rejection and reset");
 
 for (const route of ["","about/","how-it-runs/","dollar/","pockets/","faq/","math/","key/","glossary/","open-problems/","start/"]){
   const html=fs.readFileSync(path.join(root,route,"index.html"),"utf8");
+  if(route==="dollar/")assert.match(html,/Would you let the dog out next Sunday/);
   assert.doesNotMatch(html,/both sides tap done|you tap done|You confirm\. That closes a loop|Confirmation closes the loop/i,route);
 }
 await page.goto("http://localhost/");
+await page.waitForLoadState("networkidle");
 const gate=page.locator(".ee-paper");
 for(const [action,result] of [
   ["Test the gate 10 times",/Open · 9\/10/i],

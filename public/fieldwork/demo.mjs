@@ -84,6 +84,7 @@ if(el("board")){
     }
     gate.checkedAt=day;
     gate.needsService=!r.held;
+    gate.adjusted=false;
     if(gate.sealed&&!r.held)log("Gate reopened for attention. Prior repair and inspection remain on file.");
     paint();
   });
@@ -110,7 +111,11 @@ if(el("board")){
       <div class="controls">${!j.worker?names:!j.done?act(id,"done",0,j.worker+" marks it done"):names+act(id,"fail",0,"Measure failed")}</div>
       ${!id&&j.done?'<a href="#inspection">Or run a full gate inspection and verify its log ↓</a>':""}</article>`;
     }).join("");
-    el("board").innerHTML=(gate.needsService?'<p class="receipt bad">Gate needs attention. Keep the failed check with the earlier readings.</p>':"")+
+    const maintenance=gate.sealed&&gate.needsService&&gate.checkedAt<90
+      ?gate.adjusted?"<p>Latch adjusted. Test it on the next visit. The original repair stays on file.</p>"
+        :act(0,"adjust",0,"Adjust the latch before the next check")
+      :"";
+    el("board").innerHTML=(gate.needsService?'<p class="receipt bad">Gate needs attention. Keep the failed check with the earlier readings.</p>'+maintenance:"")+
       (open||(!gate.needsService?"<p>No open jobs today.</p>":""));
     el("stacks").innerHTML=people.map(n=>{
       const repairs=board.filter(j=>j.sealed&&j.worker===n).map(j=>`<p><b>${j.name}</b><br>${j.test}<br>Day ${j.sealed} · checked by ${j.checker}<br>${fmt(leak(j.xp,day-j.sealed))} XP · ${fmt(leak(j.ct,day-j.sealed))} CT</p>`);
@@ -128,6 +133,11 @@ if(el("board")){
   on("board",e=>{
     const b=e.target.closest("button");if(!b)return;
     const {id,action,person}=b.dataset,j=board[id],n=people[person];
+    if(j===board[0]&&action==="adjust"&&j.sealed&&j.needsService&&!j.adjusted&&j.checkedAt<90){
+      j.adjusted=true;
+      log(j.worker+" adjusted the latch. Test again. No duplicate credit for the earlier repair.");
+      paint();return;
+    }
     if(!j||j.sealed||j.posted>day)return;
     if(action==="assign"&&!j.worker){j.worker=n;log(n+" takes "+j.name+".")}
     if(action==="done"&&j.worker){j.done=true;log(j.worker+" marked it done. Nothing minted.")}

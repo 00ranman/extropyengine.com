@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,cpSync,existsSync} from "node:fs";
 import {join} from "node:path";
+import {createHash} from "node:crypto";
 import {guide,house,chapters} from "./guides.mjs";
 import {demos} from "./demos.mjs";
 import {definitions} from "./definitions.mjs";
@@ -18,14 +19,26 @@ function write(path,title,desc,content,{data=[],script="",image="house",style=""
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name}</title><meta name="description" content="${escape(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${name}"><meta property="og:description" content="${escape(desc)}"><meta property="og:image" content="${origin}/fieldwork/${image}.webp"><meta name="theme-color" content="#101c31">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/fieldwork/field.css">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/fieldwork/field.css?v=${assetVersion}">
 ${data.map(o=>`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org",...o}).replaceAll("<","\\u003c")}</script>`).join("\n")}
-${script?`<script type="module" src="/fieldwork/${script}.mjs"></script>`:""}</head>
+${script?`<script type="module" src="/fieldwork/${script}.mjs?v=${assetVersion}"></script>`:""}</head>
 <body class="${style}">${top}<main id="main">${content}${back}</main>${footer}</body></html>\n`);
   written.push(path);
 }
 const source="public/fieldwork";
-if(dest!=="public")cpSync(source,join(dest,"fieldwork"),{recursive:true});
+// Update the entire module graph together for returning visitors.
+const assets=["field.css","model.mjs","guide.mjs","demo.mjs"];
+const version=createHash("sha256");
+for(const file of assets)version.update(readFileSync(join(source,file)));
+const assetVersion=version.digest("hex").slice(0,12);
+if(dest!=="public"){
+  const dir=join(dest,"fieldwork");
+  cpSync(source,dir,{recursive:true});
+  for(const file of ["guide.mjs","demo.mjs"]){
+    const code=readFileSync(join(source,file),"utf8");
+    writeFileSync(join(dir,file),code.replace('"./model.mjs"',`"./model.mjs?v=${assetVersion}"`));
+  }
+}
 write("house","The House That Measures Itself","A build plan for a four-bedroom, two-bathroom house in Maxwell, Texas. Explore local sensors, test example readings and check the hardware budget.",house(),{script:"guide"});
 chapters.forEach(([path,title,sub,image,intro],i)=>write(path,i===0?title+": "+sub:i===1?sub+" | "+title:title,intro,guide(i),{script:"guide",image,style:i===0?"comic-mode":""}));
 for(const [path,title,desc,content] of demos){
