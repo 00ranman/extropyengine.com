@@ -80,7 +80,11 @@ export function createField(ui){
   draw(p,cam)
   document.querySelector('#loading').hidden=!p.art||sheet(p.art[0]).complete
   const board=ui.layout()
-  if(board)layer.style.setProperty('--unit',(bw*cam.z/board.w)+'px')
+  if(board){
+   const unit=bw*cam.z/board.w
+   layer.style.setProperty('--unit',unit+'px')
+   outer.classList.toggle('tight',unit<.45)
+  }
   const small=bw*cam.z<645
   outer.classList.toggle('compact',small)
   document.querySelector('#percent').textContent=Math.round(cam.z*100)+'%'

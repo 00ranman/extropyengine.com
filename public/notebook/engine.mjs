@@ -22,6 +22,7 @@ atlas.engine={id:root,title:'Engine map',board:root}
 atlas[home].parent=root
 atlas[home].title='Six fields'
 function part(id,title,label,summary,detail,paths,ref,connections,field,board=root){
+ if(Object.hasOwn(atlas,id))throw Error('Duplicate notebook page '+id)
  atlas[id]={id,title,label,summary,detail,paths:paths.split(' '),ref,related:connections.split(' '),field,board,parent:board,engine:true}
 }
 part('identity','Your node','Identity','did:key · local log',
@@ -104,7 +105,7 @@ export const readingId=i=>'I'+String(i+1).padStart(2,'0')
 export const boards={
  engine:{
   wide:{identity:[137,73],faces:[445,73],signal:[755,73],ledger:[1063,73],mesh:[137,340],dag:[445,340],verify:[755,340],reading:[1063,340],rooms:[137,579],standing:[445,579],mint:[755,579],blocked:[1063,579],till:[445,737]},
-  phone:{identity:[153,62],faces:[467,62],ledger:[153,230],signal:[467,230],reading:[153,398],verify:[467,398],dag:[153,582],mint:[467,764],mesh:[153,764],blocked:[467,582],standing:[467,938],rooms:[153,938],till:[467,1105]},
+  phone:{identity:[153,69],faces:[467,69],ledger:[153,230],signal:[467,230],reading:[153,398],verify:[467,398],dag:[153,582],mint:[467,764],mesh:[153,764],blocked:[467,582],standing:[467,938],rooms:[153,938],till:[467,1105]},
   edges:[['identity','faces'],['faces','signal'],['signal','ledger'],['ledger','reading'],['reading','verify'],['verify','dag','records'],['dag','mesh','replay'],['verify','mint','closed'],['verify','blocked','refused'],['mint','standing'],['standing','rooms','CT'],['standing','till']],
  },
  dag:{
@@ -116,7 +117,10 @@ export const boards={
 
 export function layout(id,narrow){
  const b=boards[id]
- const points=narrow?b.phone:b.wide,w=narrow?620:1200,h=narrow?id==='engine'?1180:850:800
+ // Compact vertical gaps while keeping pins at the same normalized coordinates as saved ink.
+ const phoneScale=narrow&&id==='engine'?.86:1
+ const points=!narrow?b.wide:phoneScale===1?b.phone:Object.fromEntries(Object.entries(b.phone).map(([key,[x,y]])=>[key,[x,y*phoneScale]]))
+ const w=narrow?620:1200,h=narrow?id==='engine'?1180*phoneScale:850:800
  const ids=Object.keys(points)
  const pins=ids.map(k=>({id:k,x:points[k][0]/w,y:points[k][1]/h,graph:true}))
  return {points,w,h,pins,narrow,edges:b.edges,id}
@@ -126,8 +130,8 @@ export function live(id,m,s,log){
  switch(id){
  case 'ledger':return 'Day '+m.day+' · '+readingId(log.length)
  case 'reading':return s.copy?'Reused log':read
- case 'verify':return m.reason?'Stays open':'Inspection closes'
- case 'mint':return m.xp.toFixed(4)+' XP'
+ case 'verify':return m.reason?'Stays open':'Ready to record'
+ case 'mint':return m.reason?'0 XP · refused':'Preview '+m.xp.toFixed(4)+' XP'
  case 'blocked':return m.reason?'0 XP · refused':'0 XP if refused'
  case 'dag':return log.length+' linked visit'+(log.length===1?'':'s')
  case 'before':return log.length?readingId(log.length-1)+' · '+log.at(-1).clicks+'/10 then':'R01 · 10/10 then'

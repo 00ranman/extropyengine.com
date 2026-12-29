@@ -86,6 +86,7 @@ function go(to,options={}){
   if(!options.pop)history.pushState({page:id},'',publicPage(id)?'#'+id:'#mine')
   const parent=n.id===p.parent
   if(!tour.includes(id))guideTour=false
+  else if(p.id==='concert')guideTour=true
   render(parent?cams.get(id):null)
   if(options.move)mode('move')
  }
@@ -127,11 +128,13 @@ function render(camera){
  const p=page(),b=board(),personal=validId(id)
  undo.length=redo.length=0;syncHistory();mode('hand');crumbs()
  document.title=(personal?'My page':p.title)+' | Infinite Notebook · Extropy Engine'
+ $('#outer').classList.toggle('overview',id===root)
  $('#outer').dataset.scene=b?'engine':p.lab||id==='concert'?'lab':id===home?'world':p.art?'field':'paper'
  $('#outer').classList.toggle('portrait',!!b?.narrow)
  $('#heading').innerHTML=b?
    `<div class="maphead"><div><small>${b.id==='dag'?'Inside the ledger':'Interactive model'}</small><h1>${b.id==='dag'?'The causal DAG':'Extropy Engine'}</h1></div>
-   <div class="row">${b.id==='dag'?jump(root,'Full map','outline'):jump('dag',svg('graph')+' DAG','outline')}${jump('reading','Check the gate '+svg('next'),'primary')}</div></div>`:
+   <div class="row">${b.id==='dag'?jump(root,'Full map','outline'):jump('dag',svg('graph')+' DAG','outline')}${jump('reading','Check the gate '+svg('next'),'primary')}</div></div>
+   ${id===root?`<div class="welcome"><p>Extropy Engine helps people agree on a test, record the work and check whether it holds up.</p><p>Start at ${jump('identity','Your node','first-step')} and follow the arrows.</p></div>`:''}`:
    p.question&&!p.lab?`<p>${p.question}</p><a href="${p.href}">${p.link} ↗</a>`:id===blank?'<p>Draw here. Put a new page anywhere with the + page tool.</p>':id===home?'<p>Six ways to look at one concert</p>':''
  $('#hint').innerHTML=svg('mouse')+(b?'Open a block · Scroll to zoom':'Drag to pan · Pinch or scroll to zoom')
  $('#change').innerHTML=b?jump(home,svg('map')+' Six fields'):jump(root,svg('graph')+' Engine map')
@@ -171,15 +174,18 @@ const connected={
 function enginePanel(p){
  const main=['reading','verify','ledger','blocked','mint','repeat','dag','record','before','review'].includes(id)
  const meter=['rooms','till','standing'].includes(id)
- 
  const c=connected[p.field]
+ const details=`<p class="explain">${p.detail}</p>
+ ${id==='dag'?'<p class="sub">Arrows from one visit to another show time order. The other branches show the parts of a record and access to it.</p>':''}`
  return panelHead('Engine · '+p.label)+`<h2>${p.title}</h2>
- <p class="explain">${p.detail}</p>
- ${id==='dag'?'<p class="sub">Arrows from one visit to another show time order. The other branches show the parts of a record and access to it.</p>':''}
+ ${!main?details:''}
  ${main||meter?`<div class="callout" id="output" aria-live="polite"></div>`:''}
- ${main?`<section class="controls">${range('clicks','Successful latches',0,10,1,'sim')}
+ ${main?`<div class="row visit-actions">${action('append','Record visit →','primary')+action('resetCase','Reset example')}</div>
+ <p id="lastVisit" class="sub" hidden></p>
+ <section class="controls">${range('clicks','Successful latches',0,10,1,'sim')}
  ${box('complete','All ten outcomes recorded')+box('signed','Priya checked the log')+box('copy','Reuse an old reading')}
- </section><div class="row">${action('append','Record visit →','primary')+action('resetCase','Reset example')}</div>
+ </section>
+ ${details}
  <div id="history"></div>`:''}
  ${meter?`<section>${range('web','CT on this web',0,100,5,'sim')+range('days','Idle days',0,730,10,'sim')}
  ${box('joined','Participating here')+(id==='rooms'?'':box('trained','Till has ten days of signed cash'))}</section>
@@ -202,13 +208,16 @@ function updateEngine(){
  for(const n of all('.node'))n.querySelector('span').textContent=live(n.dataset.go,m,s,log)
  const meter=id==='rooms'||id==='till'||id==='standing'
  if($('#output'))$('#output').innerHTML=meter?
-  `<strong>${id==='rooms'?'IT '+it.toFixed(3):id==='standing'?'Separate records':'L '+L.toFixed(3)}</strong><p>XP ${xpNow.toFixed(4)} for this inspection · CT ${ct.toFixed(3)} here · CAT unchanged</p><div>${id==='rooms'?'IT burns in this tally. Changing global XP cannot buy more votes.':'EP '+ep.toFixed(4)+' born and burned in the sale. Held EP 0.'}</div>`:
-  `<strong>${reason?'Open · 0 XP':xp.toFixed(4)+' XP'}</strong><p>Day ${day} · ${reason||('Inspection closes. '+(r.held?'All ten latched.':'The gate missed the repair target.'))}</p><div>${s.complete&&!s.copy?'Ten unknown outcomes → zero unknowns.':'No fresh, complete log.'} ${!reason?'F = '+r.frequency+'.':''}</div>`
- if($('#math'))$('#math').textContent=reason?'No eligible return for this trial.':'R = 1. F = '+r.frequency+'. The example maps ten newly known outcomes to ΔS = 10/100. One effort component is active, 1/6 hour × 0.8 informational weight. At 600 seconds the log is 0.3. Product = '+xp.toFixed(4)+' XP.'
+  `<strong>${id==='rooms'?'IT '+it.toFixed(3):id==='standing'?'Separate records':'L '+L.toFixed(3)}</strong><p>XP preview ${xpNow.toFixed(4)} for this inspection · CT ${ct.toFixed(3)} here · CAT unchanged</p><div>${id==='rooms'?'IT burns in this tally. Changing global XP cannot buy more votes.':'EP '+ep.toFixed(4)+' born and burned in the sale. Held EP 0.'}</div>`:
+  `<strong>${reason?'Open · 0 XP':'Preview · '+xp.toFixed(4)+' XP'}</strong><p>Day ${day} · ${reason||(r.held?'All ten latched.':'The gate missed its target. The inspection still counts.')}</p><div>${s.complete&&!s.copy?'Ten unknown outcomes → zero unknowns.':'No fresh, complete log.'} ${!reason?'F = '+r.frequency+'.':''}</div>`
+ if($('#math'))$('#math').textContent=reason?'No eligible return for this trial.':'R = 1. F = '+r.frequency+'. The example maps ten newly known outcomes to ΔS = 10/100. One effort component is active, 1/6 hour × 0.8 informational weight. At 600 seconds the log is 0.3. Preview = '+xp.toFixed(4)+' XP.'
  if($('#history')){
+  const last=log.at(-1),receipt=$('#lastVisit')
+  receipt.hidden=!last
+  receipt.textContent=last?`Recorded · Day ${last.day} · ${last.clicks}/10 · ${last.xp.toFixed(4)} XP`:''
   const focus=log[selectedVisit]
   $('[data-act=append]').disabled=!!reason
-  $('#history').innerHTML=`<div class="row"><small>Visit history · sample</small>${id==='dag'?jump(root,'Exit to map '+svg('chev')):jump('dag','DAG '+svg('chev'))}</div><ol class="records"><li><b>R01</b> Repair · 10/10</li>${log.map((e,i)=>`<li><button data-visit="${i}" aria-pressed="${i===selectedVisit}">${readingId(i)} · Day ${e.day} · ${e.clicks}/10</button><br><span>Parent ${i?readingId(i-1):'R01'} · ${e.xp.toFixed(4)} XP</span></li>`).join('')}<li class="draft"><b>${readingId(log.length)}</b> Day ${day} · proposed</li></ol>
+  $('#history').innerHTML=`<div class="row"><small>Visit history · sample</small>${id==='dag'?jump(root,'Exit to map '+svg('chev')):jump('dag','DAG '+svg('chev'))}</div><ol class="records"><li><b>R01</b> Repair · 10/10</li>${log.map((e,i)=>`<li><button data-visit="${i}" aria-pressed="${i===selectedVisit}">${readingId(i)} · Day ${e.day} · ${e.clicks}/10</button><br><span>Parent ${i?readingId(i-1):'R01'} · ${e.xp.toFixed(4)} XP recorded</span></li>`).join('')}<li class="draft"><b>${readingId(log.length)}</b> Day ${day} · proposed</li></ol>
   ${focus?`<p class="sub">Reading ${readingId(selectedVisit)} · ${focus.inspector} observed ${focus.clicks}/10 on day ${focus.day}. ${focus.checker} checked the log. F = ${focus.frequency}. ${focus.held?'The gate met its target.':'The gate missed its target. The inspection is still complete.'}</p>`:''}`
  }
  field.paint()
@@ -217,12 +226,12 @@ function updateEngine(){
 function lesson(p){
  const intro=id==='concert',step=tour.indexOf(id),parent=intro?home:p.parent
  const ref=connected[parent]
- return panelHead(intro?'Shared experiment':titled(parent)+(guideTour?' · '+(step+1)+' / 6':''))+
+ return panelHead(intro?'Shared experiment':titled(parent)+(guideTour?' · '+(step+1)+' / '+tour.length:''))+
  `<h2>${p.title}</h2>${intro?`<p>One band. One square. Six decisions.</p><p class="explain">An imaginary town gives the band a closing time. Change the set and follow the same clock through the crew bill, a vote and two pieces of evidence. The cue and the gate queue are separate exercises at this show.</p>`:`<p class="question">${p.question}</p><p class="explain">${p.body}</p>`}
  <div id="output" class="callout" aria-live="polite"></div>
  <section>${(intro?['songs','bpm']:p.keys).map(k=>range(k,...controls[k].slice(0,4))).join('')}</section>
  ${intro?`${action('begin','Start with the band '+svg('next'),'primary block')}${steps(tour)}`:
- `${guideTour?step===5?jump('concert','Review the show '+svg('next'),'primary block'):jump(tour[step+1],'Next · '+titled(tour[step+1])+' '+svg('next'),'primary block'):''}
+ `${guideTour?step===tour.length-1?jump('concert','Review the show '+svg('next'),'primary block'):jump(tour[step+1],'Next · '+titled(tour[step+1])+' '+svg('next'),'primary block'):''}
  <p class="challenge">${p.challenge}</p><h3>Inside the Engine</h3><p class="sub">${ref[1]}</p>
  ${jump(ref[2],titled(ref[2])+' '+svg('graph'),'block outline')}
  ${parent==='music'?'<a href="/papers/closing-the-loop">Lladnaros · Closing the Loop ↗</a>':''}
@@ -364,7 +373,7 @@ function act(a){
   const m=model()
   if(m.reason)break
   log.push(m.r);selectedVisit=log.length-1;updateEngine();$('.records').scrollTop=$('.records').scrollHeight
-  tell(readingId(log.length-1)+' recorded. The next visit needs a fresh test.');break
+  break
  }
  case 'resetCase':log.length=0;selectedVisit=-1;Object.assign(s,draft());render();break
  }

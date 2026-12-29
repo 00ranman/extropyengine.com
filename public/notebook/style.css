@@ -114,7 +114,7 @@ footer nav{gap:7px 15px;flex-wrap:wrap;font-size:13px;margin-top:12px}
 }
 @media(max-width:760px),(max-height:510px){
 header{flex-wrap:wrap;gap:0;min-height:auto;padding:7px 10px 2px;padding-top:max(7px,env(safe-area-inset-top))}
-.brand{gap:6px}.brand strong{font-size:19px}.brand small{font-size:8px}
+.brand{gap:6px}.brand strong{font-size:19px}.brand small{font-size:10px;letter-spacing:.12em}
 .brand>span:first-child{width:33px;height:33px}
 .brand svg{width:21px;height:21px}
 #library{padding:6px;border:none;background:transparent}#library span{display:none}.tools{gap:0}
@@ -146,7 +146,7 @@ aside h1{font-size:25px}
 #outer.compact .pin:not(.note) span,#outer.compact .pin:not(.note,.tour) svg{display:none}
 #outer.compact .pin em{display:inline}
 #outer.compact .pin i{width:27px;height:27px}
-@media(max-height:635px){#index:not(:empty){display:none}#heading{display:none}#outer.compact .pin:not(.note){font-size:13px}}
+@media(max-height:635px){#index:not(:empty){display:none}#outer:not(.overview) #heading{display:none}#outer.compact .pin:not(.note){font-size:13px}}
 @media(max-height:510px) and (orientation:landscape){
 header{flex-wrap:nowrap}#crumbs{order:0;border:0}
 main{flex-direction:row}
@@ -159,7 +159,7 @@ aside{flex-basis:45%;border-left:1px solid var(--rule)}
 #outer[data-scene=engine]{background:radial-gradient(ellipse,#fffdf4 12%,#f5f0df)}
 #outer[data-scene=engine]:before{opacity:.86;background-size:19px 19px}
 #outer[data-scene=engine] #stage{margin-bottom:25px}
-#outer[data-scene=engine] #heading{padding:20px 26px 0}
+#outer[data-scene=engine] #heading{padding:14px 26px 0}
 .maphead{display:flex;justify-content:space-between;text-align:left;align-items:center;gap:10px;margin:0 auto;max-width:1410px}
 .maphead h1{font-size:clamp(25px,2.7vw,40px);font-weight:500;letter-spacing:-.045em}
 .maphead small{letter-spacing:.19em;color:var(--green)}
@@ -167,7 +167,7 @@ aside{flex-basis:45%;border-left:1px solid var(--rule)}
 #change button{background:#f4ead1;border:1px solid #e3d3ac;padding-inline:12px;color:#644829}
 #outer .pin.node{font-family:system-ui,sans-serif;min-width:0;min-height:0;white-space:nowrap;flex-direction:column;gap:0;align-items:flex-start;text-align:left;width:calc(var(--unit)*250);height:calc(var(--unit)*110);max-width:none;padding:0 calc(var(--unit)*18);border-radius:calc(var(--unit)*16);border:1px solid #b4bda8;box-shadow:0 calc(var(--unit)*3) 0 #35574926,0 6px 16px #4c45320b;color:#162f2c;background:#fffef7;line-height:1.3}
 #outer .pin.node b{font:bold calc(var(--unit)*26)/1.3 Georgia;letter-spacing:-.03em}
-#outer .pin.node small{font-size:calc(var(--unit)*13);letter-spacing:.105em;color:#346859;margin-bottom:calc(var(--unit)*2)}
+#outer .pin.node small{font-size:clamp(calc(var(--unit)*13),11px,calc(var(--unit)*32));letter-spacing:.06em;color:#346859;margin-bottom:calc(var(--unit)*2)}
 #outer .pin.node span{font-size:calc(var(--unit)*16);font-weight:500;display:block;letter-spacing:0;overflow:visible}
 #outer .pin.node svg{position:absolute;right:calc(var(--unit)*10);width:calc(var(--unit)*18);height:auto;opacity:.6}
 #outer .pin.node.dag{background:#0e4c52;border-color:#113f41;color:#fffef8;box-shadow:0 3px 0 #073b3d,0 12px 26px #113f412a}
@@ -193,7 +193,8 @@ summary{cursor:pointer;font-weight:650}
 #newpage .sub{margin:12px 0}
 aside a{display:inline-block;font-size:14px}
 aside button,.steps span{overflow-wrap:anywhere;min-width:0}
-#crumbs .up b{max-width:18vw}
+#crumbs .up b{max-width:min(11rem,34vw)}
+#crumbs .up[data-go=engine] b{max-width:none}
 #outer[data-scene=engine] .pin.node[data-go=standing] {border-color:#62a891;background:#e2f3e7}
 @media(min-width:761px){#outer[data-scene=engine] #stage{margin-left:28px}}
 @media(max-width:960px){
@@ -204,31 +205,91 @@ aside button,.steps span{overflow-wrap:anywhere;min-width:0}
 }
 @media(max-width:760px),(max-height:510px){
  header{padding-inline:7px;column-gap:0}
- #change{order:4;position:absolute;right:7px;bottom:4px}
- header{position:relative}
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "trail switch";gap:3px 4px}
+ .brand{grid-area:brand}.tools{grid-area:tools;justify-self:end}
+ #change{grid-area:switch;justify-self:end}
  #change button{min-height:30px;padding:3px 7px;font-size:12px}
  #change svg{width:15px;height:15px}
- #crumbs{justify-content:flex-start;padding-right:112px}
+ #crumbs{grid-area:trail;min-width:0;margin:0;justify-content:flex-start;border:0;gap:1px}
+ #crumbs span{font-size:13px;padding-inline:3px}
+ #crumbs .up{gap:3px;padding-inline:2px}
+ #crumbs svg{width:16px}
  #outer[data-scene=engine] #heading{padding:10px 12px 2px}
  #outer[data-scene=engine] #stage{margin-bottom:1px}
  #outer .maphead h1{font-size:23px}
- .maphead small{font-size:8px;letter-spacing:.13em}
+ .maphead small{font-size:11px;letter-spacing:.08em}
  .maphead button{min-height:36px;font-size:12px;padding:6px 9px}
  .maphead button svg{display:none}
  .maphead .row{gap:4px}
  #outer.portrait .pin.node b{font-size:calc(var(--unit)*29)}
- #outer.portrait .pin.node span{font-size:calc(var(--unit)*18)}
- #outer.portrait .pin.node small{font-size:calc(var(--unit)*15)}
+ #outer.portrait .pin.node span{font-size:calc(var(--unit)*18.2)}
+
  #outer.portrait .pin.node svg{display:none}
  main:has(aside:not([hidden])) #outer[data-scene=engine] #heading{display:none}
 }
 @media(max-width:375px){.maphead button{font-size:11px;padding:6px}.maphead h1{font-size:20px!important} .brand strong{font-size:17px}}
 .records button{min-height:28px;font-size:13px;padding:5px}
-#outer.portrait .pin.node[data-go=faces] span{font-size:calc(var(--unit)*16)}
+
 #outer[data-scene=engine] .pin.node[data-go=dag] b{font-size:calc(var(--unit)*30)}
 #stage:not([data-mode=hand]) .pin.node{opacity:.45}
-#outer .pin.node[data-go=verify] span{font-size:calc(var(--unit)*16)}
-#outer .pin.node[data-go=identity] span{font-size:calc(var(--unit)*16)}
+
+
 @media(max-width:375px){#scale #percent{display:flex;min-width:38px}#rail button,#scale button{min-width:30px}#rail{left:5px}#foot{right:5px}}
 
 @media(max-width:375px){.maphead .primary{padding-inline:5px}.maphead .row{gap:3px}#outer .maphead h1{font-size:19px!important}}
+
+.welcome{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 22px;text-align:left;margin:8px auto 0;max-width:1410px}
+#heading .welcome p{font:400 15px/1.4 system-ui,sans-serif;text-wrap:pretty}
+#heading .welcome p:last-child{color:var(--green);font-weight:550}
+button.first-step{display:inline;min-height:auto;min-width:auto;padding:0;font:inherit;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+#lastVisit{border-left:3px solid var(--green);padding-left:9px;color:var(--green);font-weight:600}
+#outer .pin.node small{line-height:1.15}
+#outer.tight .pin.node{padding:0 calc(var(--unit)*10);align-items:center}
+#outer.tight .pin.node small{font-size:clamp(calc(var(--unit)*15),11px,calc(var(--unit)*38));letter-spacing:0;text-transform:none}
+#outer.tight .pin.node b{font-size:calc(var(--unit)*34);line-height:1.13}
+#outer.tight .pin.node span,#outer.tight .pin.node svg{display:none}
+@media(max-width:760px),(max-height:510px){
+ .welcome{margin:6px 0 4px}
+ #heading .welcome p{font-size:14px;line-height:1.32}
+ #outer .pin.node small{letter-spacing:.025em}
+ #outer .pin.node{padding-inline:calc(var(--unit)*11)}
+ .visit-actions button{padding:8px 10px;font-size:14px;min-height:42px}
+ aside:has(.visit-actions){padding-top:10px}
+ aside:has(.visit-actions) h2{font-size:23px;margin-bottom:8px}
+ aside:has(.visit-actions) .callout{margin-bottom:7px;padding:10px 12px}
+ aside:has(.visit-actions) .callout strong{font-size:22px;margin-bottom:4px}
+ aside:has(.visit-actions) .callout div{margin-top:5px;padding-top:5px}
+ aside:has(.visit-actions) .row:first-child{margin-bottom:0}
+ .visit-actions{margin-bottom:8px}
+ .steps small,aside small{font-size:11px}
+}
+@media(max-width:375px){
+ .maphead small{display:none}
+ #heading .welcome p{font-size:13px}
+ #crumbs .up b{max-width:26vw}
+ #crumbs .up[data-go=engine] b{max-width:none}
+ .visit-actions button{padding-inline:7px;font-size:13px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ header{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"brand trail switch tools";padding:3px max(8px,env(safe-area-inset-right)) 3px max(8px,env(safe-area-inset-left));column-gap:9px}
+ #crumbs{justify-content:center}
+ #crumbs .up b{max-width:18vw}
+ #outer.overview{display:grid;grid-template-columns:clamp(210px,28vw,266px) minmax(0,1fr);grid-template-rows:1fr;padding-inline:max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right))}
+ #outer.overview #heading{padding:7px 6px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;margin-bottom:106px}
+ #outer.overview .maphead{display:flex;align-items:flex-start;flex-direction:column;gap:5px;margin:0}
+ #outer.overview .maphead small{display:none}
+ #outer.overview #stage{margin:0}
+ #outer.overview #rail,#outer.overview #foot,#outer.overview #palette{left:max(9px,env(safe-area-inset-left));right:auto;top:auto;bottom:7px}
+ #outer.overview #rail{bottom:58px}
+ #outer.overview #rail button{min-width:clamp(32px,4vw,39px)}
+ #outer.overview #palette{bottom:110px;z-index:5}
+ #outer.overview #hint{display:none}
+ #outer.overview .welcome p{font-size:13px}
+}
+@media(max-height:510px) and (orientation:landscape) and (max-width:700px){
+ .brand>span:last-child{display:none}
+}
+@media(max-height:350px) and (orientation:landscape){
+ #outer.overview .maphead h1{display:none}
+ #outer.overview .welcome p{font-size:12px}
+}
