@@ -40,6 +40,7 @@ function HowItRunsPage() {
     <SiteShell>
       <h1 className="sr-only">How the Engine Runs, Step by Step</h1>
       <CallToArms />
+      <div className="ee-wrap py-5"><a className="font-bold text-primary underline" href="/notebook/">Explore the interactive Engine map and the causal DAG →</a></div>
       <EngineSection />
     </SiteShell>
   );

@@ -31,6 +31,7 @@ export const primaryNav: readonly NavItem[] = [
       {
         title: "Try it yourself",
         links: [
+          { label: "Interactive Engine map", href: "/notebook/" },
           { label: "Interactive demos", href: "/demo/" },
           { label: "House and field guides", href: "/house/" },
           { label: "Try the till", href: "/mvt" },

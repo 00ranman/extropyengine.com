@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Interactive Engine map and DAG | Extropy Engine</title>
+<meta name="description" content="Follow an example through SignalFlow, the loop ledger, causal DAG, XP and local meters. Inspect the source, run a simulation and add your own notes.">
+<link rel="canonical" href="https://extropyengine.com/notebook/">
+<meta property="og:title" content="Infinite Notebook | Extropy Engine">
+<meta property="og:description" content="Explore the Extropy Engine, follow evidence into the causal DAG and run a fresh inspection.">
+<meta property="og:url" content="https://extropyengine.com/notebook/">
+<meta property="og:image" content="https://extropyengine.com/docs/engine.svg">
+<meta name="theme-color" content="#fcf7e9">
+<link rel="icon" href="/favicon.svg">
+
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header>
+ <a href="/" class="brand" title="Return to Extropy Engine"><span data-icon="book"></span><span><small>Extropy Engine</small><strong>Infinite Notebook</strong></span></a>
+ <nav id="crumbs" aria-label="Location"></nav>
+ <div id="change"></div>
+ <div class="tools">
+  <button data-act="search" data-icon="search" aria-label="Search the notebook" title="Search (/)"></button>
+  <button data-act="library" data-icon="pages" id="library" title="Your pages and backups" aria-label="My pages and backups"><span>My pages</span></button>
+  <button data-act="help" data-icon="help" aria-label="Help and site links" title="How it works"></button>
+ </div>
+</header>
+<main>
+ <div id="outer">
+  <div id="heading"></div>
+  <div id="stage">
+   <canvas tabindex="0" aria-label="Illustrated notebook. Drag to pan, pinch or scroll to zoom. Use Tab to visit a detail."></canvas>
+   <div id="pins"></div>
+   <div id="loading" hidden>Opening the sketchbook…</div>
+  </div>
+  <div id="index"></div>
+  <div id="rail" class="float" role="group" aria-label="Drawing tools">
+   <button data-act="hand" data-icon="hand" title="Move and explore (H)" aria-label="Move and explore"></button>
+   <button data-act="pen" data-icon="pen" title="Draw (P)" aria-label="Draw"></button>
+   <button data-act="eraser" data-icon="erase" title="Erase a stroke (E)" aria-label="Erase a stroke"></button>
+   <button data-act="add" data-icon="note" title="Add a page inside the drawing (N)" aria-label="Add a page"></button>
+   <i></i>
+   <button data-act="undo" data-icon="undo" aria-label="Undo" title="Undo"></button>
+   <button data-act="redo" data-icon="redo" aria-label="Redo" title="Redo"></button>
+  </div>
+  <div id="palette" class="float" hidden></div>
+  <div id="foot">
+   <button class="float" id="hint" data-act="help" data-icon="mouse"></button>
+   <div id="scale" class="float">
+    <button data-act="minus" data-icon="minus" title="Zoom out (−)" aria-label="Zoom out"></button>
+    <button data-act="fit" title="Reset view (0)" aria-label="Reset view" id="percent">100%</button>
+    <button data-act="plus" data-icon="plus" title="Zoom in (+)" aria-label="Zoom in"></button>
+    <i></i>
+    <button data-act="frame" data-icon="frame" aria-label="Fit all drawings" title="Fit all drawings"></button>
+   </div>
+  </div>
+  <button id="reopen" class="primary" data-act="panel" hidden></button>
+  <div id="guide" hidden></div>
+ </div>
+ <aside hidden aria-label="Open page" tabindex="-1"></aside>
+</main>
+<dialog aria-labelledby="dialogTitle"><button id="close" data-act="close" data-icon="x" aria-label="Close"></button><section></section></dialog>
+<input type="file" id="import" accept=".json,application/json" hidden>
+<div id="notice" role="status" hidden></div>
+<noscript>Enable JavaScript to open the illustrated notebook.</noscript>
+</body></html>

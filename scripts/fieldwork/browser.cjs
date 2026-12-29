@@ -145,6 +145,7 @@ for (const width of [390,1440]) {
 }
 console.log("Verified inspection links from Loop and Truth on phone and desktop");
 
+await require("./notebook.cjs")(page);
 console.log("Rendered",routes.length,"pages at 3 sizes, tested all 9 panels, parts/CSV, guides and demos",errors);assert.deepEqual(errors,[]);
 }finally{await browser.close()}
 })().catch(e=>{console.error(e.stack);process.exitCode=1})

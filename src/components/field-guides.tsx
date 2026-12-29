@@ -5,6 +5,7 @@ const words = [
   ["Randall Gossett", "/randall-gossett/"],
 ];
 const demos = [
+  ["Interactive Engine map", "/notebook/"],
   ["Run a Claim", "/demo/run-a-claim/"],
   ["Run a Pocket", "/demo/run-a-pocket/"],
   ["The Sealed Reading", "/demo/sealed-reading/"],

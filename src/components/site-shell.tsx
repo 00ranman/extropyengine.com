@@ -231,6 +231,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <Link to="/music">Music</Link>
           <a href="/house/">Field guides</a>
           <a href="/demo/">Demos</a>
+          <a href="/notebook/">Engine map</a>
         </nav>
         <nav aria-label="Profiles" className="flex w-full flex-wrap gap-x-5 gap-y-3 pt-2 text-sm tracking-normal text-dim">
           {socials.map(({ href, label }) => (
@@ -346,7 +347,7 @@ function NavItem({
       </Link>
     );
   }
-  if (href.endsWith(".pdf") || href === "/demo/" || href === "/house/")
+  if (href.endsWith(".pdf") || href === "/notebook/" || href === "/demo/" || href === "/house/")
     return (
       <a href={href} className={className}>
         {children}

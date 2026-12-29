@@ -8,7 +8,7 @@ const dest=process.argv[2]||".output/public";
 const origin="https://extropyengine.com";
 const escape=s=>s.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;");
 const socials=[["YouTube","https://www.youtube.com/@Lladnaros"],["X / Twitter","https://x.com/lladnaros"],["Threads","https://www.threads.net/@decentframework"],["Instagram","https://www.instagram.com/decentframework"],["Facebook","https://www.facebook.com/Lladnaros"],["TikTok","https://www.tiktok.com/@lladnaros"],["Reddit","https://www.reddit.com/user/Few-Bluebird9443/"],["GitHub","https://github.com/00ranman"],["Academia","https://rgossett1.academia.edu/"]];
-const footer=`<footer class="fw-foot"><div><a href="/">Extropy Engine</a> · Randall Gossett</div><nav><a href="/dollar">The dollar</a><a href="/music">Music</a><a href="/math">Math</a><a href="/pockets">Pockets</a><a href="/house/">Field guides</a><a href="/demo/">Demos</a></nav><nav aria-label="Profiles">${socials.map(([t,u])=>`<a href="${u}">${t}</a>`).join("")}</nav></footer>`;
+const footer=`<footer class="fw-foot"><div><a href="/">Extropy Engine</a> · Randall Gossett</div><nav><a href="/dollar">The dollar</a><a href="/music">Music</a><a href="/math">Math</a><a href="/pockets">Pockets</a><a href="/house/">Field guides</a><a href="/demo/">Demos</a><a href="/notebook/">Engine map</a></nav><nav aria-label="Profiles">${socials.map(([t,u])=>`<a href="${u}">${t}</a>`).join("")}</nav></footer>`;
 const top=`<a class="skip" href="#main">Skip to content</a><header class="brand"><div><a href="/" class="logo"><span>✳</span> Extropy Engine</a><nav aria-label="Main"><a href="/house/">Field guides</a><a href="/demo/">Demos</a><a href="/math">Math</a><a href="/pockets">Pockets</a><a href="/dollar">The dollar</a><a href="/music">Music</a></nav></div></header>`;
 const back=`<div class="exit"><a href="/dollar">The dollar ↗</a><a href="/music">The music ↗</a></div>`;
 const written=[];
@@ -34,6 +34,7 @@ const assetVersion=version.digest("hex").slice(0,12);
 if(dest!=="public"){
   const dir=join(dest,"fieldwork");
   cpSync(source,dir,{recursive:true});
+  cpSync("public/notebook",join(dest,"notebook"),{recursive:true});
   for(const file of ["guide.mjs","demo.mjs"]){
     const code=readFileSync(join(source,file),"utf8");
     writeFileSync(join(dir,file),code.replace('"./model.mjs"',`"./model.mjs?v=${assetVersion}"`));
