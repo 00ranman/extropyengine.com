@@ -30,6 +30,9 @@ export function createField(ui){
   ctx.setTransform(scale,0,0,scale,0,0)
   const board=ui.layout()
   ratio=board?board.w/board.h:1.5
+  // Let the two phone columns use spare width on short screens. The pins,
+  // wires and ink share the same normalized coordinates in both directions.
+  if(board?.narrow)ratio=clamp((width-4)/Math.max(1,height-4),ratio,ratio*1.65)
   const room=compact.matches?4:page().lab||page().id==='concert'?105:132
   bw=Math.max(75,Math.min(width-room,(height-(compact.matches?4:65))*ratio))
   if(board&&!compact.matches)bw=Math.min(bw,1340)
@@ -69,7 +72,7 @@ export function createField(ui){
   const board=ui.layout()
   if(board&&page()===p){
    const [x,y]=pos({x:0,y:0},c),u=bw*c.z/board.w
-   ctx.save();ctx.translate(x,y);ctx.scale(u,u);wires(ctx,board,p.id,ui.model());ctx.restore()
+   ctx.save();ctx.translate(x,y);ctx.scale(u,bw*c.z/(ratio*board.h));wires(ctx,board,p.id,ui.model());ctx.restore()
   }else image(p,c)
   for(const s of ui.strokes(p.id))ink(s,c)
   if(stroke&&p===page())ink(stroke,c)
@@ -81,9 +84,10 @@ export function createField(ui){
   document.querySelector('#loading').hidden=!p.art||sheet(p.art[0]).complete
   const board=ui.layout()
   if(board){
-   const unit=bw*cam.z/board.w
+   const unit=bw*cam.z/board.w,vertical=bw*cam.z/(ratio*board.h)
    layer.style.setProperty('--unit',unit+'px')
-   outer.classList.toggle('tight',unit<.45)
+   layer.style.setProperty('--unit-y',vertical+'px')
+   outer.classList.toggle('tight',Math.min(unit,vertical)<.48)
   }
   const small=bw*cam.z<645
   outer.classList.toggle('compact',small)

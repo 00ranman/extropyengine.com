@@ -165,7 +165,7 @@ aside{flex-basis:45%;border-left:1px solid var(--rule)}
 .maphead small{letter-spacing:.19em;color:var(--green)}
 #change{display:flex;align-items:center;justify-content:center;flex:none}
 #change button{background:#f4ead1;border:1px solid #e3d3ac;padding-inline:12px;color:#644829}
-#outer .pin.node{font-family:system-ui,sans-serif;min-width:0;min-height:0;white-space:nowrap;flex-direction:column;gap:0;align-items:flex-start;text-align:left;width:calc(var(--unit)*250);height:calc(var(--unit)*110);max-width:none;padding:0 calc(var(--unit)*18);border-radius:calc(var(--unit)*16);border:1px solid #b4bda8;box-shadow:0 calc(var(--unit)*3) 0 #35574926,0 6px 16px #4c45320b;color:#162f2c;background:#fffef7;line-height:1.3}
+#outer .pin.node{font-family:system-ui,sans-serif;min-width:0;min-height:0;white-space:nowrap;flex-direction:column;gap:0;align-items:flex-start;text-align:left;width:calc(var(--unit)*250);height:calc(var(--unit-y)*110);max-width:none;padding:0 calc(var(--unit)*18);border-radius:calc(var(--unit)*16);border:1px solid #b4bda8;box-shadow:0 calc(var(--unit)*3) 0 #35574926,0 6px 16px #4c45320b;color:#162f2c;background:#fffef7;line-height:1.3}
 #outer .pin.node b{font:bold calc(var(--unit)*26)/1.3 Georgia;letter-spacing:-.03em}
 #outer .pin.node small{font-size:clamp(calc(var(--unit)*13),11px,calc(var(--unit)*32));letter-spacing:.06em;color:#346859;margin-bottom:calc(var(--unit)*2)}
 #outer .pin.node span{font-size:calc(var(--unit)*16);font-weight:500;display:block;letter-spacing:0;overflow:visible}
@@ -246,7 +246,7 @@ button.first-step{display:inline;min-height:auto;min-width:auto;padding:0;font:i
 #outer .pin.node small{line-height:1.15}
 #outer.tight .pin.node{padding:0 calc(var(--unit)*10);align-items:center}
 #outer.tight .pin.node small{font-size:clamp(calc(var(--unit)*15),11px,calc(var(--unit)*38));letter-spacing:0;text-transform:none}
-#outer.tight .pin.node b{font-size:calc(var(--unit)*34);line-height:1.13}
+#outer.tight .pin.node b{font-size:min(calc(var(--unit)*34),calc(var(--unit-y)*44));line-height:1.13}
 #outer.tight .pin.node span,#outer.tight .pin.node svg{display:none}
 @media(max-width:760px),(max-height:510px){
  .welcome{margin:6px 0 4px}
