@@ -34,7 +34,19 @@ const assetVersion=version.digest("hex").slice(0,12);
 if(dest!=="public"){
   const dir=join(dest,"fieldwork");
   cpSync(source,dir,{recursive:true});
-  cpSync("public/notebook",join(dest,"notebook"),{recursive:true});
+  // Keep the map, its linked experiments and the inspection model on the same release.
+  const notebook=join(dest,"notebook");
+  cpSync("public/notebook",notebook,{recursive:true});
+  const textFiles=["index.html","style.css","app.mjs","field.mjs","engine.mjs","atlas.mjs","book.mjs"];
+  const hash=createHash("sha256").update(assetVersion);
+  for(const file of textFiles)hash.update(readFileSync(join(notebook,file)));
+  const tag=hash.digest("hex").slice(0,12);
+  for(const file of textFiles){
+    const path=join(notebook,file);
+    const code=readFileSync(path,"utf8");
+    const marked=code.replace(/((?:src=|href=|from )["']\.\.?\/(?:fieldwork\/)?[\w-]+\.(?:mjs|css))(?=["'])/g,"$1?v="+tag);
+    if(marked!==code)writeFileSync(path,marked);
+  }
   for(const file of ["guide.mjs","demo.mjs"]){
     const code=readFileSync(join(source,file),"utf8");
     writeFileSync(join(dir,file),code.replace('"./model.mjs"',`"./model.mjs?v=${assetVersion}"`));

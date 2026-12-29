@@ -185,7 +185,7 @@ function enginePanel(p){
  ${box('joined','Participating here')+(id==='rooms'?'':box('trained','Till has ten days of signed cash'))}</section>
  <p class="explain">${id==='rooms'?'IT = clip(H_gov · S_gov · κ · CT_W · β_gov, 0, 1). This example uses 1 for each governance input except CT_W and κ.':'The example till has equal cash in and out, so H_cap is 0.5 after training and zero before. S and β are 1. κ switches participation. L = clip(H_cap · S · κ · CT_W · β, 0, 1). EP = XP · L + 0.15 · L, capped at the example list amount of 1.'}</p>`:''}
  ${id==='mint'?`<details open><summary>Show the calculation</summary><p class="sub" id="math"></p><p class="sub">The structural floor XP ≥ ΔS/c_L² is never a second score. The site example uses the product. At the linked revision, xp-mint takes the larger of the product and a floor calculation, simplifies effort and substitutes 1 for zero elapsed seconds. The service and this illustration can differ.</p></details>`:''}
- ${main||meter?'<p class="fine">Simulation only. Gate inputs come from Run a Claim. No record, sale or vote leaves this browser.</p>':''}
+ ${main||meter?'<p class="fine">Simulation only. The inspection uses the same model as <a href="/demo/run-a-claim/#inspection">Run a Claim</a>. No record, sale or vote leaves this browser.</p>':''}
  <h3>Follow the connection</h3>${steps(p.related)}
  ${id==='signal'?`<h3>Music and filters</h3><p class="sub">The Lladnaros catalog audit reads “Syntax Sabotage” as a study of politeness as a filter. What gets lost when someone rewrites the original report to make it sound better?</p><p class="sub"><a href="/papers/closing-the-loop">Read Closing the Loop ↗</a> · <a href="/music">Music ↗</a></p>${jump('music','Explore music '+svg('next'),'block outline')}`:''}
  <details open><summary>Read the source</summary><p class="sub"><a href="${p.ref}">Extropy Engine ↗</a> · <a href="${diagram}">Architecture ↗</a></p>
@@ -208,7 +208,7 @@ function updateEngine(){
  if($('#history')){
   const focus=log[selectedVisit]
   $('[data-act=append]').disabled=!!reason
-  $('#history').innerHTML=`<div class="row"><small>Visit history · sample</small>${jump('dag','DAG '+svg('chev'))}</div><ol class="records"><li><b>R01</b> Repair · 10/10</li>${log.map((e,i)=>`<li><button data-visit="${i}" aria-pressed="${i===selectedVisit}">${readingId(i)} · Day ${e.day} · ${e.clicks}/10</button><br><span>Parent ${i?readingId(i-1):'R01'} · ${e.xp.toFixed(4)} XP</span></li>`).join('')}<li class="draft"><b>${readingId(log.length)}</b> Day ${day} · proposed</li></ol>
+  $('#history').innerHTML=`<div class="row"><small>Visit history · sample</small>${id==='dag'?jump(root,'Exit to map '+svg('chev')):jump('dag','DAG '+svg('chev'))}</div><ol class="records"><li><b>R01</b> Repair · 10/10</li>${log.map((e,i)=>`<li><button data-visit="${i}" aria-pressed="${i===selectedVisit}">${readingId(i)} · Day ${e.day} · ${e.clicks}/10</button><br><span>Parent ${i?readingId(i-1):'R01'} · ${e.xp.toFixed(4)} XP</span></li>`).join('')}<li class="draft"><b>${readingId(log.length)}</b> Day ${day} · proposed</li></ol>
   ${focus?`<p class="sub">Reading ${readingId(selectedVisit)} · ${focus.inspector} observed ${focus.clicks}/10 on day ${focus.day}. ${focus.checker} checked the log. F = ${focus.frequency}. ${focus.held?'The gate met its target.':'The gate missed its target. The inspection is still complete.'}</p>`:''}`
  }
  field.paint()

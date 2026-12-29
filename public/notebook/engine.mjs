@@ -148,14 +148,14 @@ function route(layout,a,b){
  if(narrow&&a==='record'&&b==='review')return [[x+126,y],[610,y],[610,v],[u+126,v]]
  if(narrow&&a==='record'&&b==='proof')return [[x,y+56],[x,203],[310,203],[310,v],[u+126,v]]
  if(narrow&&a==='record'&&b==='sealed')return [[x,y+56],[x,203],[9,203],[9,v],[u-126,v]]
- if(!narrow&&a==='record'&&b==='review')return [[x+90,y+56],[x+90,220],[815,220],[815,v],[u-126,v]]
+ if(!narrow&&a==='record'&&b==='review')return [[x,y+56],[x,265.5],[815,265.5],[815,v],[u-126,v]]
  if(y===v)return [[x+dx,y],[u-dx,v]]
  if(x===u)return [[x,y+dy],[u,v-dy]]
  if(!narrow&&b==='blocked')return [[x+54,y+56],[x+54,470],[u,470],[u,v-56]]
  return [[x,y+dy],[x,(y+v)/2],[u,(y+v)/2],[u,v-dy]]
 }
 export function wires(ctx,l,active,model){
- const {w,h,narrow}=l
+ const {narrow}=l,labels=[]
  ctx.save()
  ctx.textAlign='center';ctx.textBaseline='middle'
  for(const [a,b,label] of l.edges){
@@ -171,13 +171,19 @@ export function wires(ctx,l,active,model){
   ctx.moveTo(2,0);ctx.lineTo(-11,-7);ctx.lineTo(-11,7);ctx.closePath();ctx.fill();ctx.restore()
   if(!narrow&&label){
    const [x1,y1]=pts[0],[x2,y2]=pts.at(-1)
-   const tx=pts.length===2?(x1+x2)/2:b==='review'?815:(pts[1][0]+pts[2][0])/2
-   const ty=pts.length===2?(y1+y2)/2:b==='review'?547:pts[1][1]
-   ctx.font='600 15px system-ui';const size=ctx.measureText(label).width+10
+   const layer=a==='record'&&['privacy','proof','sealed'].includes(b)
+   const tx=layer?x2:pts.length===2?(x1+x2)/2:b==='review'?815:(pts[1][0]+pts[2][0])/2
+   const ty=layer?311:pts.length===2?(y1+y2)/2:b==='review'?547:pts[1][1]
+   ctx.font='600 16px system-ui';const size=ctx.measureText(label).width+10
    if(x1!==x2&&pts.length===2&&Math.abs(x1-x2)<size+10)continue
-   ctx.fillStyle='#f8f4e8';ctx.fillRect(tx-size/2,ty-11,size,22)
-   ctx.fillStyle=color;ctx.fillText(label,tx,ty)
+   labels.push({tx,ty,size,label,color})
   }
+ }
+ // Keep wire text clear of later branches and readable even on the inactive path.
+ ctx.globalAlpha=1
+ for(const {tx,ty,size,label,color} of labels){
+  ctx.fillStyle='#fbf8ed';ctx.fillRect(tx-size/2,ty-12,size,24)
+  ctx.fillStyle=color;ctx.fillText(label,tx,ty)
  }
  ctx.restore()
 }
