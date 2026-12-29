@@ -8,7 +8,7 @@ export const compact=matchMedia('(max-width:760px),(max-height:510px)')
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const clamp=(x,min,max)=>Math.max(min,Math.min(max,x))
 export function createField(ui){
- const canvas=document.querySelector('canvas'),outer=document.querySelector('#outer'),layer=document.querySelector('#pins')
+ const stage=document.querySelector('#stage'),canvas=document.querySelector('canvas'),outer=document.querySelector('#outer'),layer=document.querySelector('#pins')
  const ctx=canvas.getContext('2d'),cache=new Map(),pointers=new Map()
  let ratio=1.5,width=1,height=1,bw=1,scale=1,cam=fresh(),moving=false,gesture,stroke,pan,freeze=0,eraser=false,tempInk
  const pos=({x,y},c=cam)=>[width/2+(x-c.x)*bw*c.z,height/2+(y-c.y)*bw*c.z/ratio]
@@ -169,9 +169,9 @@ export function createField(ui){
   if(eraser){eraser=false;ui.commitInk(tempInk)}
   tempInk=null;paint()
  }
- canvas.addEventListener('pointerdown',e=>{
+ stage.addEventListener('pointerdown',e=>{
   if(moving||e.button>0)return
-  canvas.setPointerCapture(e.pointerId)
+  const capture=e.target.closest('button')||canvas;capture.setPointerCapture(e.pointerId)
   const pt=local(e);pointers.set(e.pointerId,pt)
   if(pointers.size>1){
    if(eraser)ui.restoreInk(tempInk)
@@ -181,10 +181,10 @@ export function createField(ui){
   if(['pen','eraser'].includes(ui.mode()))tempInk=ui.strokes(page().id).slice()
   if(ui.mode()==='pen')stroke={color:ui.color(),width:ui.thickness()/(bw*cam.z),points:[point]}
   else if(ui.mode()==='eraser')erase(point)
-  else pan={start:pt,moved:false}
+  else pan={start:pt,moved:false,pin:capture!==canvas}
   paint()
  })
- canvas.addEventListener('pointermove',e=>{
+ stage.addEventListener('pointermove',e=>{
   if(moving)return
   if(!pointers.has(e.pointerId)){
    if(ui.mode()==='hand')canvas.style.cursor=near(...coord(local(e)),.115)?'zoom-in':'grab'
@@ -207,7 +207,8 @@ export function createField(ui){
   if(!pointers.has(e.pointerId))return
   pointers.delete(e.pointerId)
   if(pointers.size)return
-  const click=!gesture&&pan&&!pan.moved&&e.type==='pointerup'
+  const click=!gesture&&pan&&!pan.pin&&!pan.moved&&e.type==='pointerup'
+  if(gesture||pan?.moved)blockPin=performance.now()+280
   gesture=null;pan=null
   finish()
   if(!click||moving)return
@@ -215,7 +216,9 @@ export function createField(ui){
   if(ui.mode()==='add'||ui.mode()==='move')ui.add(x,y)
   else if(target)ui.go(target.id)
  }
- for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,release)
+ let blockPin=0
+ stage.addEventListener('click',e=>{if(e.detail&&performance.now()<blockPin)e.stopPropagation()},true)
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(ev,release)
  canvas.addEventListener('dblclick',e=>{if(!moving&&ui.mode()==='hand')zoom(1.8,...local(e))})
  document.querySelector('#stage').addEventListener('wheel',e=>{
   e.preventDefault()

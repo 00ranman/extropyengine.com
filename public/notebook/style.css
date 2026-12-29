@@ -230,3 +230,5 @@ aside button,.steps span{overflow-wrap:anywhere;min-width:0}
 #outer .pin.node[data-go=verify] span{font-size:calc(var(--unit)*16)}
 #outer .pin.node[data-go=identity] span{font-size:calc(var(--unit)*16)}
 @media(max-width:375px){#scale #percent{display:flex;min-width:38px}#rail button,#scale button{min-width:30px}#rail{left:5px}#foot{right:5px}}
+
+@media(max-width:375px){.maphead .primary{padding-inline:5px}.maphead .row{gap:3px}#outer .maphead h1{font-size:19px!important}}

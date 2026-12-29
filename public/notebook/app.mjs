@@ -131,7 +131,7 @@ function render(camera){
  $('#outer').classList.toggle('portrait',!!b?.narrow)
  $('#heading').innerHTML=b?
    `<div class="maphead"><div><small>${b.id==='dag'?'Inside the ledger':'Interactive model'}</small><h1>${b.id==='dag'?'The causal DAG':'Extropy Engine'}</h1></div>
-   <div class="row">${b.id==='dag'?jump(root,'Full map','outline'):jump('dag',svg('graph')+' DAG','outline')}${jump('reading','Run a check '+svg('next'),'primary')}</div></div>`:
+   <div class="row">${b.id==='dag'?jump(root,'Full map','outline'):jump('dag',svg('graph')+' DAG','outline')}${jump('reading','Check the gate '+svg('next'),'primary')}</div></div>`:
    p.question&&!p.lab?`<p>${p.question}</p><a href="${p.href}">${p.link} ↗</a>`:id===blank?'<p>Draw here. Put a new page anywhere with the + page tool.</p>':id===home?'<p>Six ways to look at one concert</p>':''
  $('#hint').innerHTML=svg('mouse')+(b?'Open a block · Scroll to zoom':'Drag to pan · Pinch or scroll to zoom')
  $('#change').innerHTML=b?jump(home,svg('map')+' Six fields'):jump(root,svg('graph')+' Engine map')
@@ -187,6 +187,7 @@ function enginePanel(p){
  ${id==='mint'?`<details open><summary>Show the calculation</summary><p class="sub" id="math"></p><p class="sub">The structural floor XP ≥ ΔS/c_L² is never a second score. The site example uses the product. At the linked revision, xp-mint takes the larger of the product and a floor calculation, simplifies effort and substitutes 1 for zero elapsed seconds. The service and this illustration can differ.</p></details>`:''}
  ${main||meter?'<p class="fine">Simulation only. Gate inputs come from Run a Claim. No record, sale or vote leaves this browser.</p>':''}
  <h3>Follow the connection</h3>${steps(p.related)}
+ ${id==='signal'?`<h3>Music and filters</h3><p class="sub">The Lladnaros catalog audit reads “Syntax Sabotage” as a study of politeness as a filter. What gets lost when someone rewrites the original report to make it sound better?</p><p class="sub"><a href="/papers/closing-the-loop">Read Closing the Loop ↗</a> · <a href="/music">Music ↗</a></p>${jump('music','Explore music '+svg('next'),'block outline')}`:''}
  <details open><summary>Read the source</summary><p class="sub"><a href="${p.ref}">Extropy Engine ↗</a> · <a href="${diagram}">Architecture ↗</a></p>
  <div class="links">${p.paths.map(k=>{const [name,href]=source(k);return `<a href="${href}">${name} ↗</a>`}).join('')}</div><p class="fine">GitHub · ${revision.slice(0,7)} · design and prototype</p></details>
  <h3>${c[0]}</h3><p class="sub">${c[1]}</p>
@@ -219,7 +220,7 @@ function lesson(p){
  return panelHead(intro?'Shared experiment':titled(parent)+(guideTour?' · '+(step+1)+' / 6':''))+
  `<h2>${p.title}</h2>${intro?`<p>One band. One square. Six decisions.</p><p class="explain">An imaginary town gives the band a closing time. Change the set and follow the same clock through the crew bill, a vote and two pieces of evidence. The cue and the gate queue are separate exercises at this show.</p>`:`<p class="question">${p.question}</p><p class="explain">${p.body}</p>`}
  <div id="output" class="callout" aria-live="polite"></div>
- <section>${(intro?['songs','bpm']:p.keys).map(k=>range(k,...controls[k])).join('')}</section>
+ <section>${(intro?['songs','bpm']:p.keys).map(k=>range(k,...controls[k].slice(0,4))).join('')}</section>
  ${intro?`${action('begin','Start with the band '+svg('next'),'primary block')}${steps(tour)}`:
  `${guideTour?step===5?jump('concert','Review the show '+svg('next'),'primary block'):jump(tour[step+1],'Next · '+titled(tour[step+1])+' '+svg('next'),'primary block'):''}
  <p class="challenge">${p.challenge}</p><h3>Inside the Engine</h3><p class="sub">${ref[1]}</p>
