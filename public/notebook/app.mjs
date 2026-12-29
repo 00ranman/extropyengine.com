@@ -1,6 +1,6 @@
 import {atlas,home,children,fieldIds,tour,controls,display,normalize,defaults,result,concert,time} from './atlas.mjs'
 import {empty,parseFile,removeTree,makeId,validId,publicPage,bookPage,blank,colors,key} from './book.mjs'
-import {root,source,diagram,revision,layout,draft,calculate,readingId,live} from './engine.mjs'
+import {root,source,diagram,revision,layout,draft,calculate,recordVisit,nextWeek,readingId,live} from './engine.mjs'
 import {createField,compact} from './field.mjs'
 
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
@@ -181,17 +181,21 @@ function enginePanel(p){
  ${!main?details:''}
  ${main||meter?`<div class="callout" id="output" aria-live="polite"></div>`:''}
  ${main?`<div class="row visit-actions">${action('append','Record visit →','primary')+action('resetCase','Reset example')}</div>
- <p id="lastVisit" class="sub" hidden></p>
- <section class="controls">${range('clicks','Successful latches',0,10,1,'sim')}
- ${box('complete','All ten outcomes recorded')+box('signed','Priya checked the log')+box('copy','Reuse an old reading')}
+ <button data-act="nextWeek" class="block outline" hidden></button>
+ <section id="visitInputs" class="controls">
+ <div id="sampleReading">${range('clicks','Successful latches',0,10,1,'sim')}</div>
+ <label id="newReading" hidden>Successful latches this visit
+ <select id="latches"><option value="">Choose a result…</option>${Array.from({length:11},(_,i)=>`<option value="${10-i}">${10-i} of 10</option>`).join('')}</select></label>
+ ${box('complete','All ten outcomes recorded')+box('signed','Priya checked this log')+box('copy','Reuse an old reading')}
  </section>
+ <p id="lastVisit" class="sub" hidden></p>
  ${details}
  <div id="history"></div>`:''}
  ${meter?`<section>${range('web','CT on this web',0,100,5,'sim')+range('days','Idle days',0,730,10,'sim')}
  ${box('joined','Participating here')+(id==='rooms'?'':box('trained','Till has ten days of signed cash'))}</section>
  <p class="explain">${id==='rooms'?'IT = clip(H_gov · S_gov · κ · CT_W · β_gov, 0, 1). This example uses 1 for each governance input except CT_W and κ.':'The example till has equal cash in and out, so H_cap is 0.5 after training and zero before. S and β are 1. κ switches participation. L = clip(H_cap · S · κ · CT_W · β, 0, 1). EP = XP · L + 0.15 · L, capped at the example list amount of 1.'}</p>`:''}
  ${id==='mint'?`<details open><summary>Show the calculation</summary><p class="sub" id="math"></p><p class="sub">The structural floor XP ≥ ΔS/c_L² is never a second score. The site example uses the product. At the linked revision, xp-mint takes the larger of the product and a floor calculation, simplifies effort and substitutes 1 for zero elapsed seconds. The service and this illustration can differ.</p></details>`:''}
- ${main||meter?'<p class="fine">Simulation only. The inspection uses the same model as <a href="/demo/run-a-claim/#inspection">Run a Claim</a>. No record, sale or vote leaves this browser.</p>':''}
+ ${main||meter?'<p class="fine">Simulated days and signatures. This browser cannot verify a real visit. The inspection uses the same model as <a href="/demo/run-a-claim/#inspection">Run a Claim</a>. No record, sale or vote leaves this browser.</p>':''}
  <h3>Follow the connection</h3>${steps(p.related)}
  ${id==='signal'?`<h3>Music and filters</h3><p class="sub">The Lladnaros catalog audit reads “Syntax Sabotage” as a study of politeness as a filter. What gets lost when someone rewrites the original report to make it sound better?</p><p class="sub"><a href="/papers/closing-the-loop">Read Closing the Loop ↗</a> · <a href="/music">Music ↗</a></p>${jump('music','Explore music '+svg('next'),'block outline')}`:''}
  <details open><summary>Read the source</summary><p class="sub"><a href="${p.ref}">Extropy Engine ↗</a> · <a href="${diagram}">Architecture ↗</a></p>
@@ -201,23 +205,34 @@ function enginePanel(p){
  ${action('snapshot',svg('note')+' Add a linked note','outline block')}`
 }
 function updateEngine(){
- const m=model(),{day,r,reason,xp,xpNow,L,ep,it,ct}=m
+ const m=model(),{day,recorded,r,reason,xp,xpNow,L,ep,it,ct}=m
+ const phase=recorded?'Recorded':'Preview'
  for(const el of all('[data-sim]')){
-  const k=el.dataset.sim;el.value=s[k];$('#out-'+k).textContent=k==='web'?s.web/100:k==='clicks'?s.clicks+'/10':s.days
+  const k=el.dataset.sim;if(s[k]===null)continue;el.value=s[k];$('#out-'+k).textContent=k==='web'?s.web/100:k==='clicks'?s.clicks+'/10':s.days
  }
  for(const n of all('.node'))n.querySelector('span').textContent=live(n.dataset.go,m,s,log)
  const meter=id==='rooms'||id==='till'||id==='standing'
  if($('#output'))$('#output').innerHTML=meter?
-  `<strong>${id==='rooms'?'IT '+it.toFixed(3):id==='standing'?'Separate records':'L '+L.toFixed(3)}</strong><p>XP preview ${xpNow.toFixed(4)} for this inspection · CT ${ct.toFixed(3)} here · CAT unchanged</p><div>${id==='rooms'?'IT burns in this tally. Changing global XP cannot buy more votes.':'EP '+ep.toFixed(4)+' born and burned in the sale. Held EP 0.'}</div>`:
-  `<strong>${reason?'Open · 0 XP':'Preview · '+xp.toFixed(4)+' XP'}</strong><p>Day ${day} · ${reason||(r.held?'All ten latched.':'The gate missed its target. The inspection still counts.')}</p><div>${s.complete&&!s.copy?'Ten unknown outcomes → zero unknowns.':'No fresh, complete log.'} ${!reason?'F = '+r.frequency+'.':''}</div>`
- if($('#math'))$('#math').textContent=reason?'No eligible return for this trial.':'R = 1. F = '+r.frequency+'. The example maps ten newly known outcomes to ΔS = 10/100. One effort component is active, 1/6 hour × 0.8 informational weight. At 600 seconds the log is 0.3. Preview = '+xp.toFixed(4)+' XP.'
+  `<strong>${id==='rooms'?'IT '+it.toFixed(3):id==='standing'?'Separate records':'L '+L.toFixed(3)}</strong><p>${recorded?'Recorded XP after idle time':'XP preview'} ${xpNow.toFixed(4)} for this inspection · CT ${ct.toFixed(3)} here · CAT unchanged</p><div>${id==='rooms'?'IT burns in this tally. Changing global XP cannot buy more votes.':'EP '+ep.toFixed(4)+' born and burned in the sale. Held EP 0.'}</div>`:
+  `<strong>${reason?'Open · 0 XP':phase+' · '+xp.toFixed(4)+' XP'}</strong><p>Day ${day} · ${reason||r.clicks+'/10 · '+(r.held?'All latched.':'Gate missed. Inspection complete.')}</p><div>${recorded?'Visit on file.':day===1?'Sample visit.':'New simulated week.'} ${reason?'No new mark.':'Ten outcomes known. F = '+r.frequency+'.'}</div>`
+ if($('#math'))$('#math').textContent=reason?'No eligible return for this trial.':'R = 1. F = '+r.frequency+'. The example maps ten newly known outcomes to ΔS = 10/100. One effort component is active, 1/6 hour × 0.8 informational weight. At 600 seconds the log is 0.3. '+phase+' = '+xp.toFixed(4)+' XP.'
  if($('#history')){
   const last=log.at(-1),receipt=$('#lastVisit')
-  receipt.hidden=!last
-  receipt.textContent=last?`Recorded · Day ${last.day} · ${last.clicks}/10 · ${last.xp.toFixed(4)} XP`:''
+  const advance=$('[data-act=nextWeek]')
+  advance.hidden=!recorded
+  advance.textContent='Start next simulated week · Day '+(day+7)
+  $('#visitInputs').hidden=recorded
+  $('#sampleReading').hidden=day!==1
+  $('#newReading').hidden=day===1
+  $('#latches').value=s.clicks??''
+  for(const el of all('[data-gate]'))el.checked=s[el.dataset.gate]
+  $('[data-gate=complete]').disabled=s.clicks===null||s.copy
+  $('[data-gate=signed]').disabled=!s.complete||s.copy
+  receipt.hidden=!last||recorded
+  receipt.textContent=last?`Previous visit · Day ${last.day} · ${last.clicks}/10 · ${last.xp.toFixed(4)} XP`:''
   const focus=log[selectedVisit]
-  $('[data-act=append]').disabled=!!reason
-  $('#history').innerHTML=`<div class="row"><small>Visit history · sample</small>${id==='dag'?jump(root,'Exit to map '+svg('chev')):jump('dag','DAG '+svg('chev'))}</div><ol class="records"><li><b>R01</b> Repair · 10/10</li>${log.map((e,i)=>`<li><button data-visit="${i}" aria-pressed="${i===selectedVisit}">${readingId(i)} · Day ${e.day} · ${e.clicks}/10</button><br><span>Parent ${i?readingId(i-1):'R01'} · ${e.xp.toFixed(4)} XP recorded</span></li>`).join('')}<li class="draft"><b>${readingId(log.length)}</b> Day ${day} · proposed</li></ol>
+  $('[data-act=append]').disabled=recorded||!!reason
+  $('#history').innerHTML=`<div class="row"><small>Visit history · sample</small>${id==='dag'?jump(root,'Exit to map '+svg('chev')):jump('dag','DAG '+svg('chev'))}</div><ol class="records"><li><b>R01</b> Repair · 10/10</li>${log.map((e,i)=>`<li><button data-visit="${i}" aria-pressed="${i===selectedVisit}">${readingId(i)} · Day ${e.day} · ${e.clicks}/10</button><br><span>Parent ${i?readingId(i-1):'R01'} · ${e.xp.toFixed(4)} XP recorded</span></li>`).join('')}${recorded?'':`<li class="draft"><b>${readingId(log.length)}</b> Day ${day} · proposed</li>`}</ol>
   ${focus?`<p class="sub">Reading ${readingId(selectedVisit)} · ${focus.inspector} observed ${focus.clicks}/10 on day ${focus.day}. ${focus.checker} checked the log. F = ${focus.frequency}. ${focus.held?'The gate met its target.':'The gate missed its target. The inspection is still complete.'}</p>`:''}`
  }
  field.paint()
@@ -331,8 +346,18 @@ document.addEventListener('submit',e=>{
 document.addEventListener('input',e=>{
  const el=e.target,k=el.dataset.param
  if(k){data.values[k]=+el.value;normalize(data.values,k);updateLesson();persist()}
- if(el.dataset.sim){s[el.dataset.sim]=+el.value;updateEngine()}
- if(el.dataset.gate){s[el.dataset.gate]=el.checked;updateEngine()}
+ if(el.id==='latches'||el.dataset.sim==='clicks'){
+  s.clicks=el.value===''?null:+el.value
+  s.signed=false
+  if(el.id==='latches')s.complete=false
+  updateEngine()
+ }else if(el.dataset.sim){s[el.dataset.sim]=+el.value;updateEngine()}
+ if(el.dataset.gate){
+  const key=el.dataset.gate
+  s[key]=el.checked
+  if(key!=='signed')s.signed=false
+  updateEngine()
+ }
  if(el.id==='name'||el.id==='body'){
   page()[el.id==='name'?'title':'body']=el.value;crumbs();persist()
  }
@@ -370,9 +395,15 @@ function act(a){
  case 'begin':guideTour=true;go(tour[0]);break
  case 'resetLab':data.values=defaults();save();updateLesson();break
  case 'append':{
-  const m=model()
-  if(m.reason)break
-  log.push(m.r);selectedVisit=log.length-1;updateEngine();$('.records').scrollTop=$('.records').scrollHeight
+  if(!recordVisit(log,s))break
+  selectedVisit=log.length-1;updateEngine();$('.records').scrollTop=$('.records').scrollHeight
+  break
+ }
+ case 'nextWeek':{
+  if(!nextWeek(log,s))break
+  updateEngine()
+  aside.scrollTop=0
+  $('#latches').focus({preventScroll:true})
   break
  }
  case 'resetCase':log.length=0;selectedVisit=-1;Object.assign(s,draft());render();break

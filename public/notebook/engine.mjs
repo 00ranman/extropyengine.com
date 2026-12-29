@@ -62,7 +62,7 @@ part('till','Merchant till','Sale','L → EP → 0 held',
  'A compatible till uses local CT, this person’s record here, the till’s signed cash window and the relevant skill. L is calculated for this ticket. EP is born and burned in the same sale. Cash covers the remainder. No treasury reimburses anyone.',
  'sale merchant-till','/math#house','standing faces rooms','economics')
 part('rooms','Governance','DFAO','This proposal · IT',
- 'A Decentralized Fractal Autonomous Organization (DFAO) sets the rules for its own decisions. NANO, MICRO, MESO, MACRO and PLANETARY describe increasing scope. A crew might change its inspection schedule. Only the planetary scope reaches the whole mesh. IT is computed for this proposal and burns in the tally. XP cannot buy the vote.',
+ 'A Decentralized Fractal Autonomous Organization (DFAO) sets the rules for its own decisions. NANO, MICRO, MESO, MACRO and PLANETARY describe increasing scope. A crew might change its inspection schedule. Only the planetary scope reaches the whole mesh. Think of IT as EP for voting. EP lasts one sale. IT is computed for one proposal and burns in that tally. Voting spends neither XP nor EP.',
  'vote governance dfao-registry','/key#it','standing reading review','government')
 part('before','Prior record','Parent','Gate repaired',
  'The chain starts with R01, a repair record reporting ten straight latches on the day of the job. Every new visit then cites the prior visit. That is a dated observation. The claim that the gate still latches today is a new question. Follow the child records to see which checks used the repair as their starting point.',
@@ -87,19 +87,34 @@ part('repeat','Next visit','Child','Test it again',
  'product validation-neighborhoods','/demo/run-a-claim/#inspection','reading record mint','systems','dag')
 
 atlas.dag.board='dag'
-export const draft=()=>({clicks:10,complete:true,signed:true,copy:false,days:0,web:80,trained:true,joined:true})
+export const draft=()=>({day:1,clicks:10,complete:true,signed:true,copy:false,days:0,web:80,trained:true,joined:true})
 export const sample={worker:'Mara',inspector:'Deshawn',checker:'Priya'}
 export function calculate(log,s){
- const day=1+7*log.length
+ const day=s.day,last=log.at(-1),recorded=last?.day===day
+ // A receipt stays on its own day. Only an explicit new week opens a draft.
+ const r=recorded?last:inspectGate(log,{...sample,day,clicks:s.clicks,recorded:s.complete?10:9})
  let reason=''
- if(s.copy)reason='An old reading adds no new evidence.'
- else if(!s.signed)reason='Waiting for an independent signature on the reading.'
- const r=inspectGate(log,{...sample,day,clicks:s.clicks,recorded:s.complete?10:9})
- if(r.error)reason=r.error
+ if(!recorded){
+  if(s.copy)reason='An old reading adds no new evidence.'
+  else if(s.clicks===null)reason='Choose a fresh result for ten swings.'
+  else if(r.error)reason=r.error
+  else if(!s.signed)reason='Waiting for an independent signature on the reading.'
+ }
  const xp=reason?0:r.xp
  const ct=leak(s.web/100,s.days),xpNow=leak(xp,s.days)
  const L=(s.trained?.5:0)*ct*Number(s.joined)
- return {day,reason,xp,ct,L,xpNow,ep:Math.min(1,(xpNow+.15)*L),it:ct*Number(s.joined),r}
+ return {day,recorded,reason,xp,ct,L,xpNow,ep:Math.min(1,(xpNow+.15)*L),it:ct*Number(s.joined),r}
+}
+export function recordVisit(log,s){
+ const m=calculate(log,s)
+ if(m.recorded||m.reason)return false
+ log.push(m.r)
+ return true
+}
+export function nextWeek(log,s){
+ if(log.at(-1)?.day!==s.day)return false
+ Object.assign(s,{day:s.day+7,clicks:null,complete:false,signed:false,copy:false})
+ return true
 }
 export const readingId=i=>'I'+String(i+1).padStart(2,'0')
 export const boards={
@@ -126,16 +141,17 @@ export function layout(id,narrow){
  return {points,w,h,pins,narrow,edges:b.edges,id}
 }
 export function live(id,m,s,log){
- const read=s.complete?s.clicks+'/10':'Log incomplete'
+ const index=log.length-Number(m.recorded)
+ const read=m.recorded?m.r.clicks+'/10':s.complete?s.clicks+'/10':'Log incomplete'
  switch(id){
- case 'ledger':return 'Day '+m.day+' · '+readingId(log.length)
+ case 'ledger':return 'Day '+m.day+' · '+readingId(index)
  case 'reading':return s.copy?'Reused log':read
- case 'verify':return m.reason?'Stays open':'Ready to record'
- case 'mint':return m.reason?'0 XP · refused':'Preview '+m.xp.toFixed(4)+' XP'
+ case 'verify':return m.recorded?'Recorded':m.reason?'Stays open':'Ready to record'
+ case 'mint':return m.reason?'0 XP · refused':(m.recorded?'Recorded ':'Preview ')+m.xp.toFixed(4)+' XP'
  case 'blocked':return m.reason?'0 XP · refused':'0 XP if refused'
  case 'dag':return log.length+' linked visit'+(log.length===1?'':'s')
- case 'before':return log.length?readingId(log.length-1)+' · '+log.at(-1).clicks+'/10 then':'R01 · 10/10 then'
- case 'record':return readingId(log.length)+' · '+(s.copy?'copied':read)
+ case 'before':return index?readingId(index-1)+' · '+log[index-1].clicks+'/10 then':'R01 · 10/10 then'
+ case 'record':return readingId(index)+' · '+(s.copy?'copied':read)
  case 'repeat':return 'Day '+(m.day+7)+' · unknown'
  case 'standing':return 'XP · CT · CAT'
  case 'rooms':return 'IT '+m.it.toFixed(2)+' · one tally'

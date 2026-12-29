@@ -116,3 +116,35 @@ test("ten fresh observations and distinct roles are required in the example",()=
     assert.ok(result.error);assert.equal(result.xp,undefined);
   }
 });
+
+import {draft,calculate,nextWeek,recordVisit,live} from "../../public/notebook/engine.mjs";
+test("a record cannot advance time, a new week cannot reuse the sample",()=>{
+  const log=[],s=draft();
+  assert.equal(nextWeek(log,s),false);
+  assert.ok(recordVisit(log,s));
+  assert.equal(recordVisit(log,s),false);
+  assert.equal(calculate(log,s).day,1);
+  assert.equal(log.length,1);
+  near(log[0].xp,.004);
+  assert.equal(live("before",calculate(log,s),s,log),"R01 · 10/10 then");
+  assert.ok(nextWeek(log,s));
+  assert.equal(nextWeek(log,s),false);
+  assert.deepEqual([s.day,s.clicks,s.complete,s.signed,s.copy],[8,null,false,false,false]);
+  assert.equal(calculate(log,s).xp,0);
+  assert.equal(recordVisit(log,s),false);
+  // Even a signed blank or a marked copy of a perfect run is ineligible.
+  s.complete=s.signed=true;
+  assert.equal(recordVisit(log,s),false);
+  s.clicks=10;s.copy=true;
+  assert.equal(recordVisit(log,s),false);
+  s.copy=false;
+  assert.ok(recordVisit(log,s));
+  near(log[1].xp,.003);
+  assert.ok(nextWeek(log,s));
+  s.clicks=0;s.complete=true;
+  assert.equal(recordVisit(log,s),false);
+  s.signed=true;
+  assert.ok(recordVisit(log,s));
+  near(log[2].xp,.001);
+  assert.deepEqual(log.map(r=>[r.day,r.clicks]),[[1,10],[8,10],[15,0]]);
+});

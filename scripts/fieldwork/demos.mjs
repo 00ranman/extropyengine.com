@@ -9,12 +9,13 @@ const inspection=(pocket=false)=>`<section class="panel" id="inspection" ${pocke
 <p class="eyebrow">The inspection · Separate work</p>
 <h2>Did it latch this time?</h2>
 <p>Ten straight clicks pass the gate. Swing one is a test. The next nine are retests. The inspector’s job is to record all ten outcomes, including misses. A complete check can earn XP even when the gate fails.</p>
-<p id="visitNote">${pocket?"Pick a neighbor to check the gate again.":"Mara worked on the gate. Deshawn runs the test. Priya checks the dated log. Each new visit samples a different week."}</p>
+<p id="visitNote">${pocket?"Pick a neighbor to check the gate again.":"Mara worked on the gate. Deshawn runs the test. Priya checks the dated log. Choose one complete, checked log for this simulated week. Starting the next week adds no evidence by itself."}</p>
 <div class="controls">${pocket?["inspector","checker"].map((id,i)=>`<label>${i?"Checks the log":"Tests the gate"}<select id="${id}"></select></label>`).join(""):""}</div>
 <div class="controls">
 ${btn("nine","9 clicks · one miss")}${btn("ten","10 straight clicks","primary")}
 ${btn("copyReading","Reuse last reading")}
 </div>
+${pocket?"":'<button id="nextWeek" type="button" disabled>Start next simulated week</button>'}
 <div id="inspectionResult" role="status" class="receipt">Choose the result of a simulated visit.</div>
 <ol class="visits" id="visits"></ol>
 <details><summary>How does the inspector earn XP?</summary>

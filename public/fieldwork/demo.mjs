@@ -30,15 +30,23 @@ if(el("claim")){
 }
 
 // Both demos use the same inspection model, with their own clock and history.
-function inspections(getVisit,save,restart){
-  let log=[];
+function inspections(getVisit,save){
+  let log=[],day=1;
+  const week=el("nextWeek");
   const draw=()=>{
+    if(week){
+      const recorded=log.at(-1)?.day===day;
+      el("nine").disabled=el("ten").disabled=recorded;
+      week.disabled=!recorded;
+      week.textContent=recorded?`Start next simulated week · Day ${day+7}`:"Start next simulated week";
+    }
     el("copyReading").disabled=!log.length;
     el("visits").innerHTML=log.slice().reverse().map(v=>`<li><b>Day ${v.day} · ${v.clicks}/10</b> · ${v.inspector} tested, ${v.checker} verified the log · F ${v.frequency} · ${fmt(v.xp)} inspection XP</li>`).join("");
   };
-  const reset=()=>{log=[];draw();el("inspectionResult").textContent="Choose the result of a simulated visit."};
+  const prompt=()=>{el("inspectionResult").textContent=week?`Day ${day} · Choose a fresh ten-swing log.`:"Choose the result of a simulated visit."};
+  const reset=()=>{log=[];day=1;draw();prompt()};
   const visit=(clicks,copy=false)=>{
-    const last=log.at(-1),args=getVisit(log);
+    const last=log.at(-1),args=getVisit(day);
     const result=inspectGate(log,{...args,clicks,day:copy?last.day:args.day});
     if(result.error){el("inspectionResult").textContent=result.error;return}
     log.push(result);
@@ -50,12 +58,18 @@ function inspections(getVisit,save,restart){
   on("nine",()=>visit(9));
   on("ten",()=>visit(10));
   on("copyReading",()=>visit(log.at(-1).clicks,true));
-  if(restart)on("resetVisits",reset);
+  if(week){
+    on("resetVisits",reset);
+    on("nextWeek",()=>{
+      if(log.at(-1)?.day!==day)return;
+      day+=7;draw();prompt();
+    });
+  }
   reset();
   return reset;
 }
 if(el("claim")){
-  inspections(log=>({day:1+7*log.length,worker:people[0],inspector:people[1],checker:people[2]}),()=>{},true);
+  inspections(day=>({day,worker:people[0],inspector:people[1],checker:people[2]}),()=>{});
 }
 if(el("board")){
   let day=1,board=[],record=[],inspectionsByDay=[];

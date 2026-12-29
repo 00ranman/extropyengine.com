@@ -58,12 +58,24 @@ for(const id of ["empty","flat","self"]){await click("#"+id);await expect("#verd
 await visit("demo/run-a-pocket");await click("[data-action=assign]");await click("[data-action=done]");assert.equal(await page.locator('[data-action=pass]').count(),5);await click("[data-action=pass]");await click("#end");await expect("#dayCount",/90 of 90 · 1 sealed/);
 // Gate history is cumulative. A clean run always permits another inspection.
 await visit("demo/run-a-claim");
-await click("#nine");await expect("#inspectionResult",/Needs repair/);await expect("#visits",/0\.004 inspection XP/);
-await click("#ten");await click("#ten");await expect("#inspectionResult",/Still passes/);
+assert.ok(await page.locator("#nextWeek").isDisabled());
+await page.locator("#nine").dblclick();
+await expect("#inspectionResult",/Needs repair/);await expect("#visits",/0\.004 inspection XP/);
+assert.equal(await page.locator("#visits li").count(),1);
+assert.ok(await page.locator("#ten").isDisabled());
+await page.locator("#nextWeek").dblclick();
+await expect("#inspectionResult",/Day 8/);
+assert.equal(await page.locator("#visits li").count(),1);
+assert.ok(await page.locator("#nextWeek").isDisabled());
+await click("#copyReading");await expect("#inspectionResult",/adds 0 XP/);
+await click("#ten");await click("#nextWeek");await click("#ten");await expect("#inspectionResult",/Still passes/);
+await expect("#visits",/Day 15/);
 await click("#copyReading");await expect("#inspectionResult",/adds 0 XP/);
 assert.equal(await page.locator("#visits li").count(),3);
-await click("#nine");await expect("#inspectionResult",/Reopen/);
+await click("#nextWeek");await click("#nine");await expect("#inspectionResult",/Reopen/);
 await click("#resetVisits");assert.equal(await page.locator("#visits li").count(),0);
+await expect("#inspectionResult",/Day 1 /);
+assert.ok(await page.locator("#nextWeek").isDisabled());
 
 await visit("demo/run-a-pocket");
 await click("[data-action=assign]");await click("[data-action=done]");
