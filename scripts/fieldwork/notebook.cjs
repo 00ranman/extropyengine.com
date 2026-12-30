@@ -32,6 +32,38 @@ module.exports=async function testNotebook(page){
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&
      [...document.querySelectorAll('aside:not([hidden]), header')].every(n=>n.scrollWidth<=n.clientWidth+1)))
  }
+ // The lab is a folded detour from Verification. Keep the original tab's work in place.
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:844})
+  await landing()
+  assert.equal(await page.locator('a[href*="blind-spot"]').count(),0)
+  await enter('verify')
+  const link=page.locator('aside .meter-question a')
+  assert.ok(await link.isHidden())
+  await click('aside .meter-question summary')
+  assert.ok(await link.isVisible())
+  assert.equal(await link.getAttribute('target'),'_blank')
+  assert.equal(await link.getAttribute('href'),'/notebook/blind-spot/')
+  await noOverflow()
+  // Keep requests on the intercepted page so the test never visits the public site.
+  await page.goto(await link.evaluate(a=>a.href))
+  assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/)
+  await click('#path [data-step="1"]')
+  await check('#result',/Still identical/)
+  await click('[data-slot=inside]')
+  await check('#result',/There it is/)
+  await click('#path [data-step="3"]')
+  await click('#guessA')
+  await check('#result',/Call refused/)
+  await click('#real')
+  await page.locator('#book[open] #trial').filter({hasText:/^245$/}).waitFor()
+  await click('#close')
+  await click('.site-foot summary')
+  await noOverflow()
+  await click('.site-foot > a')
+  await page.waitForSelector('aside .meter-question summary')
+  await page.goto('about:blank')
+ }
  for(const width of [1280,390,320]){
   await page.setViewportSize({width,height:870})
   await landing()

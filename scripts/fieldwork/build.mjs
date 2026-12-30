@@ -37,7 +37,8 @@ if(dest!=="public"){
   // Keep the map, its linked experiments and the inspection model on the same release.
   const notebook=join(dest,"notebook");
   cpSync("public/notebook",notebook,{recursive:true});
-  const textFiles=["index.html","style.css","app.mjs","field.mjs","engine.mjs","atlas.mjs","book.mjs"];
+  const textFiles=["index.html","style.css","app.mjs","field.mjs","engine.mjs","atlas.mjs","book.mjs",
+    "blind-spot/index.html","blind-spot/style.css","blind-spot/app.mjs","blind-spot/optics.mjs","blind-spot/model.mjs","blind-spot/timing.mjs"];
   const hash=createHash("sha256").update(assetVersion);
   for(const file of textFiles)hash.update(readFileSync(join(notebook,file)));
   const tag=hash.digest("hex").slice(0,12);

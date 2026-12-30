@@ -2,7 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 
-const tests = spawnSync(process.execPath, ["--test", "scripts/fieldwork/model.test.mjs"], { stdio: "inherit" });
+const tests = spawnSync(process.execPath, ["--test", "scripts/fieldwork/model.test.mjs", "scripts/fieldwork/blind-spot.test.mjs"], { stdio: "inherit" });
 if (tests.status !== 0) process.exit(tests.status ?? 1);
 
 const result = spawnSync("npx", ["vite", "build", "--mode", "hostinger"], {

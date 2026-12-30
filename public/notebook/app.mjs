@@ -201,6 +201,9 @@ function enginePanel(p){
  <details open><summary>Read the source</summary><p class="sub"><a href="${p.ref}">Extropy Engine ↗</a> · <a href="${diagram}">Architecture ↗</a></p>
  <div class="links">${p.paths.map(k=>{const [name,href]=source(k);return `<a href="${href}">${name} ↗</a>`}).join('')}</div><p class="fine">GitHub · ${revision.slice(0,7)} · design and prototype</p></details>
  <h3>${c[0]}</h3><p class="sub">${c[1]}</p>
+ ${id==='verify'?`<details class="meter-question"><summary>Who checks the meter?</summary>
+ <p class="sub">The light went green ten times. Did the gate latch ten times? Or did you just test the light?</p>
+ <p class="sub"><a href="/notebook/blind-spot/" target="_blank" rel="noopener">Try Blind Spot ↗</a> <span class="fine">Opens in a new tab.</span></p></details>`:''}
  ${jump(p.field,'Explore '+titled(p.field)+' '+svg('next'),'outline block')}
  ${action('snapshot',svg('note')+' Add a linked note','outline block')}`
 }
