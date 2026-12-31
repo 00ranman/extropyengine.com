@@ -30,24 +30,32 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # One canonical host and form (Search Console duplicate-canonical,
+  # Dec 31 2026): www served every page as a 200 duplicate of the apex,
+  # and /index.html did the same. Both now 301 to the apex
+  # trailing-slash URL the canonical tags and sitemap declare.
+  RewriteCond %{HTTP_HOST} ^www\.extropyengine\.com$ [NC]
+  RewriteRule ^(.*)$ https://extropyengine.com/$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
   # Retired duplicate routes (D5.1/D5.2): 301 to their canonical pages.
-  RewriteRule ^pricing/?$ /dollar [R=301,L]
-  RewriteRule ^features/?$ /how-it-runs [R=301,L]
-  RewriteRule ^customers/?$ /supporters [R=301,L]
+  RewriteRule ^pricing/?$ /dollar/ [R=301,L]
+  RewriteRule ^features/?$ /how-it-runs/ [R=301,L]
+  RewriteRule ^customers/?$ /supporters/ [R=301,L]
   # Client-side redirect stubs in the app (/it, /if-then) cannot run on a
   # static host; mirror them here so the URLs still land where they point.
-  RewriteRule ^it/?$ /key#it [R=301,L,NE]
-  RewriteRule ^if-then/?$ /smart-contracts [R=301,L]
+  RewriteRule ^it/?$ /key/#it [R=301,L,NE]
+  RewriteRule ^if-then/?$ /smart-contracts/ [R=301,L]
   # The /start/<door> routes are client-side redirects to sections of /start;
   # mirror them here so the URLs land on the right door.
-  RewriteRule ^start/money/?$ /start#money [R=301,L,NE]
-  RewriteRule ^start/ai/?$ /start#ai [R=301,L,NE]
-  RewriteRule ^start/governance/?$ /start#governance [R=301,L,NE]
-  RewriteRule ^start/physics/?$ /start#physics [R=301,L,NE]
+  RewriteRule ^start/money/?$ /start/#money [R=301,L,NE]
+  RewriteRule ^start/ai/?$ /start/#ai [R=301,L,NE]
+  RewriteRule ^start/governance/?$ /start/#governance [R=301,L,NE]
+  RewriteRule ^start/physics/?$ /start/#physics [R=301,L,NE]
   # Same client-side redirect stubs, nested: /podcast/log and
   # /tokenomics/it only throw redirects in the app, so mirror them here.
-  RewriteRule ^podcast/log/?$ /research-pod [R=301,L]
-  RewriteRule ^tokenomics/it/?$ /key#it [R=301,L,NE]
+  RewriteRule ^podcast/log/?$ /research-pod/ [R=301,L]
+  RewriteRule ^tokenomics/it/?$ /key/#it [R=301,L,NE]
   # HeyCatch short links: source-tagged paths printed in the social bios.
   # They land on the homepage; the letter tags which profile the click
   # came from (i Instagram, h Threads, f Facebook, y YouTube, t TikTok,
