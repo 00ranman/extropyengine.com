@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080c13">
+<meta name="robots" content="noindex,follow">
+<title>Blind Spot · An Extropy Engine experiment</title>
+<meta name="description" content="Draw a signal. Fire a million probes. Find out what two identical readings can hide in this simulated optics lab.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./style.css?v=d394903eaa85">
+<link rel="canonical" href="https://extropyengine.com/notebook/blind-spot/"/><meta property="og:url" content="https://extropyengine.com/notebook/blind-spot/"/></head>
+<body>
+<header><div class="bar">
+<div class="logo"><img width="41" height="41" src="mark.svg" alt="">Blind Spot<span class="brand">Extropy Engine</span></div>
+<div class="actions">
+<button class="quiet" id="sound" aria-label="Hear the readings" aria-pressed="false" title="Hear the readings"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted" d="m16 10 5 5m-5 0 5-5"/><path class="playing" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Sound off</span></button>
+<button class="quiet" id="notes"><svg viewBox="0 0 24 24"><path d="M3 5q5-2 9 1 4-3 9-1v14q-4-2-9 1-4-3-9-1zM12 6v14"/></svg>Lab notes</button>
+<button class="quiet" id="reset" aria-label="Restart experiment" title="Restart experiment"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4.6 10a8 8 0 1 1 1.3 7"/></svg></button>
+</div></div></header>
+<main>
+<div class="intro">
+<nav id="path" aria-label="Experiment stages"><button data-step="0">Signal</button><button data-step="1">Filter</button><button data-step="2">Stack</button><button data-step="3">Blind test</button><button id="reveal" data-step="4" hidden>Inside</button></nav>
+<h1 id="title" tabindex="-1">Make them disagree.</h1>
+<p class="lead" id="lead">In <b class="a">A</b>, the glass distorts the light. In <b class="b">B</b>, the detector does. Draw any signal and try to tell them apart.</p>
+</div>
+<div class="machine">
+<div class="inputstrip">
+<div class="inputtop"><span class="label"><svg viewBox="0 0 24 24"><path d="M3 21l5-1 13-13-4-4L4 16zm11-15 4 4M4 16l4 4"/></svg>Draw a signal</span>
+<div id="presets" aria-label="Signal presets"><button data-shape="pulse" aria-pressed="true">Pulse</button><button data-shape="sine" aria-pressed="false">Sine</button><button data-shape="random" aria-pressed="false">Random</button></div></div>
+<canvas id="wave" aria-label="Draw an intensity waveform with a finger or mouse. The preset buttons give keyboard alternatives."></canvas>
+</div>
+<div class="apparatus"><canvas id="rig" role="img" aria-label="Two optical paths with a light source on the left, a sample in the middle, and a detector on the right"></canvas>
+<div class="railwords"><span>Source</span><span>Glass</span><span>Detector</span></div>
+<span class="railid a">A</span><span class="railid b">B</span>
+</div>
+<div class="readouts">
+<div class="read a"><small>A <span>· Peak</span></small><strong id="outA">0.25000</strong><canvas id="lineA" aria-hidden="true"></canvas></div>
+<div class="read mid"><small>Max gap</small><strong id="gap">0.00000</strong><span id="same">Identical</span></div>
+<div class="read b"><small>B <span>· Peak</span></small><strong id="outB">0.25000</strong><canvas id="lineB" aria-hidden="true"></canvas></div>
+</div>
+</div>
+<section class="control" aria-label="Test controls">
+<div id="bonus" hidden>
+<div class="pairline"><span class="label">After the glass</span><button id="ear" class="subtle" aria-pressed="false">Listen inside</button></div>
+<canvas id="tap" aria-label="Light intensity between glass and detector in both machines"></canvas>
+<div class="pairline innerPeaks"><span class="a" id="ia"></span><span class="b" id="ib"></span></div>
+<label class="dial" for="share">Move B’s distortion<input type="range" id="share" min="0" max="1000" value="250"></label>
+<div class="pairline shares"><span id="inGlass"></span><span id="inDetector"></span></div>
+</div>
+<div id="adjust" hidden>
+<div id="plate"><div class="pairline"><span class="label">Filter position</span><span class="help" id="movetip">Tap to move</span></div>
+<div id="locations" class="switch"><button data-slot="before">Before glass</button><button data-slot="inside">After glass</button></div></div>
+<div id="dials">
+<label class="dial" for="t"><span class="pairline"><span id="dialTitle">Transmission</span><output id="tVal">50%</output></span><input id="t" type="range" min="0" max="100" value="50"></label>
+<label class="dial" id="dial2" for="u" hidden><span class="pairline"><span>Second dial</span><output id="uVal">50%</output></span><input id="u" type="range" min="0" max="100" value="50"></label>
+</div>
+<div class="stackbtns" id="stackbtns" hidden><button id="swap" class="ghost">Swap order</button><button id="combine" class="ghost">Use one at 25%</button></div>
+</div>
+<div id="blind" hidden><div class="pairline"><span class="label">Mystery reading</span><strong id="sealed">0.00000</strong></div>
+<div class="switch" id="choices"><button id="guessA" class="a">It’s A</button><button id="guessB" class="b">It’s B</button></div></div>
+<div class="finding" id="finding" role="status" aria-live="polite"><strong id="result">Two paths. One reading.</strong><p id="why">Try a million other inputs. Even one difference would separate the two explanations.</p></div>
+<div id="running" hidden><div class="pairline"><span class="label">Probing</span><output id="num"></output></div><progress max="1000000" value="0" id="meter"></progress></div>
+<button class="cta" id="go">Fire 1,000,000 probes</button>
+<div class="under"><button id="other" class="subtle">Try a filter</button><button id="save" class="subtle" hidden>Save record</button></div>
+</section>
+</main>
+<footer>
+<div class="lab-foot"><span>Virtual optics lab <i></i> Simulation only</span><button id="real">Explore real detector data</button></div>
+<div class="site-foot"><a href="/notebook/#verify">← Back to Verification</a>
+<details><summary>Extropy Engine</summary>
+<nav aria-label="More from Extropy Engine"><a href="/">Home</a><a href="/math">Math</a><a href="/music">Music</a><a href="/dollar">The dollar</a></nav>
+<nav aria-label="Profiles"><a href="https://www.youtube.com/@Lladnaros">YouTube</a><a href="https://x.com/lladnaros">X / Twitter</a><a href="https://www.threads.net/@decentframework">Threads</a><a href="https://www.instagram.com/decentframework">Instagram</a><a href="https://www.facebook.com/Lladnaros">Facebook</a><a href="https://www.tiktok.com/@lladnaros">TikTok</a><a href="https://www.reddit.com/user/Few-Bluebird9443/">Reddit</a><a href="https://github.com/00ranman">GitHub</a><a href="https://rgossett1.academia.edu">Academia</a></nav>
+</details></div>
+</footer>
+<dialog id="book"><div class="sheet"><div class="dlgbar"><span>Blind Spot &nbsp; / &nbsp; Lab notes</span><button id="close" aria-label="Close lab notes"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<div class="tabs"><button data-tab="story">The idea</button><button data-tab="math">The math</button><button data-tab="data">Real data</button></div>
+<article id="story">
+<h2>Which part changed the light?</h2>
+<p>Imagine two sealed instruments. Light enters one end and a number comes out the other. In the first one, a sample absorbs a larger fraction of brighter light. In the second, the sample is clear, but the detector underreports brighter light by precisely the same amount.</p>
+<p>Draw across the input to change the light over time. Each output shows the peak and a trace on the same scale. The gap is the largest absolute difference across the whole pulse. A tone maps each peak to a pitch. Switch on sound and you can hear the two readings separate.</p>
+<h3>What counts as evidence?</h3>
+<p>A repeated observation can test stability. Separating rival explanations takes a measurement they predict differently. The final round gives you a hidden instrument and refuses to call it when both predictions still fit.</p>
+<p>Back at the gate, a sensor might turn green as soon as the gate touches the post. Leave the latch disengaged and swing it shut. If the light still turns green, you just learned what the sensor can tell you. Give the gate a pull.</p>
+<h3>What the demo assumes</h3>
+<p>These are two deliberately constructed, noiseless devices. The source is controlled, parts have no memory, and moving a filter leaves its response unchanged. The light paths are illustrations. Only the input and output traces represent numerical values.</p>
+<p>A successful test distinguishes these candidates within those assumptions. A third model could still agree. The simulated optics do not establish a physical defect in any real experiment.</p>
+<h3>Read the paper</h3>
+<p class="links"><a href="/docs/How_Moving_a_Filter_Exposes_Hidden_Distortion.pdf" target="_blank" rel="noopener">How Moving a Filter Exposes Hidden Distortion</a><br>Randall S. Gossett · PDF · 6 pages · v1.3</p>
+<h3>What gets recorded?</h3>
+<p>After the blind test you can save a JSON file of the selected input, both predictions, the mystery output, your call and the tests leading to it. Everything happens locally in this tab. No standing or XP is awarded.</p>
+</article>
+<article id="math" hidden>
+<h2>The filter that checks out</h2>
+<p class="links"><a href="/docs/How_Moving_a_Filter_Exposes_Hidden_Distortion.pdf#page=3" target="_blank" rel="noopener">Read the proof in the paper (PDF, pp. 3–4)</a></p>
+<p>Let <em>x</em> be normalized intensity between 0 and 1. Glass A compresses it. Detector B applies exactly the same function. Everything else passes light unchanged at first.</p>
+<code>H(x) = x / (1 + 3x)</code>
+<p>Without a filter, both report H(x) for every input. One million probes cover a uniform grid of intensities from 0.000001 to 1. The identity covers the rest.</p>
+<h3>Put a linear filter after the glass</h3>
+<code>A = t H(x) &nbsp;&nbsp; B = H(t x)</code>
+<p>At full intensity with the dial at 50%, A reads 0.125 and B reads 0.2. At the extremes of a fully closed or fully open filter, the two readings agree again.</p>
+<h3>Give B a different filter</h3>
+<p>In the stack and blind tests, the dial on B sets a nonlinear filter. The dial means the fraction passed at very low intensity. Brighter light gets attenuated more strongly.</p>
+<code>F(t,x) = t x / (1 + 3(1−t)x)</code>
+<p>It was chosen so that <b>H(F(t,x)) = t H(x)</b>. As long as it sits after the glass, B imitates A for every input and dial position. And there’s a second identity.</p>
+<code>F(u,F(t,x)) = F(tu,x) = F(t,F(u,x))</code>
+<p>Two of these filters stack like ideal ones. By induction, so does any number of them. The stack test checks 1,000 intensities at 1,000 dial pairs, including the reversed and combined orders. Calculations use floating point with an absolute tolerance of 10⁻¹². The display rounds to five decimal places.</p>
+<h3>Move the very same stack upstream</h3>
+<p>With the stack before the glass, A now reads H(tux) and B reads tu H(x). At full source intensity and two 50% dials, you get 1/7 versus 1/16.</p>
+<h3>Opening the box</h3>
+<p>Remove the filters. Let H<sub>a</sub>(x) = x / (1 + ax). Two stages in sequence have a simple rule.</p>
+<code>H<sub>b</sub>(H<sub>a</sub>(x)) = H<sub>a+b</sub>(x)</code>
+<p>Every nonnegative pair adding to 3 gives the same output. In the extra round, the slider divides that coefficient between the two stages in B. The display samples 1,001 positions on a continuous mathematical interval. Opening a measurement point after the glass lets you inspect the previously hidden variable. The tone for that point uses the same pitch scale as the final output.</p>
+<h3>There are infinitely many such filters</h3>
+<p>Pick any invertible increasing response H with H(0) = 0. A filter built as H⁻¹(t H(x)) has the same stacking property. Its two adjacent H and H⁻¹ operations cancel. Mathematicians call this a conjugacy.</p>
+<p>That is the blind spot. A whole family of internally consistent tests can share the same untested assumption about the scale.</p>
+</article>
+<article id="data" hidden>
+<h2>Which clicks count?</h2>
+<p>This is a separate replay of recorded candidate events from the 2015 Delft Bell experiment. The plotted values were recomputed from a public mirror of the data. Move the start of both central timing windows. The ends and local spin readout rules stay fixed.</p>
+<div class="delft">
+<div class="pairline"><b id="delta">0 ns</b><button id="dateReset">Original timing</button></div>
+<canvas id="dataPlot" aria-label="CHSH score by start time. Dashed line at 2."></canvas>
+<input type="range" id="dataTime" min="0" max="200" value="100" aria-label="Shift start time">
+<div class="pairline scale"><span>−5 ns</span><span>+5 ns</span></div>
+<div class="stats" aria-live="polite"><span>Trials<b id="trial"></b></span><span>Wins<b id="win"></b></span><span>CHSH score<b id="S"></b></span></div>
+</div>
+<p>The dashed line marks the local bound of 2 in expectation under the usual Bell assumptions. A finite sample can cross it by chance. Clicks from reflected laser light can enter when the window opens early.</p>
+<p>The team reports fixing its timing using separate characterization data. Moving the window here is a sensitivity check. Choosing a favorable window afterward would change the statistical test.</p>
+<p>This graph cannot say whether Delft had the filter effect in the simulation. It shows how timing affects which candidate events enter a result.</p>
+<p class="links"><a href="https://arxiv.org/pdf/1508.05949" target="_blank" rel="noopener">2015 experiment</a> · <a href="https://doi.org/10.1038/srep30289" target="_blank" rel="noopener">2016 follow-up, Fig. 3</a> · <a href="https://github.com/berkay-yueksel-sayim/generic-chsh-fibonacci-braiding-landscape/tree/025347c0d9a6f438ea0a18385fa42aaef90119cc/hensen_data" target="_blank" rel="noopener">Data mirror</a> · <a href="timing.csv" download>Timing table</a></p>
+<p class="note">The mirror reproduces the published totals. I could not compare it byte for byte with the original archive.</p>
+</article>
+</div></dialog>
+<noscript>Enable JavaScript to operate this simulation.</noscript>
+<script type="module" src="./app.mjs?v=d394903eaa85"></script></body></html>
